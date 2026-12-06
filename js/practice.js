@@ -1,0 +1,247 @@
+// Practice tab: top words, essential phrases and your own words, in four quick game modes.
+import { S, save } from './store.js';
+import * as store from './store.js';
+import { lookup, loadDict } from './data.js';
+import { newCard } from './fsrs.js';
+import { pronounce } from './syllables.js';
+import { confetti, sfx, checkBadges } from './fun.js';
+
+let practiceData = null;
+const loadPractice = async () => practiceData || (practiceData = await (await fetch('data/practice.json')).json());
+
+const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const mastery = id => S().practice[id] || { c: 0, r: 0, w: 0 };
+const isMastered = id => mastery(id).c >= 3;
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zñ ]/g, '').replace(/\s+/g, ' ').trim();
+
+function record(id, ok) {
+  const m = { ...mastery(id) };
+  if (ok) { m.c++; m.r++; } else { m.c = 0; m.w++; }
+  S().practice[id] = m;
+  save();
+}
+
+// "Your words": everything you've marked Learn or known, with a meaning
+function yourWordsDeck() {
+  const items = [];
+  for (const [k, w] of Object.entries(S().words)) {
+    const e = w.ctx?.g ? { en: w.ctx.g[1], pos: w.ctx.g[2] } : lookup(k);
+    const en = e?.en || S().custom[k];
+    if (!en || e?.pos === 'name') continue;
+    items.push({ id: 'mine:' + k, es: k, en, ex: w.ctx?.es, exEn: w.ctx?.en, key: k });
+  }
+  return { id: 'mine', title: 'Your words', titleEs: 'Tus palabras', icon: '⭐', note: 'Words you tapped while reading: the ones you chose to Learn and the ones you marked as known.', items };
+}
+
+const MODES = [
+  { id: 'cards', icon: '🃏', name: 'Flashcards', desc: 'See it, say it, flip it' },
+  { id: 'quiz', icon: '✅', name: 'Quiz', desc: 'Pick the meaning' },
+  { id: 'listen', icon: '🎧', name: 'Listen', desc: 'Hear it, pick the meaning' },
+  { id: 'build', icon: '🧩', name: 'Build', desc: 'Put the words in order', only: d => d.build }
+];
+
+export async function viewPractice(view, ui, deckId, modeId) {
+  const data = await loadPractice();
+  await loadDict();
+  const decks = [...data.decks, yourWordsDeck()];
+  const deck = decks.find(d => d.id === deckId);
+  const mode = MODES.find(m => m.id === modeId);
+  if (deck && mode) return runRound(view, ui, deck, mode);
+  return practiceHome(view, ui, decks);
+}
+
+function practiceHome(view, ui, decks) {
+  const { h } = ui;
+  view.append(h('header', { class: 'page-head' }, h('h1', {}, 'Practice'), h('span', { class: 'goalchip', id: 'goalchip' }, ui.goalText())));
+  for (const d of decks) {
+    const total = d.items.length, done = d.items.filter(it => isMastered(it.id)).length;
+    const enough = total >= 4;
+    view.append(h('section', { class: 'card deck' },
+      h('div', { class: 'deck-head' },
+        h('span', { class: 'deck-icon' }, d.icon),
+        h('div', {}, h('div', { class: 'deck-title' }, d.titleEs), h('div', { class: 'deck-sub' }, d.title))),
+      h('p', { class: 'hint' }, d.note),
+      h('div', { class: 'book-prog' }, h('div', { class: 'bar' }, h('i', { style: `width:${total ? (done / total) * 100 : 0}%` })),
+        h('span', { class: 'pct' }, `${done}/${total} mastered`)),
+      enough
+        ? h('div', { class: 'modes' }, MODES.filter(m => !m.only || m.only(d)).map(m =>
+            h('a', { class: 'mode', href: `#/practice/${d.id}/${m.id}` }, h('span', { class: 'mode-icon' }, m.icon), h('b', {}, m.name), h('small', {}, m.desc))))
+        : h('p', { class: 'muted', style: 'font-size:14px' }, 'Tap words while reading and choose Learn or I know it. Once you have 4 or more, you can practice them here.')));
+  }
+  view.append(h('p', { class: 'foot' }, 'A word or phrase counts as mastered after 3 right answers in a row.'));
+}
+
+function pickRound(deck, n = 10) {
+  // weakest first: not mastered, then most mistakes, then a little randomness
+  const scored = shuffle(deck.items).map(it => ({ it, m: mastery(it.id) }));
+  scored.sort((a, b) => (a.m.c >= 3) - (b.m.c >= 3) || a.m.c - b.m.c || b.m.w - a.m.w);
+  return shuffle(scored.slice(0, Math.max(n, 16)).map(x => x.it)).slice(0, Math.min(n, deck.items.length));
+}
+
+function options(deck, item, n = 4) {
+  const others = shuffle(deck.items.filter(it => it.id !== item.id && it.en !== item.en)).slice(0, n - 1);
+  return shuffle([item, ...others]);
+}
+
+function runRound(view, ui, deck, mode) {
+  const { h, icon, say, toast } = ui;
+  const round = pickRound(deck);
+  let i = 0, right = 0, combo = 0, best = 0;
+  const wrap = h('div', { class: 'practice' });
+  view.append(
+    h('div', { class: 'topbar' },
+      h('a', { class: 'icon-btn', href: '#/practice', 'aria-label': 'Back' }, icon('back')),
+      h('div', { class: 'top-title' }, `${mode.icon} ${mode.name} · ${deck.titleEs}`),
+      h('span', { class: 'goalchip', id: 'goalchip' }, ui.goalText())),
+    wrap);
+  next();
+
+  function header() {
+    return h('div', { class: 'rv-prog' },
+      h('div', { class: 'bar' }, h('i', { style: `width:${(i / round.length) * 100}%` })),
+      h('span', {}, `${i + 1}/${round.length}`),
+      combo >= 2 ? h('span', { class: 'combo-chip' }, `🔥${combo}`) : null);
+  }
+
+  function score(item, ok) {
+    record(item.id, ok);
+    if (ok) { right++; combo++; best = Math.max(best, combo); sfx(combo >= 3 && combo % 5 === 0 ? 'combo' : 'good'); }
+    else { combo = 0; sfx('again'); }
+  }
+
+  function addToReview(item) {
+    const k = item.key || item.es.toLowerCase();
+    if (/\s/.test(k.trim()) || store.wordStatus(k) === 'learning') return null;
+    return h('button', { class: 'linkish', onclick: ev => {
+      const g = lookup(k) ? undefined : [k, item.en, 'word'];
+      store.setLearning(k, newCard(), { es: item.ex, en: item.exEn, form: k, g });
+      ev.currentTarget.replaceWith(h('span', { class: 'muted', style: 'font-size:14px' }, '✓ In your review deck'));
+      ui.updateBadge(); sfx('learn');
+    } }, '+ Add to review deck');
+  }
+
+  function next() {
+    wrap.replaceChildren();
+    if (i >= round.length) return finish();
+    const item = round[i];
+    ({ cards: flashcard, quiz: quiz, listen: quiz, build: build })[mode.id](item);
+  }
+  function advance() { i++; next(); }
+
+  /* ---- flashcards ---- */
+  function flashcard(item) {
+    const back = h('div', { class: 'rv-ans', hidden: true },
+      h('div', { class: 'rv-en' }, item.en),
+      item.ex ? h('p', { class: 'rv-ctx', style: 'font-size:17px' }, item.ex, ' ', h('button', { class: 'icon-btn tiny', 'aria-label': 'Play example', onclick: ev => { ev.stopPropagation(); say(item.ex); } }, icon('speaker'))) : null,
+      item.exEn ? h('p', { class: 'rv-ctx-en' }, item.exEn) : null,
+      addToReview(item));
+    const flip = h('button', { class: 'btn primary block', onclick: reveal }, 'Flip');
+    const grade = h('div', { class: 'wc-actions', hidden: true },
+      h('button', { class: 'btn ghost', onclick: () => { score(item, false); advance(); } }, 'Not yet'),
+      h('button', { class: 'btn know', onclick: () => { score(item, true); advance(); } }, 'Got it ✓'));
+    wrap.append(header(),
+      h('div', { class: 'rv-card card', onclick: () => { if (back.hidden) reveal(); } },
+        h('div', { class: 'rv-word-row' },
+          h('button', { class: 'icon-btn spk', 'aria-label': 'Play', onclick: ev => { ev.stopPropagation(); say(item.es, true); } }, icon('speaker')),
+          h('div', { class: 'rv-word pr-word' }, item.es)),
+        !/\s/.test(item.es.trim()) ? h('div', { class: 'rv-pron' }, pronounce(item.es)) : null,
+        h('p', { class: 'muted', style: 'font-size:14px;margin-top:14px' }, 'Say it out loud, then flip.'),
+        back),
+      flip, grade);
+    say(item.es, true);
+    function reveal() { back.hidden = false; flip.hidden = true; grade.hidden = false; }
+  }
+
+  /* ---- quiz / listening quiz ---- */
+  function quiz(item) {
+    const listen = mode.id === 'listen';
+    const opts = options(deck, item);
+    let answered = false;
+    const reveal = h('div', { class: 'pr-reveal', hidden: true },
+      listen ? h('div', { class: 'rv-word pr-word' }, item.es) : null,
+      item.ex ? h('p', { class: 'rv-ctx-en', style: 'margin-top:6px' }, item.ex, ' — ', item.exEn) : null);
+    const nextBtn = h('button', { class: 'btn primary block', hidden: true, onclick: advance }, 'Next');
+    const buttons = opts.map(o => h('button', { class: 'opt', onclick: () => pick(o, buttons[opts.indexOf(o)]) }, o.en));
+    wrap.append(header(),
+      h('div', { class: 'rv-card card' },
+        listen
+          ? h('div', { class: 'pr-listen' },
+              h('button', { class: 'big-play', 'aria-label': 'Play again', onclick: () => say(item.es, true) }, icon('speaker')),
+              h('p', { class: 'muted', style: 'font-size:14px' }, 'Tap to hear it again'))
+          : h('div', { class: 'rv-word-row' },
+              h('button', { class: 'icon-btn spk', 'aria-label': 'Play', onclick: () => say(item.es, true) }, icon('speaker')),
+              h('div', { class: 'rv-word pr-word' }, item.es)),
+        listen ? reveal : null,
+        h('p', { class: 'muted', style: 'font-size:14px;margin:14px 0 0' }, 'What does it mean?')),
+      h('div', { class: 'opts' }, buttons),
+      ...(listen ? [] : [reveal]),
+      nextBtn);
+    say(item.es, true);
+    function pick(o, btn) {
+      if (answered) return;
+      answered = true;
+      const ok = o.id === item.id || o.en === item.en;
+      score(item, ok);
+      buttons.forEach((b, j) => { if (opts[j].id === item.id) b.classList.add('right'); });
+      if (!ok) btn.classList.add('wrong');
+      reveal.hidden = false;
+      if (ok) setTimeout(advance, listen ? 1300 : 800);
+      else { nextBtn.hidden = false; const add = addToReview(item); if (add) wrap.append(h('div', { class: 'center', style: 'text-align:center' }, add)); }
+    }
+  }
+
+  /* ---- build the phrase ---- */
+  function build(item) {
+    const target = item.es.split(/\s+/);
+    const chips = shuffle(target.map((w, j) => ({ w, j })));
+    const placed = [];
+    const answerRow = h('div', { class: 'build-answer' });
+    const bank = h('div', { class: 'build-bank' });
+    const check = h('button', { class: 'btn primary block', disabled: true, onclick: grade }, 'Check');
+    const result = h('div', { class: 'pr-reveal', hidden: true });
+    let done = false;
+    wrap.append(header(),
+      h('div', { class: 'rv-card card' },
+        h('p', { class: 'muted', style: 'font-size:14px;margin:0' }, 'Build this in Spanish:'),
+        h('div', { class: 'rv-en', style: 'margin-top:6px' }, item.en),
+        answerRow, result),
+      bank, check);
+    draw();
+    function draw() {
+      answerRow.replaceChildren(...(placed.length ? placed.map((c, n) => h('button', { class: 'chip-w on', onclick: () => { if (done) return; placed.splice(n, 1); sfx('pop'); draw(); } }, c.w)) : [h('span', { class: 'muted' }, 'Tap the words below…')]));
+      bank.replaceChildren(...chips.map(c => h('button', { class: 'chip-w', disabled: placed.includes(c) || done, onclick: () => { placed.push(c); sfx('pop'); draw(); } }, c.w)));
+      check.disabled = placed.length !== target.length || done;
+    }
+    function grade() {
+      done = true;
+      const ok = norm(placed.map(c => c.w).join(' ')) === norm(item.es);
+      score(item, ok);
+      answerRow.classList.add(ok ? 'right' : 'wrong');
+      result.hidden = false;
+      result.replaceChildren(h('div', { class: 'rv-word pr-word', style: 'font-size:24px' }, item.es));
+      say(item.es, true);
+      draw();
+      check.replaceWith(h('button', { class: 'btn primary block', onclick: advance }, ok ? '¡Correcto! Next' : 'Next'));
+    }
+  }
+
+  /* ---- end of round ---- */
+  function finish() {
+    S().practiceRounds = (S().practiceRounds || 0) + 1; save();
+    const pct = Math.round((right / round.length) * 100);
+    const stars = pct >= 90 ? '⭐⭐⭐' : pct >= 70 ? '⭐⭐' : '⭐';
+    const mastered = deck.items.filter(it => isMastered(it.id)).length;
+    wrap.append(h('div', { class: 'card empty' },
+      h('div', { class: 'big-emoji' }, stars),
+      h('h3', {}, pct >= 90 ? '¡Excelente!' : pct >= 70 ? '¡Muy bien!' : '¡Sigue así!'),
+      h('div', { class: 'summary-stats' },
+        h('div', {}, h('b', {}, `${right}/${round.length}`), h('span', {}, 'correct')),
+        h('div', {}, h('b', {}, '🔥' + best), h('span', {}, 'best combo')),
+        h('div', {}, h('b', {}, mastered), h('span', {}, 'mastered'))),
+      h('div', { class: 'wc-actions' },
+        h('a', { class: 'btn ghost', href: '#/practice' }, 'Done'),
+        h('button', { class: 'btn primary', onclick: () => ui.route() }, 'Play again'))));
+    confetti(pct >= 90 ? 160 : 80); sfx('win');
+    checkBadges(toast);
+  }
+}

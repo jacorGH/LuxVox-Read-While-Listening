@@ -1,0 +1,130 @@
+{
+  "id": "zapatero-duendes",
+  "kind": "story",
+  "level": "A2",
+  "title": "El zapatero y los duendes",
+  "titleEn": "The Elves and the Shoemaker",
+  "source": "Retold in simple Spanish from the Brothers Grimm (1812, public domain).",
+  "paragraphs": [
+    [
+      {
+        "es": "Había una vez un zapatero muy pobre.",
+        "en": "Once upon a time there was a very poor shoemaker."
+      },
+      {
+        "es": "Solo le quedaba cuero para un par de zapatos.",
+        "en": "He only had enough leather left for one pair of shoes."
+      },
+      {
+        "es": "Una noche, cortó el cuero, lo dejó en la mesa y se fue a dormir.",
+        "en": "One night, he cut the leather, left it on the table and went to bed."
+      }
+    ],
+    [
+      {
+        "es": "A la mañana siguiente, ¡los zapatos ya estaban hechos!",
+        "en": "The next morning, the shoes were already made!"
+      },
+      {
+        "es": "Eran perfectos, sin un solo error.",
+        "en": "They were perfect, without a single mistake."
+      },
+      {
+        "es": "Un señor rico los compró y pagó mucho dinero.",
+        "en": "A rich gentleman bought them and paid a lot of money."
+      },
+      {
+        "es": "Con ese dinero, el zapatero compró cuero para dos pares.",
+        "en": "With that money, the shoemaker bought leather for two pairs."
+      }
+    ],
+    [
+      {
+        "es": "Otra vez cortó el cuero por la noche, y otra vez, por la mañana, los zapatos estaban listos.",
+        "en": "Again he cut the leather at night, and again, in the morning, the shoes were ready."
+      },
+      {
+        "es": "Así pasaron muchas semanas, y el zapatero ya no era pobre.",
+        "en": "Many weeks went by like this, and the shoemaker was no longer poor."
+      }
+    ],
+    [
+      {
+        "es": "Poco antes de Navidad, le dijo a su esposa: —¿Quién nos ayuda? Vamos a mirar esta noche.",
+        "en": "Shortly before Christmas, he said to his wife: \"Who is helping us? Let's watch tonight.\""
+      },
+      {
+        "es": "Se escondieron detrás de la puerta.",
+        "en": "They hid behind the door."
+      },
+      {
+        "es": "A medianoche llegaron dos duendes pequeños, sin ropa.",
+        "en": "At midnight two little elves arrived, with no clothes."
+      },
+      {
+        "es": "Trabajaron muy rápido, cosieron los zapatos y se fueron.",
+        "en": "They worked very fast, sewed the shoes and left."
+      }
+    ],
+    [
+      {
+        "es": "—Los duendes nos ayudaron, y tienen frío —dijo la esposa—. Vamos a hacerles ropa.",
+        "en": "\"The elves helped us, and they are cold,\" said the wife. \"Let's make them clothes.\""
+      },
+      {
+        "es": "Ella hizo dos camisas y dos pantalones, y él hizo dos pares de zapatos pequeñitos.",
+        "en": "She made two shirts and two pairs of trousers, and he made two pairs of tiny shoes."
+      },
+      {
+        "es": "Esa noche, dejaron los regalos en la mesa.",
+        "en": "That night, they left the presents on the table."
+      }
+    ],
+    [
+      {
+        "es": "Cuando llegaron los duendes, vieron la ropa y se pusieron muy contentos.",
+        "en": "When the elves arrived, they saw the clothes and were overjoyed."
+      },
+      {
+        "es": "Se vistieron, bailaron y cantaron, y salieron por la puerta.",
+        "en": "They got dressed, danced and sang, and went out the door."
+      },
+      {
+        "es": "Nunca volvieron, pero al zapatero le fue bien toda su vida.",
+        "en": "They never came back, but the shoemaker did well for the rest of his life."
+      }
+    ]
+  ],
+  "quiz": [
+    {
+      "q": "¿Quién hacía los zapatos por la noche?",
+      "qEn": "Who made the shoes at night?",
+      "options": [
+        "La esposa.",
+        "Dos duendes.",
+        "Un señor rico."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "¿Qué les regalaron a los duendes?",
+      "qEn": "What did they give the elves?",
+      "options": [
+        "Dinero.",
+        "Comida.",
+        "Ropa y zapatos pequeños."
+      ],
+      "answer": 2
+    },
+    {
+      "q": "¿Cuándo pasa la historia?",
+      "qEn": "When does the story take place?",
+      "options": [
+        "Poco antes de Navidad.",
+        "En verano.",
+        "En Semana Santa."
+      ],
+      "answer": 0
+    }
+  ]
+}

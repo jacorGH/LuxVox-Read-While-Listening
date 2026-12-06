@@ -153,5 +153,37 @@
         "en": "From that day on, Holmes never laughed at the cleverness of women."
       }
     ]
+  ],
+  "quiz": [
+    {
+      "q": "¿Qué quería el rey?",
+      "qEn": "What did the king want?",
+      "options": [
+        "Una joya.",
+        "Una fotografía.",
+        "Una princesa nueva."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "¿Cómo encontró Holmes la foto?",
+      "qEn": "How did Holmes find the photo?",
+      "options": [
+        "Con humo y gritos de «¡Fuego!».",
+        "Con la ayuda de la policía.",
+        "Con una carta secreta."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "¿Quién era el joven de la calle?",
+      "qEn": "Who was the young man in the street?",
+      "options": [
+        "Watson.",
+        "El rey.",
+        "Irene Adler."
+      ],
+      "answer": 2
+    }
   ]
 }

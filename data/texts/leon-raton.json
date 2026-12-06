@@ -7,39 +7,140 @@
   "source": "Retold in simple Spanish from Aesop's Fables (public domain).",
   "paragraphs": [
     [
-      { "es": "Es un día de sol.", "en": "It is a sunny day." },
-      { "es": "Un león grande duerme debajo de un árbol.", "en": "A big lion is sleeping under a tree." },
-      { "es": "Un ratón pequeño corre por la hierba.", "en": "A small mouse runs through the grass." },
-      { "es": "El ratón no ve al león.", "en": "The mouse does not see the lion." },
-      { "es": "¡Corre sobre la nariz del león!", "en": "It runs over the lion's nose!" }
+      {
+        "es": "Es un día de sol.",
+        "en": "It is a sunny day."
+      },
+      {
+        "es": "Un león grande duerme debajo de un árbol.",
+        "en": "A big lion is sleeping under a tree."
+      },
+      {
+        "es": "Un ratón pequeño corre por la hierba.",
+        "en": "A small mouse runs through the grass."
+      },
+      {
+        "es": "El ratón no ve al león.",
+        "en": "The mouse does not see the lion."
+      },
+      {
+        "es": "¡Corre sobre la nariz del león!",
+        "en": "It runs over the lion's nose!"
+      }
     ],
     [
-      { "es": "El león abre los ojos.", "en": "The lion opens his eyes." },
-      { "es": "Con su pata, toma al ratón.", "en": "With his paw, he grabs the mouse." },
-      { "es": "—¡Ahora te voy a comer! —dice el león.", "en": "\"Now I am going to eat you!\" says the lion." },
-      { "es": "—¡Por favor, no me comas! —dice el ratón—. Soy muy pequeño.", "en": "\"Please, don't eat me!\" says the mouse. \"I am very small.\"" },
-      { "es": "Un día yo te voy a ayudar.", "en": "One day I am going to help you." }
+      {
+        "es": "El león abre los ojos.",
+        "en": "The lion opens his eyes."
+      },
+      {
+        "es": "Con su pata, toma al ratón.",
+        "en": "With his paw, he grabs the mouse."
+      },
+      {
+        "es": "—¡Ahora te voy a comer! —dice el león.",
+        "en": "\"Now I am going to eat you!\" says the lion."
+      },
+      {
+        "es": "—¡Por favor, no me comas! —dice el ratón—. Soy muy pequeño.",
+        "en": "\"Please, don't eat me!\" says the mouse. \"I am very small.\""
+      },
+      {
+        "es": "Un día yo te voy a ayudar.",
+        "en": "One day I am going to help you."
+      }
     ],
     [
-      { "es": "El león ríe.", "en": "The lion laughs." },
-      { "es": "—¿Tú? ¿Ayudar a un león?", "en": "\"You? Help a lion?\"" },
-      { "es": "Pero el león abre la pata, y el ratón se va.", "en": "But the lion opens his paw, and the mouse goes away." }
+      {
+        "es": "El león ríe.",
+        "en": "The lion laughs."
+      },
+      {
+        "es": "—¿Tú? ¿Ayudar a un león?",
+        "en": "\"You? Help a lion?\""
+      },
+      {
+        "es": "Pero el león abre la pata, y el ratón se va.",
+        "en": "But the lion opens his paw, and the mouse goes away."
+      }
     ],
     [
-      { "es": "Unos días después, unos cazadores llegan al bosque.", "en": "A few days later, some hunters arrive at the forest." },
-      { "es": "Ponen una red en el camino.", "en": "They put a net on the path." },
-      { "es": "El león cae en la red y no puede salir.", "en": "The lion falls into the net and cannot get out." },
-      { "es": "Grita y grita, pero nadie viene.", "en": "He shouts and shouts, but nobody comes." },
-      { "es": "Nadie, excepto el ratón.", "en": "Nobody, except the mouse." }
+      {
+        "es": "Unos días después, unos cazadores llegan al bosque.",
+        "en": "A few days later, some hunters arrive at the forest."
+      },
+      {
+        "es": "Ponen una red en el camino.",
+        "en": "They put a net on the path."
+      },
+      {
+        "es": "El león cae en la red y no puede salir.",
+        "en": "The lion falls into the net and cannot get out."
+      },
+      {
+        "es": "Grita y grita, pero nadie viene.",
+        "en": "He shouts and shouts, but nobody comes."
+      },
+      {
+        "es": "Nadie, excepto el ratón.",
+        "en": "Nobody, except the mouse."
+      }
     ],
     [
-      { "es": "El ratón oye al león y corre hacia él.", "en": "The mouse hears the lion and runs toward him." },
-      { "es": "Con sus dientes pequeños, corta la red.", "en": "With his small teeth, he cuts the net." },
-      { "es": "Corta y corta, y por fin el león está libre.", "en": "He cuts and cuts, and at last the lion is free." }
+      {
+        "es": "El ratón oye al león y corre hacia él.",
+        "en": "The mouse hears the lion and runs toward him."
+      },
+      {
+        "es": "Con sus dientes pequeños, corta la red.",
+        "en": "With his small teeth, he cuts the net."
+      },
+      {
+        "es": "Corta y corta, y por fin el león está libre.",
+        "en": "He cuts and cuts, and at last the lion is free."
+      }
     ],
     [
-      { "es": "—Gracias, amigo —dice el león.", "en": "\"Thank you, friend,\" says the lion." },
-      { "es": "—¿Ves? —dice el ratón—. Los amigos pequeños también son buenos amigos.", "en": "\"See?\" says the mouse. \"Small friends are good friends too.\"" }
+      {
+        "es": "—Gracias, amigo —dice el león.",
+        "en": "\"Thank you, friend,\" says the lion."
+      },
+      {
+        "es": "—¿Ves? —dice el ratón—. Los amigos pequeños también son buenos amigos.",
+        "en": "\"See?\" says the mouse. \"Small friends are good friends too.\""
+      }
     ]
+  ],
+  "quiz": [
+    {
+      "q": "¿Dónde duerme el león?",
+      "qEn": "Where does the lion sleep?",
+      "options": [
+        "En el agua.",
+        "Debajo de un árbol.",
+        "En una casa."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "¿Qué quiere hacer el león con el ratón?",
+      "qEn": "What does the lion want to do with the mouse?",
+      "options": [
+        "Comérselo.",
+        "Jugar con él.",
+        "Ayudarlo."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "¿Cómo ayuda el ratón al león?",
+      "qEn": "How does the mouse help the lion?",
+      "options": [
+        "Llama a los cazadores.",
+        "Le trae comida.",
+        "Corta la red con sus dientes."
+      ],
+      "answer": 2
+    }
   ]
 }

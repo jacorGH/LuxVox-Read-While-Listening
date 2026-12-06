@@ -8,6 +8,11 @@ const DEFAULTS = {
   custom: {},    // form -> meaning typed by the user (for words with no glossary entry)
   days: {},      // 'YYYY-MM-DD' -> { sec, reviews }
   finished: {},  // textId -> timestamp
+  badges: {},    // badgeId -> timestamp earned
+  practice: {},  // practice item id -> { c: right in a row, r: total right, w: total wrong }
+  practiceRounds: 0,
+  quizzes: {},   // textId -> best story-quiz score (0..1)
+  place: {},     // textId -> sentence index you were last reading
   lastRead: null,
   settings: {
     goal: 10,          // minutes per day
@@ -18,7 +23,8 @@ const DEFAULTS = {
     newPerDay: 15,
     fontSize: 21,
     autoplay: true,    // speak the word when a review card appears
-    speakOnTap: true   // speak a word when you tap it while reading
+    speakOnTap: true,  // speak a word when you tap it while reading
+    sounds: true       // little sound effects
   }
 };
 

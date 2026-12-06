@@ -155,5 +155,37 @@
         "en": "\"And now, let's have dinner. There is another bird waiting for us.\""
       }
     ]
+  ],
+  "quiz": [
+    {
+      "q": "¿Dónde encontraron la joya?",
+      "qEn": "Where did they find the jewel?",
+      "options": [
+        "En el sombrero.",
+        "Dentro de un ganso.",
+        "En el hotel."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "¿Quién robó la joya?",
+      "qEn": "Who stole the jewel?",
+      "options": [
+        "James Ryder.",
+        "El fontanero.",
+        "El señor Baker."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "¿Qué hizo Holmes con Ryder?",
+      "qEn": "What did Holmes do with Ryder?",
+      "options": [
+        "Lo llevó a la policía.",
+        "Le dio dinero.",
+        "Lo dejó ir."
+      ],
+      "answer": 2
+    }
   ]
 }

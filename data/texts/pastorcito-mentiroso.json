@@ -1,0 +1,116 @@
+{
+  "id": "pastorcito-mentiroso",
+  "kind": "story",
+  "level": "A1",
+  "title": "El pastorcito mentiroso",
+  "titleEn": "The Boy Who Cried Wolf",
+  "source": "Retold in simple Spanish from Aesop's Fables (public domain).",
+  "paragraphs": [
+    [
+      {
+        "es": "Un niño cuida las ovejas cerca de un pueblo.",
+        "en": "A boy looks after the sheep near a village."
+      },
+      {
+        "es": "Todos los días está solo en el campo. Está muy aburrido.",
+        "en": "Every day he is alone in the field. He is very bored."
+      },
+      {
+        "es": "Un día tiene una idea.",
+        "en": "One day he has an idea."
+      }
+    ],
+    [
+      {
+        "es": "—¡El lobo! ¡El lobo! —grita—. ¡Ayuda!",
+        "en": "\"The wolf! The wolf!\" he shouts. \"Help!\""
+      },
+      {
+        "es": "Los hombres del pueblo corren al campo para ayudarlo.",
+        "en": "The men of the village run to the field to help him."
+      },
+      {
+        "es": "Pero no hay ningún lobo. El niño se ríe.",
+        "en": "But there is no wolf. The boy laughs."
+      },
+      {
+        "es": "Los hombres no están contentos y vuelven al pueblo.",
+        "en": "The men are not happy and go back to the village."
+      }
+    ],
+    [
+      {
+        "es": "Otro día, el niño grita otra vez: —¡El lobo! ¡El lobo!",
+        "en": "Another day, the boy shouts again: \"The wolf! The wolf!\""
+      },
+      {
+        "es": "Los hombres corren otra vez. Otra vez, no hay lobo.",
+        "en": "The men run again. Again, there is no wolf."
+      },
+      {
+        "es": "—¡Es mentira! —dicen—. ¡Eres un mentiroso!",
+        "en": "\"It's a lie!\" they say. \"You're a liar!\""
+      }
+    ],
+    [
+      {
+        "es": "Una tarde, un lobo de verdad sale del bosque.",
+        "en": "One afternoon, a real wolf comes out of the forest."
+      },
+      {
+        "es": "El niño tiene mucho miedo. —¡El lobo! ¡Por favor, ayuda!",
+        "en": "The boy is very scared. \"The wolf! Please, help!\""
+      },
+      {
+        "es": "Los hombres lo oyen, pero no vienen.",
+        "en": "The men hear him, but they don't come."
+      },
+      {
+        "es": "—Es otra mentira —dicen.",
+        "en": "\"It's another lie,\" they say."
+      }
+    ],
+    [
+      {
+        "es": "El lobo come muchas ovejas.",
+        "en": "The wolf eats many sheep."
+      },
+      {
+        "es": "El niño llora. Ahora entiende: nadie cree a un mentiroso, aunque diga la verdad.",
+        "en": "The boy cries. Now he understands: nobody believes a liar, even when he tells the truth."
+      }
+    ]
+  ],
+  "quiz": [
+    {
+      "q": "¿Qué cuida el niño?",
+      "qEn": "What does the boy look after?",
+      "options": [
+        "Vacas.",
+        "Ovejas.",
+        "Perros."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "¿Por qué no vienen los hombres al final?",
+      "qEn": "Why don't the men come at the end?",
+      "options": [
+        "Creen que es otra mentira.",
+        "Están dormidos.",
+        "Tienen miedo del lobo."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "¿Cuál es la lección?",
+      "qEn": "What is the lesson?",
+      "options": [
+        "Los lobos son buenos.",
+        "Hay que gritar más fuerte.",
+        "Nadie cree a un mentiroso."
+      ],
+      "answer": 2
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "sections": [
     {
       "title": "Stories",
-      "subtitle": "Classic tales retold in simple Spanish",
+      "subtitle": "Fables and classic tales retold in simple Spanish",
       "items": [
         {
           "id": "leon-raton",
@@ -11,6 +11,30 @@
           "level": "A1",
           "kind": "story",
           "by": "Aesop"
+        },
+        {
+          "id": "liebre-tortuga",
+          "title": "La liebre y la tortuga",
+          "titleEn": "The Tortoise and the Hare",
+          "level": "A1",
+          "kind": "story",
+          "by": "Aesop"
+        },
+        {
+          "id": "pastorcito-mentiroso",
+          "title": "El pastorcito mentiroso",
+          "titleEn": "The Boy Who Cried Wolf",
+          "level": "A1",
+          "kind": "story",
+          "by": "Aesop"
+        },
+        {
+          "id": "zapatero-duendes",
+          "title": "El zapatero y los duendes",
+          "titleEn": "The Elves and the Shoemaker",
+          "level": "A2",
+          "kind": "story",
+          "by": "Brothers Grimm"
         },
         {
           "id": "corazon-delator",

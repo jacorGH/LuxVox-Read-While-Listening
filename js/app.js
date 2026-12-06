@@ -4,9 +4,11 @@ import { S, settings, save } from './store.js';
 import * as speech from './speech.js';
 import { rate, newCard, fmtInterval, DAY } from './fsrs.js';
 import { pronounce } from './syllables.js';
+import { confetti, sfx, BADGES, checkBadges, lastWeek } from './fun.js';
+import { viewPractice } from './practice.js';
 import { loadDict, loadLibrary, loadText, sentencesOf, tokenize, formsOf, lookup } from './data.js';
 
-const VERSION = '0.6.0';
+const VERSION = '0.8.0';
 
 /* ---------- tiny DOM helpers ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -97,9 +99,15 @@ let lastActive = Date.now(), listening = false, currentRoute = 'home';
 ['pointerdown', 'keydown', 'scroll', 'touchmove'].forEach(ev => addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
 setInterval(() => {
   if (document.visibilityState !== 'visible') return;
-  if (currentRoute !== 'read' && currentRoute !== 'review') return;
+  if (!['read', 'review', 'practice'].includes(currentRoute)) return;
   if (!listening && Date.now() - lastActive > 90000) return;
+  const goalSec = settings().goal * 60, before = store.today().sec;
   store.addSeconds(5);
+  if (before < goalSec && store.today().sec >= goalSec) {
+    confetti(140); sfx('win');
+    toast('🎯 ¡Meta cumplida! Daily goal reached');
+    checkBadges(toast);
+  }
   const chip = $('#goalchip');
   if (chip) chip.textContent = goalText();
 }, 5000);
@@ -154,9 +162,10 @@ const view = $('#view');
 let cleanup = null;
 
 function route() {
-  const [, name = '', arg] = (location.hash.slice(1) || '/').split('/');
+  const [, name = '', arg, arg2] = (location.hash.slice(1) || '/').split('/');
   if (cleanup) { cleanup(); cleanup = null; }
   closePopover();
+  document.querySelectorAll('.sheet-back').forEach(x => x.remove());
   speech.stop();
   listening = false;
   currentRoute = name || 'home';
@@ -164,7 +173,7 @@ function route() {
   document.querySelectorAll('#tabbar a').forEach(a => a.classList.toggle('active', a.dataset.r === currentRoute));
   view.replaceChildren();
   scrollTo(0, 0);
-  const views = { home: viewHome, read: () => viewRead(decodeURIComponent(arg || '')), review: viewReview, words: viewWords, settings: viewSettings };
+  const views = { home: viewHome, read: () => viewRead(decodeURIComponent(arg || '')), review: viewReview, practice: () => viewPractice(view, { h, icon, say, toast, goalText, updateBadge, route }, arg, arg2), words: viewWords, settings: viewSettings };
   Promise.resolve((views[currentRoute] || viewHome)()).catch(err => {
     console.error(err);
     view.append(h('div', { class: 'card error' }, h('h3', {}, 'Something went wrong'), h('p', {}, String(err.message || err)), h('a', { class: 'btn ghost', href: '#/' }, 'Back to library')));
@@ -193,14 +202,25 @@ async function viewHome() {
   let lastItem = null;
   for (const sec of lib.sections) for (const it of sec.items) if (it.id === last) lastItem = it;
 
+  const week = lastWeek(), maxMin = Math.max(goal, ...week.map(d => d.min));
+  const earned = BADGES.filter(b => S().badges?.[b.id]);
+  const wotdSlot = h('div');
   view.append(
     h('header', { class: 'home-head' }, logo(), h('div', {}, h('h1', {}, 'LuxVox'), h('p', { class: 'tag' }, 'Read While Listening · 10 minutes a day'))),
-    h('section', { class: 'today card' },
-      ring(Math.min(1, t.sec / (goal * 60)), Math.floor(t.sec / 60), `of ${goal} min`),
-      h('div', { class: 'stats' },
-        stat('🔥 ' + streak, 'day streak'),
-        stat(known, 'known words'),
-        stat(learning, 'learning'))),
+    h('section', { class: 'card today-wrap' },
+      h('div', { class: 'today' },
+        ring(Math.min(1, t.sec / (goal * 60)), Math.floor(t.sec / 60), `of ${goal} min`),
+        h('div', { class: 'stats' },
+          stat('🔥 ' + streak, 'day streak'),
+          stat(known, 'known words'),
+          stat(learning, 'learning'))),
+      h('div', { class: 'week', 'aria-label': 'Minutes read in the last 7 days' },
+        week.map(d => h('div', { class: 'wk' + (d.min >= goal ? ' met' : '') + (d.today ? ' today' : ''), title: `${d.min} min` },
+          h('i', { style: `height:${Math.max(4, (d.min / maxMin) * 46)}px` }), h('span', {}, d.label))))),
+    h('button', { class: 'badges-btn', onclick: openBadges },
+      h('span', {}, `🏅 Badges · ${earned.length}/${BADGES.length}`),
+      h('span', { class: 'mini' }, earned.slice(-4).map(b => b.icon).join('') || '—')),
+    wotdSlot,
     h('div', { class: 'home-actions' },
       lastItem ? h('a', { class: 'btn primary', href: `#/read/${lastItem.id}` }, icon('book'), ' Continue: ', lastItem.title) : null,
       nDue ? h('a', { class: 'btn learn', href: '#/review' }, icon('cards'), ` Review ${nDue} word${nDue > 1 ? 's' : ''}`) : null)
@@ -228,6 +248,47 @@ async function viewHome() {
     }
   }
   view.append(h('p', { class: 'foot' }, 'Tap a word to see what it means. Long-press a sentence to see it in English. 🎧 = free audiobook recordings.'));
+
+  // Word of the day: a word from your library you don't know yet (same word all day)
+  const allIds = lib.sections.flatMap(sec => sec.items.map(it => it.id));
+  Promise.all([loadDict(), ...allIds.map(id => loadText(id))]).then(([, ...texts]) => {
+    const where = new Map();
+    for (const text of texts) for (const sent of sentencesOf(text)) for (const tok of tokenize(sent.es)) {
+      if (tok.w && !where.has(tok.k)) where.set(tok.k, { sent, text });
+    }
+    const ok = k => k.length >= 4 && lookup(k)?.pos && lookup(k).pos !== 'name' && store.wordStatus(k) !== 'known';
+    // prefer dictionary forms (dormir, casa) over inflected ones (duerme, casas)
+    let pool = [...where.keys()].filter(k => ok(k) && lookup(k).lemma.toLowerCase() === k).sort();
+    if (!pool.length) pool = [...where.keys()].filter(ok).sort();
+    if (!pool.length) return;
+    let hsh = 0; for (const ch of store.todayKey()) hsh = (hsh * 31 + ch.charCodeAt(0)) >>> 0;
+    const k = pool[hsh % pool.length], e = lookup(k), { sent, text } = where.get(k);
+    const card = h('section', { class: 'card wotd' },
+      h('div', { class: 'wotd-label' }, '✨ Palabra del día · Word of the day'),
+      h('div', { class: 'wotd-row' },
+        h('button', { class: 'icon-btn spk', 'aria-label': 'Play word', onclick: () => { say(k, true); } }, icon('speaker')),
+        h('div', {}, h('div', { class: 'wotd-word' }, k), h('div', { class: 'wotd-pron' }, pronounce(k)))),
+      h('div', { class: 'wotd-en' }, e.en, h('span', { class: 'muted', style: 'font-weight:400;font-size:14px' }, ` · ${e.lemma}`)),
+      h('p', { class: 'wotd-sent' }, highlightIn(sent.es, k), ' ', h('button', { class: 'icon-btn tiny', 'aria-label': 'Play sentence', onclick: () => say(sent.es) }, icon('speaker'))),
+      h('p', { class: 'muted', style: 'font-size:13px;margin:4px 0 0' }, `— ${text.title}`),
+      store.wordStatus(k) === 'learning'
+        ? h('p', { class: 'wc-status' }, '✓ Already in your review deck')
+        : h('div', { class: 'wc-actions' },
+            h('button', { class: 'btn know', onclick: () => { store.setKnown(k); sfx('know'); checkBadges(toast); route(); } }, 'I know it'),
+            h('button', { class: 'btn learn', onclick: () => { store.setLearning(k, newCard(), { es: sent.es, en: sent.en, text: text.id, form: k }); sfx('learn'); toast('Added to your review deck'); checkBadges(toast); updateBadge(); route(); } }, 'Learn')));
+    wotdSlot.replaceWith(card);
+  }).catch(() => {});
+}
+
+function openBadges() {
+  const got = S().badges || {};
+  const close = () => back.remove();
+  const back = h('div', { class: 'sheet-back', onclick: e => { if (e.target === back) close(); } },
+    h('div', { class: 'sheet', role: 'dialog', 'aria-label': 'Badges' },
+      h('h3', {}, `🏅 Badges · ${BADGES.filter(b => got[b.id]).length}/${BADGES.length}`, h('button', { class: 'icon-btn', 'aria-label': 'Close', onclick: close }, icon('x'))),
+      h('div', { class: 'badge-grid' }, BADGES.map(b => h('div', { class: 'badge' + (got[b.id] ? '' : ' locked') },
+        h('div', { class: 'bi' }, b.icon), h('b', {}, b.name), h('small', {}, b.desc))))));
+  document.body.append(back);
 }
 
 /* ---------- Reader ---------- */
@@ -338,12 +399,51 @@ async function viewRead(id) {
             now.forEach(k => { store.setKnown(k); refreshWord(k); });
             S().finished[id] = Date.now(); save();
             toast(`${now.length} words marked as known`);
+            delete S().place[id]; save();
+            confetti(); sfx('win'); checkBadges(toast);
             renderFinish();
           } }, icon('check'), ` Finish · mark ${fresh.length} as known`)
-        : h('button', { class: 'btn primary block', onclick: () => { S().finished[id] = Date.now(); save(); location.hash = '#/'; } }, icon('check'), ' Finish'),
+        : h('button', { class: 'btn primary block', onclick: () => { S().finished[id] = Date.now(); delete S().place[id]; save(); confetti(); sfx('win'); checkBadges(toast); setTimeout(() => { location.hash = '#/'; }, 900); } }, icon('check'), ' Finish'),
       h('a', { class: 'btn ghost block', href: '#/' }, 'Back to library'));
   }
   renderFinish();
+
+  /* comprehension quiz (stories) */
+  if (text.quiz?.length) {
+    const n = text.quiz.length;
+    let answered = 0, correct = 0;
+    const scoreEl = h('div', { class: 'sq-score', hidden: true });
+    const qbox = h('section', { class: 'squiz card' },
+      h('h3', {}, '🧩 ¿Entendiste?'),
+      h('p', { class: 'hint', style: 'margin:2px 0 0' }, 'Quick quiz: did you understand the story?'));
+    text.quiz.forEach((q, qi) => {
+      let done = false;
+      const btns = q.options.map((o, oi) => h('button', { class: 'opt', onclick: () => pick(oi) }, o));
+      function pick(oi) {
+        if (done) return;
+        done = true;
+        const ok = oi === q.answer;
+        btns[q.answer].classList.add('right');
+        if (!ok) btns[oi].classList.add('wrong');
+        sfx(ok ? 'good' : 'again');
+        answered++; if (ok) correct++;
+        if (answered === n) {
+          const sc = correct / n;
+          S().quizzes[id] = Math.max(S().quizzes[id] || 0, sc); save();
+          scoreEl.hidden = false;
+          scoreEl.textContent = sc === 1 ? `¡Perfecto! ${correct}/${n} 🎉` : `${correct}/${n} correct. Read it again and try once more!`;
+          if (sc === 1) { confetti(); sfx('win'); }
+          checkBadges(toast);
+        }
+      }
+      qbox.append(h('div', { class: 'sq' },
+        h('div', { class: 'sq-q' }, `${qi + 1}. ${q.q}`),
+        h('div', { class: 'sq-en' }, q.qEn),
+        h('div', { class: 'opts' }, btns)));
+    });
+    qbox.append(scoreEl);
+    article.append(qbox);
+  }
   article.append(finish);
 
   /* listening */
@@ -463,7 +563,12 @@ async function viewRead(id) {
     const e = lookup(k, text, s);
     const status = store.wordStatus(k);
     const custom = S().custom[k];
-    const done = msg => { refreshWord(k); renderFinish(); closePopover(); updateBadge(); if (msg) toast(msg); };
+    const done = msg => {
+      const st2 = store.wordStatus(k);
+      sfx(st2 === 'known' ? 'know' : st2 === 'learning' ? 'learn' : 'pop');
+      refreshWord(k); renderFinish(); closePopover(); updateBadge(); if (msg) toast(msg);
+      checkBadges(toast);
+    };
 
     let meaning;
     if (e) meaning = h('div', { class: 'wc-en' }, e.en);
@@ -561,7 +666,28 @@ async function viewRead(id) {
     article,
     listenBar);
 
-  cleanup = () => { player.pause(); audios.forEach(a => a.pause()); };
+  // remember where you were reading
+  const saved = S().place?.[id];
+  if (saved > 0 && units[saved]) {
+    requestAnimationFrame(() => {
+      units[saved].el.scrollIntoView({ block: 'center' });
+      units[saved].el.classList.add('pressing');
+      setTimeout(() => units[saved].el.classList.remove('pressing'), 1200);
+    });
+    player.i = saved;
+    toast('📍 Picked up where you left off');
+  }
+  let placeTimer = null;
+  const onScroll = () => {
+    clearTimeout(placeTimer);
+    placeTimer = setTimeout(() => {
+      const n = units.findIndex(u => u.el.getBoundingClientRect().bottom > 90);
+      if (n >= 0) { S().place[id] = n; save(); }
+    }, 400);
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+
+  cleanup = () => { player.pause(); audios.forEach(a => a.pause()); removeEventListener('scroll', onScroll); clearTimeout(placeTimer); };
 }
 
 /* ---------- Review ---------- */
@@ -575,7 +701,8 @@ function viewReview() {
   const queue = [...due];
   // mix new words in after every few reviews
   fresh.forEach((k, n) => queue.splice(Math.min(queue.length, (n + 1) * 4 - 1), 0, k));
-  let done = 0;
+  let done = 0, combo = 0, bestCombo = 0, firstTry = 0, answered = 0;
+  const missed = new Set();
   const wrap = h('div', { class: 'review' });
   view.append(h('header', { class: 'page-head' }, h('h1', {}, 'Review'), h('span', { class: 'goalchip', id: 'goalchip' }, goalText())), wrap);
 
@@ -596,7 +723,18 @@ function viewReview() {
   function show() {
     wrap.replaceChildren();
     if (!queue.length) {
-      wrap.append(h('div', { class: 'card empty' }, h('div', { class: 'big-emoji' }, '🎉'), h('h3', {}, '¡Muy bien!'), h('p', {}, `You reviewed ${done} word${done === 1 ? '' : 's'}.`), h('a', { class: 'btn primary', href: '#/' }, 'Back to reading')));
+      const acc = answered ? Math.round((firstTry / answered) * 100) : 100;
+      const stars = acc >= 90 ? '⭐⭐⭐' : acc >= 70 ? '⭐⭐' : '⭐';
+      wrap.append(h('div', { class: 'card empty' },
+        h('div', { class: 'big-emoji' }, stars),
+        h('h3', {}, acc >= 90 ? '¡Excelente!' : acc >= 70 ? '¡Muy bien!' : '¡Buen trabajo!'),
+        h('div', { class: 'summary-stats' },
+          h('div', {}, h('b', {}, done), h('span', {}, 'reviewed')),
+          h('div', {}, h('b', {}, acc + '%'), h('span', {}, 'first try')),
+          h('div', {}, h('b', {}, '🔥' + bestCombo), h('span', {}, 'best combo'))),
+        h('a', { class: 'btn primary', href: '#/' }, 'Back to reading')));
+      if (done) { confetti(acc >= 90 ? 160 : 90); sfx('win'); }
+      checkBadges(toast);
       updateBadge();
       return;
     }
@@ -630,7 +768,8 @@ function viewReview() {
         ctx.es ? h('p', { class: 'rv-ctx' }, highlightIn(ctx.es, k), ' ', h('button', { class: 'icon-btn tiny', 'aria-label': 'Play sentence', onclick: ev => { ev.stopPropagation(); say(ctx.es); } }, icon('speaker'))) : null,
         ans),
       showBtn, grades,
-      h('button', { class: 'linkish center', onclick: () => { store.setKnown(k); queue.shift(); done++; toast('Moved to known words'); updateBadge(); show(); } }, 'I know this word — stop reviewing it'));
+      h('div', { class: 'combo', id: 'combo' }, combo >= 2 ? `🔥 ${combo} in a row` : ''),
+      h('button', { class: 'linkish center', onclick: () => { store.setKnown(k); sfx('know'); queue.shift(); done++; toast('Moved to known words'); updateBadge(); show(); } }, 'I know this word — stop reviewing it'));
 
     if (settings().autoplay) say(shown, true);
 
@@ -638,6 +777,9 @@ function viewReview() {
     function answer(g) {
       store.updateCard(k, rate(w.card, g));
       store.today().reviews++; save();
+      if (!missed.has(k)) { answered++; if (g > 1) firstTry++; }
+      if (g === 1) { missed.add(k); combo = 0; sfx('again'); }
+      else { combo++; bestCombo = Math.max(bestCombo, combo); sfx(combo >= 3 && combo % 5 === 0 ? 'combo' : 'good'); }
       queue.shift();
       if (g === 1) queue.splice(Math.min(queue.length, 3), 0, k); else done++;
       updateBadge();
@@ -729,7 +871,8 @@ async function viewSettings() {
       h('button', { class: 'btn ghost', onclick: () => say('Hola. Lámpara es a mis pies tu palabra.') }, icon('speaker'), ' Test voice'),
       h('p', { class: 'hint' }, 'iPhone web apps can only use the standard voices, not Enhanced or Premium ones. Texts with recorded audio (made in TTS Studio) play that recording instead.'),
       row('Say words when tapped', toggle(st.speakOnTap, v => { st.speakOnTap = v; save(); })),
-      row('Say words in review', toggle(st.autoplay, v => { st.autoplay = v; save(); }))),
+      row('Say words in review', toggle(st.autoplay, v => { st.autoplay = v; save(); })),
+      row('Sound effects', toggle(st.sounds, v => { st.sounds = v; save(); if (v) sfx('know'); }))),
     h('section', { class: 'card sgroup' },
       h('h3', {}, 'Reading'),
       row('English translation', segmented(['off', 'tap', 'on'], st.en, ['Off', 'Tap', 'On'], v => { st.en = v; save(); }), 'Long-press any sentence to show its English, in any mode'),
@@ -763,6 +906,7 @@ function exportBackup() {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(true); });
 speech.loadVoices();
 loadDict().catch(() => {});
+checkBadges(toast); // award anything already earned before the first screen draws
 route();
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {

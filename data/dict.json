@@ -41,6 +41,12 @@
 "verb",
 "Imperfect: a repeated or ongoing past action."
 ],
+"aburrido": [
+"aburrido",
+"bored; boring",
+"adj",
+"estar aburrido = to be bored; ser aburrido = to be boring."
+],
 "acontecieron": [
 "acontecer",
 "happened; took place",
@@ -56,6 +62,12 @@
 "acostar",
 "lying down; in bed",
 "adj"
+],
+"acuesta": [
+"acostarse",
+"lies down",
+"verb",
+"\"se acuesta\" = she lies down / goes to bed."
 ],
 "adelante": [
 "adelante",
@@ -191,6 +203,11 @@
 "Andrew",
 "name"
 ],
+"animales": [
+"animal",
+"animals",
+"noun"
+],
 "anoche": [
 "anoche",
 "last night",
@@ -287,6 +304,23 @@
 "adv",
 "Without an accent: even. With one (aún): still/yet."
 ],
+"aunque": [
+"aunque",
+"even if; although",
+"conj",
+"\"aunque diga la verdad\" = even if he tells the truth (subjunctive)."
+],
+"ay": [
+"ay",
+"oh!; ouch!",
+"interj"
+],
+"ayuda": [
+"ayuda",
+"help",
+"noun",
+"¡Ayuda! = Help! (Also: he/she helps.)"
+],
 "ayudante": [
 "ayudante",
 "assistant; helper",
@@ -303,6 +337,12 @@
 "to help him",
 "verb"
 ],
+"ayudaron": [
+"ayudar",
+"helped",
+"verb",
+"Preterite (they)."
+],
 "azul": [
 "azul",
 "blue",
@@ -313,6 +353,12 @@
 "years",
 "noun",
 "\"hace años\" = years ago."
+],
+"bailaron": [
+"bailar",
+"danced",
+"verb",
+"Preterite (they)."
 ],
 "bajo": [
 "bajo",
@@ -417,6 +463,12 @@
 "Bethabara",
 "name"
 ],
+"bien": [
+"bien",
+"well; fine",
+"adv",
+"\"le fue bien\" = things went well for him."
+],
 "blanca": [
 "blanco",
 "white",
@@ -442,6 +494,11 @@
 "bosque",
 "forest; woods",
 "noun"
+],
+"bravo": [
+"bravo",
+"bravo!; well done!",
+"interj"
 ],
 "brillaba": [
 "brillar",
@@ -542,9 +599,19 @@
 "camel",
 "noun"
 ],
+"camina": [
+"caminar",
+"walks",
+"verb"
+],
 "camino": [
 "camino",
 "path; road; way",
+"noun"
+],
+"camisas": [
+"camisa",
+"shirts",
 "noun"
 ],
 "campana": [
@@ -562,6 +629,12 @@
 "cantante",
 "singer",
 "noun"
+],
+"cantaron": [
+"cantar",
+"sang",
+"verb",
+"Preterite (they)."
 ],
 "capernaum": [
 "Capernaum",
@@ -583,6 +656,12 @@
 "carne",
 "flesh; meat",
 "noun"
+],
+"carrera": [
+"carrera",
+"race",
+"noun",
+"Also: career, or a university degree."
 ],
 "carta": [
 "carta",
@@ -724,6 +803,11 @@
 "verb",
 "\"no me comas\" = don't eat me. Negative commands use the subjunctive."
 ],
+"come": [
+"comer",
+"eats",
+"verb"
+],
 "comenzó": [
 "comenzar",
 "began",
@@ -827,6 +911,12 @@
 "noun",
 "\"en ti tomo contentamiento\" = in you I am well pleased."
 ],
+"contentos": [
+"contento",
+"happy; pleased",
+"adj",
+"\"se pusieron muy contentos\" = they became very happy."
+],
 "contestó": [
 "contestar",
 "answered",
@@ -875,6 +965,12 @@
 "strap; lace",
 "noun"
 ],
+"corren": [
+"correr",
+"run",
+"verb",
+"They run."
+],
 "corriendo": [
 "correr",
 "running",
@@ -910,10 +1006,22 @@
 "cuts",
 "verb"
 ],
+"cortó": [
+"cortar",
+"cut",
+"verb",
+"Preterite."
+],
 "cosas": [
 "cosa",
 "things",
 "noun"
+],
+"cosieron": [
+"coser",
+"sewed",
+"verb",
+"Preterite (they)."
 ],
 "cree": [
 "creer",
@@ -983,6 +1091,11 @@
 "cuero",
 "leather",
 "noun"
+],
+"cuida": [
+"cuidar",
+"looks after; takes care of",
+"verb"
 ],
 "cumplido": [
 "cumplir",
@@ -1073,6 +1186,12 @@
 "leaving",
 "verb",
 "Gerund."
+],
+"dejaron": [
+"dejar",
+"left",
+"verb",
+"Preterite (they)."
 ],
 "dejó": [
 "dejar",
@@ -1230,6 +1349,12 @@
 "ten",
 "num"
 ],
+"diga": [
+"decir",
+"(he) says; tells",
+"verb",
+"Subjunctive of decir, used after \"aunque\"."
+],
 "digas": [
 "decir",
 "say; tell",
@@ -1332,6 +1457,11 @@
 "dos",
 "two",
 "num"
+],
+"duendes": [
+"duende",
+"elves; goblins",
+"noun"
 ],
 "duerme": [
 "dormir",
@@ -1515,6 +1645,12 @@
 "verb",
 "Imperfect."
 ],
+"entiende": [
+"entender",
+"understands",
+"verb",
+"Stem change e → ie."
+],
 "entonces": [
 "entonces",
 "then",
@@ -1604,6 +1740,11 @@
 "you are",
 "verb"
 ],
+"error": [
+"error",
+"mistake; error",
+"noun"
+],
 "es": [
 "ser",
 "is",
@@ -1618,6 +1759,12 @@
 "escalera",
 "stairs",
 "noun"
+],
+"escondieron": [
+"esconderse",
+"hid",
+"verb",
+"\"se escondieron\" = they hid (themselves)."
 ],
 "escondió": [
 "esconder",
@@ -1779,6 +1926,12 @@
 "verb",
 "estar: for location and states."
 ],
+"están": [
+"estar",
+"are",
+"verb",
+"They are."
+],
 "evangelio": [
 "evangelio",
 "gospel",
@@ -1913,6 +2066,12 @@
 "noun",
 "Also: front (en frente = in front)."
 ],
+"frío": [
+"frío",
+"cold",
+"noun",
+"tener frío = to be cold (a person)."
+],
 "fue": [
 "ir",
 "went; was",
@@ -1975,6 +2134,11 @@
 "Galilee",
 "name"
 ],
+"gana": [
+"ganar",
+"wins",
+"verb"
+],
 "ganso": [
 "ganso",
 "goose",
@@ -2032,6 +2196,12 @@
 "gritar",
 "shouts",
 "verb"
+],
+"gritan": [
+"gritar",
+"shout",
+"verb",
+"They shout."
 ],
 "gritar": [
 "gritar",
@@ -2151,6 +2321,11 @@
 "hacer": [
 "hacer",
 "to do; to make",
+"verb"
+],
+"hacerles": [
+"hacer + les",
+"to make (for) them",
 "verb"
 ],
 "hacerlo": [
@@ -2383,6 +2558,11 @@
 "was going",
 "verb",
 "Imperfect of ir. \"iba a casarse\" = was going to get married."
+],
+"idea": [
+"idea",
+"idea",
+"noun"
 ],
 "impele": [
 "impeler",
@@ -2624,6 +2804,16 @@
 "milk",
 "noun"
 ],
+"lejos": [
+"lejos",
+"far",
+"adv"
+],
+"lenta": [
+"lento",
+"slow",
+"adj"
+],
 "lepra": [
 "lepra",
 "leprosy",
@@ -2671,6 +2861,11 @@
 "free",
 "adj"
 ],
+"liebre": [
+"liebre",
+"hare",
+"noun"
+],
 "liga": [
 "liga",
 "league",
@@ -2691,6 +2886,12 @@
 "clean",
 "adj",
 "\"sé limpio\" = be clean."
+],
+"listos": [
+"listo",
+"ready",
+"adj",
+"estar listo = to be ready; ser listo = to be clever."
 ],
 "llamaba": [
 "llamarse",
@@ -2751,6 +2952,12 @@
 "verb",
 "Gerund."
 ],
+"llegaron": [
+"llegar",
+"arrived",
+"verb",
+"Preterite (they)."
+],
 "lleno": [
 "lleno",
 "full",
@@ -2768,6 +2975,11 @@
 "verb",
 "\"se llevó\" = took (with him)."
 ],
+"llora": [
+"llorar",
+"cries",
+"verb"
+],
 "llorando": [
 "llorar",
 "crying",
@@ -2779,6 +2991,11 @@
 "it; him",
 "pron",
 "\"lo que\" = what / the thing that."
+],
+"lobo": [
+"lobo",
+"wolf",
+"noun"
 ],
 "loco": [
 "loco",
@@ -2946,15 +3163,35 @@
 "mind",
 "noun"
 ],
+"mentira": [
+"mentira",
+"lie",
+"noun"
+],
+"mentiroso": [
+"mentiroso",
+"liar",
+"noun"
+],
 "mercado": [
 "mercado",
 "market",
+"noun"
+],
+"mesa": [
+"mesa",
+"table",
 "noun"
 ],
 "mesías": [
 "Mesías",
 "Messiah",
 "name"
+],
+"meta": [
+"meta",
+"finish line; goal",
+"noun"
 ],
 "metal": [
 "metal",
@@ -3000,6 +3237,11 @@
 "looking at",
 "verb",
 "Gerund."
+],
+"mirar": [
+"mirar",
+"to watch; to look",
+"verb"
 ],
 "mire": [
 "mirar",
@@ -3066,6 +3308,11 @@
 "moved",
 "verb",
 "\"se movió\" = moved (by itself)."
+],
+"muchas": [
+"mucho",
+"many",
+"adj"
 ],
 "mucho": [
 "mucho",
@@ -3205,6 +3452,17 @@
 "adj",
 "\"por ninguna razón\" = for no reason at all."
 ],
+"ningún": [
+"ninguno",
+"no; not any",
+"adj",
+"ninguno shortens to ningún before a masculine noun."
+],
+"niño": [
+"niño",
+"boy; child",
+"noun"
+],
 "no": [
 "no",
 "no; not",
@@ -3335,10 +3593,21 @@
 "another; other",
 "adj"
 ],
+"ovejas": [
+"oveja",
+"sheep",
+"noun"
+],
 "oye": [
 "oír",
 "hears",
 "verb"
+],
+"oyen": [
+"oír",
+"hear",
+"verb",
+"They hear."
 ],
 "oyeran": [
 "oír",
@@ -3392,6 +3661,12 @@
 "father",
 "noun"
 ],
+"pagó": [
+"pagar",
+"paid",
+"verb",
+"Preterite."
+],
 "palabras": [
 "palabra",
 "words",
@@ -3407,9 +3682,19 @@
 "panel",
 "noun"
 ],
+"pantalones": [
+"pantalón",
+"trousers; pants",
+"noun"
+],
 "papel": [
 "papel",
 "paper; note",
+"noun"
+],
+"par": [
+"par",
+"pair",
 "noun"
 ],
 "para": [
@@ -3417,9 +3702,19 @@
 "for; to; in order to",
 "prep"
 ],
+"parar": [
+"parar",
+"to stop",
+"verb"
+],
 "pared": [
 "pared",
 "wall",
+"noun"
+],
+"pares": [
+"par",
+"pairs",
 "noun"
 ],
 "parte": [
@@ -3433,6 +3728,12 @@
 "parts; places",
 "noun",
 "\"de todas partes\" = from everywhere."
+],
+"pasa": [
+"pasar",
+"passes",
+"verb",
+"\"pasa al lado de\" = passes by."
 ],
 "pasando": [
 "pasar",
@@ -3504,6 +3805,12 @@
 "small; little",
 "adj"
 ],
+"pequeñitos": [
+"pequeño",
+"tiny",
+"adj",
+"-ito makes it even smaller: pequeño → pequeñito."
+],
 "pequeño": [
 "pequeño",
 "small; little",
@@ -3525,6 +3832,11 @@
 "forgiveness; sorry",
 "noun",
 "Also: Perdón = Excuse me / Sorry."
+],
+"perfectos": [
+"perfecto",
+"perfect",
+"adj"
 ],
 "periódico": [
 "periódico",
@@ -3562,6 +3874,12 @@
 "piedra",
 "stone",
 "noun"
+],
+"piensa": [
+"pensar",
+"thinks",
+"verb",
+"Stem change e → ie."
 ],
 "platito": [
 "plato",
@@ -3741,6 +4059,12 @@
 "verb",
 "Irregular preterite."
 ],
+"pueblo": [
+"pueblo",
+"village; town",
+"noun",
+"Also: people, nation."
+],
 "puede": [
 "poder",
 "can",
@@ -3761,6 +4085,12 @@
 "pues",
 "then; so; well",
 "conj"
+],
+"pusieron": [
+"ponerse",
+"became; put on",
+"verb",
+"\"se pusieron contentos\" = they became happy."
 ],
 "puso": [
 "poner",
@@ -3783,6 +4113,12 @@
 "that; who; which",
 "conj",
 "Without an accent: that/who. With one (qué): what?"
+],
+"quedaba": [
+"quedar",
+"was left; remained",
+"verb",
+"\"le quedaba\" = he had left."
 ],
 "quedará": [
 "quedar",
@@ -3897,6 +4233,11 @@
 "nets",
 "noun"
 ],
+"regalos": [
+"regalo",
+"presents; gifts",
+"noun"
+],
 "reino": [
 "reino",
 "kingdom",
@@ -3961,6 +4302,12 @@
 "adj",
 "Also: delicious (food)."
 ],
+"rico": [
+"rico",
+"rich",
+"adj",
+"Also: delicious."
+],
 "riñó": [
 "reñir",
 "rebuked; scolded",
@@ -4014,6 +4361,16 @@
 "James Ryder",
 "Ryder",
 "name"
+],
+"rápida": [
+"rápido",
+"fast; quick",
+"adj"
+],
+"rápido": [
+"rápido",
+"fast; quickly",
+"adv"
 ],
 "ríe": [
 "reír",
@@ -4069,6 +4426,11 @@
 "verb",
 "tú command of salir. (Also a noun: salt.)"
 ],
+"sale": [
+"salir",
+"comes out; goes out",
+"verb"
+],
 "salido": [
 "salir",
 "having gone out",
@@ -4080,6 +4442,12 @@
 "going out; leaving",
 "verb",
 "Gerund."
+],
+"salieron": [
+"salir",
+"went out; left",
+"verb",
+"Preterite (they)."
 ],
 "salir": [
 "salir",
@@ -4578,6 +4946,12 @@
 "has; you have (formal)",
 "verb"
 ],
+"tienen": [
+"tener",
+"have",
+"verb",
+"They have. \"tienen frío\" = they are cold."
+],
 "tienes": [
 "tener",
 "you have",
@@ -4648,11 +5022,22 @@
 "verb",
 "Preterite."
 ],
+"tortuga": [
+"tortuga",
+"tortoise; turtle",
+"noun"
+],
 "trabajaba": [
 "trabajar",
 "worked",
 "verb",
 "Imperfect."
+],
+"trabajaron": [
+"trabajar",
+"worked",
+"verb",
+"Preterite (they)."
 ],
 "trabajo": [
 "trabajo",
@@ -4941,6 +5326,12 @@
 "verb",
 "Stem change e → ie."
 ],
+"vienen": [
+"venir",
+"come",
+"verb",
+"They come."
+],
 "vieres": [
 "ver",
 "you see; you shall see",
@@ -4993,6 +5384,12 @@
 "verb",
 "Preterite."
 ],
+"vistieron": [
+"vestirse",
+"got dressed",
+"verb",
+"\"se vistieron\" = they got dressed."
+],
 "vistió": [
 "vestirse",
 "dressed (up)",
@@ -5033,6 +5430,12 @@
 "will",
 "noun"
 ],
+"volvieron": [
+"volver",
+"came back; returned",
+"verb",
+"Preterite (they)."
+],
 "volviéndose": [
 "volverse",
 "turning around",
@@ -5068,6 +5471,12 @@
 "voice",
 "noun"
 ],
+"vuelven": [
+"volver",
+"go back; return",
+"verb",
+"They go back."
+],
 "watson": [
 "Watson",
 "Watson",
@@ -5095,6 +5504,12 @@
 "I",
 "pron"
 ],
+"zapatero": [
+"zapatero",
+"shoemaker",
+"noun",
+"zapato = shoe."
+],
 "zapato": [
 "zapato",
 "shoe",
@@ -5109,6 +5524,11 @@
 "Zebedeo",
 "Zebedee",
 "name"
+],
+"zorro": [
+"zorro",
+"fox",
+"noun"
 ],
 "á": [
 "a",

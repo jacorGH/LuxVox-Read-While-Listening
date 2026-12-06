@@ -7,50 +7,178 @@
   "source": "Retold in simple Spanish from Edgar Allan Poe's \"The Tell-Tale Heart\" (1843, public domain).",
   "paragraphs": [
     [
-      { "es": "¡Es verdad! Estoy nervioso, muy nervioso.", "en": "It's true! I am nervous, very nervous." },
-      { "es": "Pero ¿por qué dices que estoy loco?", "en": "But why do you say that I am crazy?" },
-      { "es": "Escucha mi historia y vas a ver que tengo la mente clara.", "en": "Listen to my story and you will see that my mind is clear." }
+      {
+        "es": "¡Es verdad! Estoy nervioso, muy nervioso.",
+        "en": "It's true! I am nervous, very nervous."
+      },
+      {
+        "es": "Pero ¿por qué dices que estoy loco?",
+        "en": "But why do you say that I am crazy?"
+      },
+      {
+        "es": "Escucha mi historia y vas a ver que tengo la mente clara.",
+        "en": "Listen to my story and you will see that my mind is clear."
+      }
     ],
     [
-      { "es": "Yo vivía con un hombre viejo.", "en": "I lived with an old man." },
-      { "es": "Era un buen hombre y nunca me hizo daño.", "en": "He was a good man and he never hurt me." },
-      { "es": "No quería su dinero.", "en": "I did not want his money." },
-      { "es": "Era su ojo.", "en": "It was his eye." },
-      { "es": "Tenía un ojo pálido y azul, como el ojo de un buitre.", "en": "He had a pale blue eye, like the eye of a vulture." },
-      { "es": "Cuando me miraba, la sangre se me helaba.", "en": "When he looked at me, my blood ran cold." },
-      { "es": "Por eso decidí cerrar ese ojo para siempre.", "en": "That is why I decided to close that eye forever." }
+      {
+        "es": "Yo vivía con un hombre viejo.",
+        "en": "I lived with an old man."
+      },
+      {
+        "es": "Era un buen hombre y nunca me hizo daño.",
+        "en": "He was a good man and he never hurt me."
+      },
+      {
+        "es": "No quería su dinero.",
+        "en": "I did not want his money."
+      },
+      {
+        "es": "Era su ojo.",
+        "en": "It was his eye."
+      },
+      {
+        "es": "Tenía un ojo pálido y azul, como el ojo de un buitre.",
+        "en": "He had a pale blue eye, like the eye of a vulture."
+      },
+      {
+        "es": "Cuando me miraba, la sangre se me helaba.",
+        "en": "When he looked at me, my blood ran cold."
+      },
+      {
+        "es": "Por eso decidí cerrar ese ojo para siempre.",
+        "en": "That is why I decided to close that eye forever."
+      }
     ],
     [
-      { "es": "Cada noche, a medianoche, abría su puerta muy despacio.", "en": "Every night, at midnight, I opened his door very slowly." },
-      { "es": "Durante siete noches, el ojo estaba cerrado, y no pude hacerlo.", "en": "For seven nights, the eye was closed, and I could not do it." },
-      { "es": "La octava noche, el viejo despertó.", "en": "On the eighth night, the old man woke up." },
-      { "es": "—¿Quién está ahí? —gritó en la oscuridad.", "en": "\"Who is there?\" he shouted in the darkness." },
-      { "es": "Yo no dije nada.", "en": "I said nothing." }
+      {
+        "es": "Cada noche, a medianoche, abría su puerta muy despacio.",
+        "en": "Every night, at midnight, I opened his door very slowly."
+      },
+      {
+        "es": "Durante siete noches, el ojo estaba cerrado, y no pude hacerlo.",
+        "en": "For seven nights, the eye was closed, and I could not do it."
+      },
+      {
+        "es": "La octava noche, el viejo despertó.",
+        "en": "On the eighth night, the old man woke up."
+      },
+      {
+        "es": "—¿Quién está ahí? —gritó en la oscuridad.",
+        "en": "\"Who is there?\" he shouted in the darkness."
+      },
+      {
+        "es": "Yo no dije nada.",
+        "en": "I said nothing."
+      }
     ],
     [
-      { "es": "Entonces oí un sonido bajo, como un reloj envuelto en algodón.", "en": "Then I heard a low sound, like a watch wrapped in cotton." },
-      { "es": "Era el corazón del viejo.", "en": "It was the old man's heart." },
-      { "es": "Latía cada vez más fuerte, y yo tenía miedo de que los vecinos lo oyeran.", "en": "It beat louder and louder, and I was afraid that the neighbors would hear it." },
-      { "es": "Esa noche hice lo que quería hacer, y escondí al viejo debajo del suelo.", "en": "That night I did what I wanted to do, and I hid the old man under the floor." }
+      {
+        "es": "Entonces oí un sonido bajo, como un reloj envuelto en algodón.",
+        "en": "Then I heard a low sound, like a watch wrapped in cotton."
+      },
+      {
+        "es": "Era el corazón del viejo.",
+        "en": "It was the old man's heart."
+      },
+      {
+        "es": "Latía cada vez más fuerte, y yo tenía miedo de que los vecinos lo oyeran.",
+        "en": "It beat louder and louder, and I was afraid that the neighbors would hear it."
+      },
+      {
+        "es": "Esa noche hice lo que quería hacer, y escondí al viejo debajo del suelo.",
+        "en": "That night I did what I wanted to do, and I hid the old man under the floor."
+      }
     ],
     [
-      { "es": "A las cuatro de la mañana, tres policías llamaron a la puerta.", "en": "At four in the morning, three police officers knocked at the door." },
-      { "es": "Un vecino había oído un grito.", "en": "A neighbor had heard a scream." },
-      { "es": "Yo sonreí y los invité a entrar.", "en": "I smiled and invited them in." },
-      { "es": "¿Qué podía temer?", "en": "What did I have to fear?" },
-      { "es": "Nos sentamos en la habitación del viejo, justo encima de él.", "en": "We sat in the old man's room, right above him." }
+      {
+        "es": "A las cuatro de la mañana, tres policías llamaron a la puerta.",
+        "en": "At four in the morning, three police officers knocked at the door."
+      },
+      {
+        "es": "Un vecino había oído un grito.",
+        "en": "A neighbor had heard a scream."
+      },
+      {
+        "es": "Yo sonreí y los invité a entrar.",
+        "en": "I smiled and invited them in."
+      },
+      {
+        "es": "¿Qué podía temer?",
+        "en": "What did I have to fear?"
+      },
+      {
+        "es": "Nos sentamos en la habitación del viejo, justo encima de él.",
+        "en": "We sat in the old man's room, right above him."
+      }
     ],
     [
-      { "es": "Pero pronto oí otra vez el sonido: bum, bum, bum.", "en": "But soon I heard the sound again: thump, thump, thump." },
-      { "es": "Era más fuerte, cada vez más fuerte.", "en": "It was louder, louder and louder." },
-      { "es": "Los policías hablaban y sonreían.", "en": "The officers talked and smiled." },
-      { "es": "¿No lo oían?", "en": "Didn't they hear it?" },
-      { "es": "¡Sí, lo oían! ¡Lo sabían! ¡Se reían de mí!", "en": "Yes, they heard it! They knew! They were laughing at me!" }
+      {
+        "es": "Pero pronto oí otra vez el sonido: bum, bum, bum.",
+        "en": "But soon I heard the sound again: thump, thump, thump."
+      },
+      {
+        "es": "Era más fuerte, cada vez más fuerte.",
+        "en": "It was louder, louder and louder."
+      },
+      {
+        "es": "Los policías hablaban y sonreían.",
+        "en": "The officers talked and smiled."
+      },
+      {
+        "es": "¿No lo oían?",
+        "en": "Didn't they hear it?"
+      },
+      {
+        "es": "¡Sí, lo oían! ¡Lo sabían! ¡Se reían de mí!",
+        "en": "Yes, they heard it! They knew! They were laughing at me!"
+      }
     ],
     [
-      { "es": "Por fin, no pude más.", "en": "At last, I could not take it anymore." },
-      { "es": "—¡Basta! —grité—. ¡Lo confieso! ¡Aquí, debajo del suelo!", "en": "\"Enough!\" I screamed. \"I confess it! Here, under the floor!\"" },
-      { "es": "¡Es el latido de su horrible corazón!", "en": "\"It is the beating of his horrible heart!\"" }
+      {
+        "es": "Por fin, no pude más.",
+        "en": "At last, I could not take it anymore."
+      },
+      {
+        "es": "—¡Basta! —grité—. ¡Lo confieso! ¡Aquí, debajo del suelo!",
+        "en": "\"Enough!\" I screamed. \"I confess it! Here, under the floor!\""
+      },
+      {
+        "es": "¡Es el latido de su horrible corazón!",
+        "en": "\"It is the beating of his horrible heart!\""
+      }
     ]
+  ],
+  "quiz": [
+    {
+      "q": "¿Qué no le gustaba al narrador del viejo?",
+      "qEn": "What did the narrator dislike about the old man?",
+      "options": [
+        "Su ojo.",
+        "Su dinero.",
+        "Su casa."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "¿Qué sonido oyó el narrador?",
+      "qEn": "What sound did the narrator hear?",
+      "options": [
+        "Un perro.",
+        "El corazón del viejo.",
+        "La lluvia."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "¿Quién llamó a la puerta a las cuatro?",
+      "qEn": "Who knocked at the door at four?",
+      "options": [
+        "El viejo.",
+        "Un vecino.",
+        "Tres policías."
+      ],
+      "answer": 2
+    }
   ]
 }

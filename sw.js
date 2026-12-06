@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION whenever you push changes so phones pick them up.
-const VERSION = 'luxvox-v0.6.0';
+const VERSION = 'luxvox-v0.8.0';
 const CORE = [
   './',
   'index.html',
@@ -11,6 +11,9 @@ const CORE = [
   'js/fsrs.js',
   'js/syllables.js',
   'js/data.js',
+  'js/fun.js',
+  'js/practice.js',
+  'data/practice.json',
   'data/library.json',
   'data/dict.json',
   'data/texts/leon-raton.json',
@@ -21,6 +24,9 @@ const CORE = [
   'data/texts/escandalo-bohemia.json',
   'data/texts/carbunclo-azul.json',
   'data/texts/banda-lunares.json',
+  'data/texts/liebre-tortuga.json',
+  'data/texts/pastorcito-mentiroso.json',
+  'data/texts/zapatero-duendes.json',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/favicon-64.png',

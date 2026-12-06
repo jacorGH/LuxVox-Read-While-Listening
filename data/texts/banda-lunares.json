@@ -165,5 +165,37 @@
         "en": "\"Tonight, the snake turned against its master.\""
       }
     ]
+  ],
+  "quiz": [
+    {
+      "q": "¿Qué oyó Helen por la noche?",
+      "qEn": "What did Helen hear at night?",
+      "options": [
+        "Una campana.",
+        "Un silbido.",
+        "Un perro."
+      ],
+      "answer": 1
+    },
+    {
+      "q": "¿Para qué era la leche?",
+      "qEn": "What was the milk for?",
+      "options": [
+        "Para la serpiente.",
+        "Para un gato.",
+        "Para el doctor."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "¿Qué era la «banda de lunares»?",
+      "qEn": "What was the \"speckled band\"?",
+      "options": [
+        "Una cuerda.",
+        "Una cinta para el pelo.",
+        "Una serpiente venenosa."
+      ],
+      "answer": 2
+    }
   ]
 }
