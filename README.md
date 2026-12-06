@@ -1,11 +1,10 @@
-# Lucerna: Read While Listening
+# LuxVox: Read While Listening
 
 A mobile-first web app for learning languages by reading while listening, 10 minutes a day. Spanish first; Italian and Portuguese planned.
 It's plain HTML, CSS and JavaScript with no build step, made to run on GitHub Pages and install as a home-screen app.
 
-> *Lucerna pedibus meis verbum tuum.* — *Lámpara es a mis pies tu palabra.* — Thy word is a lamp unto my feet. (Psalm 119:105)
->
-> **Lucerna** is Latin for "lamp", and the word is recognizable in Spanish, Italian and Portuguese.
+> **LuxVox** is Latin for "light and voice": read the words while you hear them.
+> *Luz y voz* (Spanish) · *luce e voce* (Italian) · *luz e voz* (Portuguese) · *lumière et voix* (French).
 
 ## What it does
 

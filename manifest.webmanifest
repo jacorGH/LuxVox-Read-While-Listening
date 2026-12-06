@@ -1,12 +1,12 @@
 {
-  "name": "Lucerna: Read While Listening",
-  "short_name": "Lucerna",
+  "name": "LuxVox: Read While Listening",
+  "short_name": "LuxVox",
   "description": "Learn languages by reading while listening. Tap any word, follow along with audio, review with spaced repetition.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5eee1",
-  "theme_color": "#b4432f",
+  "background_color": "#120e26",
+  "theme_color": "#1d1640",
   "lang": "en",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },

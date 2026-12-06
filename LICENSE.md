@@ -2,7 +2,7 @@
 
 Copyright © 2026 Jacob Cooper. All rights reserved.
 
-Lucerna: Read While Listening is free for anyone to use and share in its original form, at no cost.
+LuxVox: Read While Listening is free for anyone to use and share in its original form, at no cost.
 
 You may not copy, modify, redistribute, sell, or reuse the app's code, design, graphics,
 or original content (including the simplified story retellings and the glossary)

@@ -1,4 +1,4 @@
-// Lucerna: Read While Listening. © Jacob Cooper. See LICENSE.md.
+// LuxVox: Read While Listening. © Jacob Cooper. See LICENSE.md.
 import * as store from './store.js';
 import { S, settings, save } from './store.js';
 import * as speech from './speech.js';
@@ -6,7 +6,7 @@ import { rate, newCard, fmtInterval, DAY } from './fsrs.js';
 import { pronounce } from './syllables.js';
 import { loadDict, loadLibrary, loadText, sentencesOf, tokenize, formsOf, lookup } from './data.js';
 
-const VERSION = '0.5.0';
+const VERSION = '0.6.0';
 
 /* ---------- tiny DOM helpers ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -43,11 +43,7 @@ const ICONS = {
 };
 const icon = name => svg(`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`);
 
-const logo = () => svg(`<svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
-  <path d="M32 6c7 9 11 15 11 21a11 11 0 01-22 0c0-6 4-12 11-21z" fill="#f2b33d"/>
-  <path d="M32 18c3.5 4.5 5.5 8 5.5 11a5.5 5.5 0 01-11 0c0-3 2-6.5 5.5-11z" fill="#fff2c9"/>
-  <path d="M10 44h44c-2 8-10 13-22 13S12 52 10 44z" fill="currentColor"/>
-  <path d="M52 46c5-1 7 2 6 5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`);
+const logo = () => h('img', { class: 'logo', src: 'icons/icon-192.png', alt: '' });
 
 const POS = { noun: 'noun', verb: 'verb', adj: 'adjective', adv: 'adverb', prep: 'preposition', pron: 'pronoun', art: 'article', conj: 'conjunction', contr: 'contraction', interj: 'interjection', num: 'number', name: 'name' };
 
@@ -198,7 +194,7 @@ async function viewHome() {
   for (const sec of lib.sections) for (const it of sec.items) if (it.id === last) lastItem = it;
 
   view.append(
-    h('header', { class: 'home-head' }, logo(), h('div', {}, h('h1', {}, 'Lucerna'), h('p', { class: 'tag' }, 'Read While Listening · 10 minutes a day'))),
+    h('header', { class: 'home-head' }, logo(), h('div', {}, h('h1', {}, 'LuxVox'), h('p', { class: 'tag' }, 'Read While Listening · 10 minutes a day'))),
     h('section', { class: 'today card' },
       ring(Math.min(1, t.sec / (goal * 60)), Math.floor(t.sec / 60), `of ${goal} min`),
       h('div', { class: 'stats' },
@@ -751,14 +747,14 @@ async function viewSettings() {
       } }, 'Reset progress')),
     h('section', { class: 'card sgroup about' },
       h('h3', {}, 'About'),
-      h('p', {}, `Lucerna: Read While Listening · v${VERSION} · © ${new Date().getFullYear()} Jacob Cooper`),
+      h('p', {}, `LuxVox: Read While Listening · v${VERSION} · © ${new Date().getFullYear()} Jacob Cooper`),
       h('p', { class: 'hint' }, 'Stories are new simplified retellings of public-domain works (Aesop; Edgar Allan Poe; Arthur Conan Doyle). Bible text: Reina-Valera 1909 and King James Version, both public domain (text from the scrollmapper bible_databases project). Free recordings: LibriVox volunteers (public domain). Review scheduling uses the open-source FSRS algorithm.'),
-      h('p', { class: 'hint' }, 'Lucerna is Latin for “lamp”: “Lucerna pedibus meis verbum tuum” — “Lámpara es a mis pies tu palabra” — “Thy word is a lamp unto my feet.” Psalm 119:105')));
+      h('p', { class: 'hint' }, 'LuxVox is Latin for “light” and “voice”: read the words on the page while you hear them spoken. In Spanish, luz y voz; in Italian, luce e voce; in Portuguese, luz e voz.')));
 }
 
 function exportBackup() {
   const blob = new Blob([store.exportData()], { type: 'application/json' });
-  const a = h('a', { href: URL.createObjectURL(blob), download: `lucerna-backup-${store.todayKey()}.json` });
+  const a = h('a', { href: URL.createObjectURL(blob), download: `luxvox-backup-${store.todayKey()}.json` });
   document.body.append(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }

@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION whenever you push changes so phones pick them up.
-const VERSION = 'lucerna-v0.5.0';
+const VERSION = 'luxvox-v0.6.0';
 const CORE = [
   './',
   'index.html',
@@ -22,6 +22,8 @@ const CORE = [
   'data/texts/carbunclo-azul.json',
   'data/texts/banda-lunares.json',
   'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/favicon-64.png',
   'icons/apple-touch-icon.png'
 ];
 

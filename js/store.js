@@ -1,7 +1,7 @@
 // All progress lives in localStorage on the device (no server, no account).
 
-const KEY = 'lucerna.v1';
-const OLD_KEYS = ['lampara.v1']; // progress saved under the app's earlier name
+const KEY = 'luxvox.v1';
+const OLD_KEYS = ['lucerna.v1', 'lampara.v1']; // progress saved under the app's earlier names
 
 const DEFAULTS = {
   words: {},     // form -> { s: 'known' | 'learning', card?, ctx?, added }
@@ -103,13 +103,13 @@ export function counts() {
 }
 
 export function exportData() {
-  return JSON.stringify({ app: 'lucerna', version: 1, exported: new Date().toISOString(), data: state }, null, 1);
+  return JSON.stringify({ app: 'luxvox', version: 1, exported: new Date().toISOString(), data: state }, null, 1);
 }
 
 export function importData(text) {
   const obj = JSON.parse(text);
-  const data = obj && (obj.app === 'lucerna' || obj.app === 'lampara') ? obj.data : obj;
-  if (!data || typeof data.words !== 'object') throw new Error('Not a Lucerna backup file');
+  const data = obj && ['luxvox', 'lucerna', 'lampara'].includes(obj.app) ? obj.data : obj;
+  if (!data || typeof data.words !== 'object') throw new Error('Not a LuxVox backup file');
   state = { ...structuredClone(DEFAULTS), ...data, settings: { ...DEFAULTS.settings, ...(data.settings || {}) } };
   save(true);
 }
