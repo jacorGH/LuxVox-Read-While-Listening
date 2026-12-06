@@ -384,3 +384,20 @@ html, body, button, a, input, select, .w, .sent, .reader { touch-action: manipul
 .sq .opts { margin-top: 6px; }
 .sq .opt { font-family: var(--serif); font-size: 17px; font-weight: 500; padding: 11px 14px; }
 .sq-score { text-align: center; font-weight: 700; margin-top: 14px; font-size: 17px; }
+
+/* ---------- v0.9: speak ---------- */
+.sp-mic-wrap { display: flex; justify-content: center; margin-top: 18px; }
+.mic { width: 86px; height: 86px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow); position: relative; }
+.mic.on { background: #c0392b; color: #fff; }
+.mic.on::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 3px solid rgba(192, 57, 43, .5); animation: pulse 1.1s ease-out infinite; }
+@keyframes pulse { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
+.sp-status { text-align: center; margin: 12px 0 0; font-size: 15px; }
+.sp-status.good { color: var(--know); font-weight: 700; }
+.sp-status.bad { color: #c0392b; font-weight: 600; }
+.sp-heard { text-align: center; margin-top: 10px; }
+.sp-words { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; font: 600 20px var(--serif); }
+.sp-words .ok { color: var(--know); }
+.sp-words .miss { color: #c0392b; text-decoration: underline wavy rgba(192, 57, 43, .6); text-underline-offset: 4px; }
+.sp-rec { margin-top: 12px; }
+.sp-row { justify-content: center; }
+.rec-on { border-color: #c0392b !important; color: #c0392b; }

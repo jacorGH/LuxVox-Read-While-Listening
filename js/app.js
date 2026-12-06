@@ -8,7 +8,7 @@ import { confetti, sfx, BADGES, checkBadges, lastWeek } from './fun.js';
 import { viewPractice } from './practice.js';
 import { loadDict, loadLibrary, loadText, sentencesOf, tokenize, formsOf, lookup } from './data.js';
 
-const VERSION = '0.8.0';
+const VERSION = '0.9.0';
 
 /* ---------- tiny DOM helpers ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -173,7 +173,7 @@ function route() {
   document.querySelectorAll('#tabbar a').forEach(a => a.classList.toggle('active', a.dataset.r === currentRoute));
   view.replaceChildren();
   scrollTo(0, 0);
-  const views = { home: viewHome, read: () => viewRead(decodeURIComponent(arg || '')), review: viewReview, practice: () => viewPractice(view, { h, icon, say, toast, goalText, updateBadge, route }, arg, arg2), words: viewWords, settings: viewSettings };
+  const views = { home: viewHome, read: () => viewRead(decodeURIComponent(arg || '')), review: viewReview, practice: () => viewPractice(view, { h, icon, say, toast, goalText, updateBadge, route, setCleanup: f => { cleanup = f; } }, arg, arg2), words: viewWords, settings: viewSettings };
   Promise.resolve((views[currentRoute] || viewHome)()).catch(err => {
     console.error(err);
     view.append(h('div', { class: 'card error' }, h('h3', {}, 'Something went wrong'), h('p', {}, String(err.message || err)), h('a', { class: 'btn ghost', href: '#/' }, 'Back to library')));

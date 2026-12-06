@@ -37,8 +37,42 @@ const MODES = [
   { id: 'cards', icon: '🃏', name: 'Flashcards', desc: 'See it, say it, flip it' },
   { id: 'quiz', icon: '✅', name: 'Quiz', desc: 'Pick the meaning' },
   { id: 'listen', icon: '🎧', name: 'Listen', desc: 'Hear it, pick the meaning' },
-  { id: 'build', icon: '🧩', name: 'Build', desc: 'Put the words in order', only: d => d.build }
+  { id: 'build', icon: '🧩', name: 'Build', desc: 'Put the words in order', only: d => d.build },
+  { id: 'speak', icon: '🎤', name: 'Speak', desc: 'Say it, get checked' }
 ];
+
+/* ---------- pronunciation helpers ---------- */
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const DIGITS = { 0: 'cero', 1: 'uno', 2: 'dos', 3: 'tres', 4: 'cuatro', 5: 'cinco', 6: 'seis', 7: 'siete', 8: 'ocho', 9: 'nueve', 10: 'diez' };
+const normSay = s => norm(String(s).replace(/\d+/g, d => DIGITS[d] || d));
+function lev(a, b) {
+  const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
+  for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[m][n];
+}
+// Compare what the recognizer heard with the target. Returns { score 0..1, words: [{ w, ok }] }
+function compare(target, heard) {
+  const tw = normSay(target).split(' ').filter(Boolean), hw = normSay(heard).split(' ').filter(Boolean);
+  const used = new Set();
+  const words = target.split(/\s+/).map((orig, i) => {
+    const t = tw[i] || '';
+    let best = -1, bestSim = 0, bestDist = 99;
+    hw.forEach((h, j) => {
+      if (used.has(j)) return;
+      const dist = lev(t, h), sim = 1 - dist / Math.max(t.length, h.length, 1);
+      if (sim > bestSim) { bestSim = sim; best = j; bestDist = dist; }
+    });
+    // recognizers return real words, so a different word usually means it heard something else
+    // (hambre vs hombre). Only long words get one letter of slack.
+    const ok = bestDist === 0 || (t.length >= 8 && bestDist <= 1);
+    if (ok) used.add(best);
+    return { w: orig, ok, sim: bestSim };
+  });
+  const score = words.reduce((a, w) => a + (w.ok ? 1 : w.sim * 0.5), 0) / Math.max(words.length, 1);
+  return { score, words };
+}
 
 export async function viewPractice(view, ui, deckId, modeId) {
   const data = await loadPractice();
@@ -87,6 +121,8 @@ function runRound(view, ui, deck, mode) {
   const { h, icon, say, toast } = ui;
   const round = pickRound(deck);
   let i = 0, right = 0, combo = 0, best = 0;
+  const cleanups = [];
+  ui.setCleanup?.(() => cleanups.forEach(f => f()));
   const wrap = h('div', { class: 'practice' });
   view.append(
     h('div', { class: 'topbar' },
@@ -124,7 +160,7 @@ function runRound(view, ui, deck, mode) {
     wrap.replaceChildren();
     if (i >= round.length) return finish();
     const item = round[i];
-    ({ cards: flashcard, quiz: quiz, listen: quiz, build: build })[mode.id](item);
+    ({ cards: flashcard, quiz: quiz, listen: quiz, build: build, speak: speak })[mode.id](item);
   }
   function advance() { i++; next(); }
 
@@ -223,6 +259,115 @@ function runRound(view, ui, deck, mode) {
       draw();
       check.replaceWith(h('button', { class: 'btn primary block', onclick: advance }, ok ? '¡Correcto! Next' : 'Next'));
     }
+  }
+
+  /* ---- speak: speech recognition check, with record-and-compare fallback ---- */
+  function speak(item) {
+    let graded = false, tries = 0, rec = null, listening = false;
+    const status = h('p', { class: 'sp-status muted' }, 'Tap the mic and say it.');
+    const heardEl = h('div', { class: 'sp-heard', hidden: true });
+    const mic = h('button', { class: 'mic', 'aria-label': 'Speak', onclick: toggleListen }, micIcon());
+    const nextBtn = h('button', { class: 'btn primary block', hidden: true, onclick: advance }, 'Next');
+    const skip = h('button', { class: 'linkish center', onclick: () => { if (!graded) score(item, false); advance(); } }, 'Skip');
+    const recBox = h('div', { class: 'sp-rec', hidden: true });
+    wrap.append(header(),
+      h('div', { class: 'rv-card card' },
+        h('div', { class: 'rv-word-row' },
+          h('button', { class: 'icon-btn spk', 'aria-label': 'Hear it', onclick: () => say(item.es, true) }, icon('speaker')),
+          h('div', { class: 'rv-word pr-word' }, item.es)),
+        h('div', { class: 'rv-ctx-en', style: 'margin-top:6px' }, item.en),
+        h('div', { class: 'sp-mic-wrap' }, mic),
+        status, heardEl),
+      recBox, nextBtn, skip);
+    if (!Recognition) fallback('Automatic checking isn\'t available in this browser, so record yourself and compare instead.');
+    say(item.es, true);
+
+    function micIcon() { return h('span', { html: '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7"/></svg>' }); }
+
+    function toggleListen() {
+      if (!Recognition) return;
+      if (listening) { rec?.stop(); return; }
+      rec = new Recognition();
+      rec.lang = 'es-MX';
+      rec.interimResults = true;
+      rec.maxAlternatives = 5;
+      rec.continuous = false;
+      let finalAlts = null;
+      rec.onstart = () => { listening = true; mic.classList.add('on'); status.textContent = 'Listening… say it now.'; heardEl.hidden = true; };
+      rec.onresult = e => {
+        const r = e.results[e.results.length - 1];
+        status.textContent = '“' + r[0].transcript + '”';
+        if (r.isFinal) finalAlts = Array.from(r).map(a => a.transcript);
+      };
+      rec.onerror = e => {
+        listening = false; mic.classList.remove('on');
+        if (e.error === 'no-speech') status.textContent = 'I didn\'t hear anything. Tap the mic and try again.';
+        else if (e.error === 'not-allowed' || e.error === 'service-not-allowed') fallback('Speech checking isn\'t allowed here. On iPhone it needs Siri & Dictation turned on, and it may only work in Safari, not from the home-screen app. You can still record yourself and compare.');
+        else status.textContent = 'Something went wrong (' + e.error + '). Try again.';
+      };
+      rec.onend = () => {
+        listening = false; mic.classList.remove('on');
+        if (finalAlts) judge(finalAlts);
+      };
+      try { rec.start(); } catch (err) { fallback('Speech checking couldn\'t start here. Record yourself and compare instead.'); }
+    }
+
+    function judge(alts) {
+      tries++;
+      const results = alts.map(a => ({ a, ...compare(item.es, a) })).sort((x, y) => y.score - x.score);
+      const best = results[0];
+      const pct = Math.round(best.score * 100);
+      heardEl.hidden = false;
+      heardEl.replaceChildren(
+        h('div', { class: 'sp-words' }, best.words.map(w => h('span', { class: w.ok ? 'ok' : 'miss' }, w.w))),
+        h('div', { class: 'muted', style: 'font-size:13px;margin-top:6px' }, `Heard: “${best.a}”`));
+      const ok = best.score >= 0.8;
+      if (best.score >= 0.95) { status.textContent = `¡Perfecto! 🎉 ${pct}%`; }
+      else if (ok) { status.textContent = `¡Muy bien! ${pct}%`; }
+      else if (best.score >= 0.5) { status.textContent = `¡Casi! ${pct}%. Listen again and retry.`; }
+      else { status.textContent = `Not quite (${pct}%). Listen, then try again.`; }
+      status.className = 'sp-status ' + (ok ? 'good' : 'bad');
+      if (ok) {
+        if (!graded) { graded = true; score(item, tries === 1); }
+        sfx('know'); nextBtn.hidden = false; skip.hidden = true;
+      } else {
+        sfx('again');
+        if (tries >= 3 && !graded) { graded = true; score(item, false); nextBtn.hidden = false; skip.hidden = true; }
+      }
+    }
+
+    /* record yourself, play it back next to the model voice */
+    function fallback(msg) {
+      mic.hidden = true;
+      status.textContent = msg;
+      recBox.hidden = false;
+      let mr = null, chunks = [], url = null, stream = null;
+      const recBtn = h('button', { class: 'btn ghost', onclick: toggleRec }, '⏺ Record');
+      const mine = h('button', { class: 'btn ghost', disabled: true, onclick: () => { if (url) new Audio(url).play(); } }, '▶ You');
+      const model = h('button', { class: 'btn ghost', onclick: () => say(item.es, true) }, '▶ Native');
+      const grade = h('div', { class: 'wc-actions', hidden: true },
+        h('button', { class: 'btn ghost', onclick: () => { if (!graded) { graded = true; score(item, false); } advance(); } }, 'Not yet'),
+        h('button', { class: 'btn know', onclick: () => { if (!graded) { graded = true; score(item, true); } advance(); } }, 'Sounded right ✓'));
+      recBox.replaceChildren(h('div', { class: 'btn-row sp-row' }, recBtn, mine, model), grade);
+      async function toggleRec() {
+        if (mr && mr.state === 'recording') { mr.stop(); return; }
+        try {
+          stream = stream || await navigator.mediaDevices.getUserMedia({ audio: true });
+          chunks = []; mr = new MediaRecorder(stream);
+          mr.ondataavailable = e => chunks.push(e.data);
+          mr.onstop = () => {
+            if (url) URL.revokeObjectURL(url);
+            url = URL.createObjectURL(new Blob(chunks, { type: mr.mimeType || 'audio/mp4' }));
+            recBtn.textContent = '⏺ Again'; recBtn.classList.remove('rec-on');
+            mine.disabled = false; grade.hidden = false; skip.hidden = true;
+            new Audio(url).play();
+          };
+          mr.start(); recBtn.textContent = '⏹ Stop'; recBtn.classList.add('rec-on');
+        } catch (err) { status.textContent = 'The microphone isn\'t available. Check that this site is allowed to use it.'; }
+      }
+      cleanups.push(() => { stream?.getTracks().forEach(t => t.stop()); });
+    }
+    cleanups.push(() => { try { rec?.abort(); } catch (e) {} });
   }
 
   /* ---- end of round ---- */

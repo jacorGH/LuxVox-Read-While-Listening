@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION whenever you push changes so phones pick them up.
-const VERSION = 'luxvox-v0.8.0';
+const VERSION = 'luxvox-v0.9.0';
 const CORE = [
   './',
   'index.html',
