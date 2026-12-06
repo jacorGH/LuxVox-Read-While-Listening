@@ -92,6 +92,11 @@ export const BADGES = [
   { id: 'master-50', icon: '🥇', name: 'Maestro', desc: 'Master 50 practice words or phrases', test: () => Object.values(S().practice || {}).filter(m => m.c >= 3).length >= 50 },
   { id: 'phrases-all', icon: '🗣️', name: 'Conversador', desc: 'Master all 50 essential phrases', test: () => Object.entries(S().practice || {}).filter(([k, m]) => /^p\d+$/.test(k) && m.c >= 3).length >= 50 },
   { id: 'quiz-perfect', icon: '🧩', name: 'Comprensión', desc: 'Get a story quiz 100% right', test: () => Object.values(S().quizzes || {}).some(v => v >= 1) },
+  { id: 'two-langs', icon: '🌍', name: 'Dos idiomas', desc: 'Hit your main and second language targets in one day', test: () => {
+      const st = settings(); if (!st.second) return false;
+      const mainMin = Math.max(1, Math.round(st.goal * st.split)), secMin = st.goal - mainMin;
+      return Object.values(S().days).some(d => (d.lang?.[st.main || 'es'] || 0) >= mainMin * 60 && (d.lang?.[st.second] || 0) >= secMin * 60);
+    } },
   { id: 'reviews-50', icon: '🃏', name: 'Repaso', desc: 'Do 50 reviews', test: () => totalReviews() >= 50 },
   { id: 'reviews-500', icon: '💎', name: 'Constante', desc: 'Do 500 reviews', test: () => totalReviews() >= 500 }
 ];

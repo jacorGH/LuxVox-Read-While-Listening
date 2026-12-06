@@ -1,5 +1,5 @@
 // Practice tab: top words, essential phrases and your own words, in four quick game modes.
-import { S, save } from './store.js';
+import { S, save, settings } from './store.js';
 import * as store from './store.js';
 import { lookup, loadDict } from './data.js';
 import { newCard } from './fsrs.js';
@@ -87,17 +87,41 @@ function compare(target, heard) {
 export async function viewPractice(view, ui, deckId, modeId) {
   const data = await loadPractice();
   await loadDict();
-  // Spanish decks, then your own words, then other languages and the compare deck
-  const isEs = d => d.lang === 'es' && !d.answerLang;
-  const decks = [...data.decks.filter(isEs), yourWordsDeck(), ...data.decks.filter(d => !isEs(d))];
+  // Main language first, then your own words, then (if you have one) the second language,
+  // the compare deck and your mix-ups log.
+  const main = settings().main || 'es', second = settings().second || '';
+  const plain = d => !d.answerLang;
+  const mainDecks = data.decks.filter(d => plain(d) && d.lang === main);
+  const secondDecks = second ? data.decks.filter(d => plain(d) && d.lang === second).map(d => settings().ladder ? ladderize(d, data, main) : d) : [];
+  const compare = second ? data.decks.filter(d => d.answerLang === second && d.lang === main) : [];
+  const decks = [...mainDecks, yourWordsDeck(), ...secondDecks, ...compare, ...(compare.length ? [mixupsDeck(compare[0])] : [])];
   const deck = decks.find(d => d.id === deckId);
   const mode = MODES.find(m => m.id === modeId);
   if (deck && mode) return runRound(view, ui, deck, mode);
   return practiceHome(view, ui, decks);
 }
 
+// "Laddering": show the main-language meaning instead of English (Italian phrase n ↔ Spanish phrase n)
+function ladderize(d, data, main) {
+  const twin = data.decks.find(x => x.lang === main && !x.answerLang && x.id === d.id.replace(/^[a-z]+-/, ''));
+  if (!twin) return d;
+  const byNum = new Map(twin.items.map(it => [it.id.replace(/\D/g, ''), it]));
+  return { ...d, meaningLang: main, note: d.note + ' Meanings are shown in Spanish.',
+    items: d.items.map(it => { const t = byNum.get(it.id.replace(/\D/g, '')); return t ? { ...it, en: t.es, mean: it.en } : it; }) };
+}
+
+// Interference log: compare-deck pairs you've mixed up, until you get them right 3 times in a row
+function mixupsDeck(compare) {
+  const items = compare.items.filter(it => S().mixups?.[it.id]);
+  return { ...compare, id: 'mixups', title: 'Your mix-ups', titleEs: 'Tus confusiones', icon: '🧯', flag: compare.flag,
+    note: 'Pairs you mixed up in Español ↔ Italiano. They leave this list once you get them right 3 times in a row.',
+    emptyNote: items.length ? `${items.length} so far. You can play once there are 4.` : 'No mix-ups yet. Pairs you miss in the compare deck will show up here.',
+    items };
+}
+
 function practiceHome(view, ui, decks) {
   const { h } = ui;
+  ui.setLang?.(settings().main || 'es');
   view.append(h('header', { class: 'page-head' }, h('h1', {}, 'Practice'), h('span', { class: 'goalchip', id: 'goalchip' }, ui.goalText())));
   let lastGroup = null;
   for (const d of decks) {
@@ -119,7 +143,14 @@ function practiceHome(view, ui, decks) {
       enough
         ? h('div', { class: 'modes' }, MODES.filter(m => (!m.only || m.only(d)) && (!d.modes || d.modes.includes(m.id))).map(m =>
             h('a', { class: 'mode', href: `#/practice/${d.id}/${m.id}` }, h('span', { class: 'mode-icon' }, m.icon), h('b', {}, m.name), h('small', {}, m.desc))))
-        : h('p', { class: 'muted', style: 'font-size:14px' }, 'Tap words while reading and choose Learn or I know it. Once you have 4 or more, you can practice them here.')));
+        : h('p', { class: 'muted', style: 'font-size:14px' }, d.emptyNote || 'Tap words while reading and choose Learn or I know it. Once you have 4 or more, you can practice them here.')));
+  }
+  if (!settings().second) {
+    view.append(h('section', { class: 'card deck' },
+      h('div', { class: 'deck-head' }, h('span', { class: 'deck-icon' }, '🇮🇹'),
+        h('div', {}, h('div', { class: 'deck-title' }, 'Add a second language'), h('div', { class: 'deck-sub' }, 'Italian practice, comparisons and a mix-ups log'))),
+      h('p', { class: 'hint' }, 'Spanish and Italian are close cousins, so it helps to build a Spanish foundation first. Turn it on in Settings → Languages whenever you\'re ready.'),
+      h('a', { class: 'btn ghost block', href: '#/settings' }, 'Open Settings')));
   }
   view.append(h('p', { class: 'foot' }, 'A word or phrase counts as mastered after 3 right answers in a row.'));
 }
@@ -141,6 +172,7 @@ function runRound(view, ui, deck, mode) {
   // speak in the deck's language (answers in the answer language for compare decks)
   const say = (text, slow, lang) => ui.say(text, slow, lang || deck.lang);
   const sayAnswer = text => ui.say(text, true, deck.answerLang || 'en');
+  ui.setLang?.(deck.answerLang || deck.lang);
   const round = pickRound(deck);
   let i = 0, right = 0, combo = 0, best = 0;
   const cleanups = [];
@@ -163,6 +195,11 @@ function runRound(view, ui, deck, mode) {
 
   function score(item, ok) {
     record(item.id, ok);
+    if (deck.answerLang) {
+      if (!ok) S().mixups[item.id] = Date.now();
+      else if (mastery(item.id).c >= 3) delete S().mixups[item.id];
+      save();
+    }
     if (ok) { right++; combo++; best = Math.max(best, combo); sfx(combo >= 3 && combo % 5 === 0 ? 'combo' : 'good'); }
     else { combo = 0; sfx('again'); }
   }
@@ -240,7 +277,7 @@ function runRound(view, ui, deck, mode) {
               h('button', { class: 'icon-btn spk', 'aria-label': 'Play', onclick: () => say(item.es, true) }, icon('speaker')),
               h('div', { class: 'rv-word pr-word' }, item.es)),
         listen ? reveal : null,
-        h('p', { class: 'muted', style: 'font-size:14px;margin:14px 0 0' }, deck.answerLang ? 'Which is the Italian word?' : 'What does it mean?')),
+        h('p', { class: 'muted', style: 'font-size:14px;margin:14px 0 0' }, deck.answerLang ? 'Which is the Italian word?' : deck.meaningLang ? '¿Qué significa en español?' : 'What does it mean?')),
       h('div', { class: 'opts' }, buttons),
       ...(listen ? [] : [reveal]),
       nextBtn);

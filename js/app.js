@@ -6,9 +6,10 @@ import { rate, newCard, fmtInterval, DAY } from './fsrs.js';
 import { pronounce } from './syllables.js';
 import { confetti, sfx, BADGES, checkBadges, lastWeek } from './fun.js';
 import { viewPractice } from './practice.js';
+import { LANGS, plan, foundation, tip, mainLang, secondLang } from './langs.js';
 import { loadDict, loadLibrary, loadText, sentencesOf, tokenize, formsOf, lookup } from './data.js';
 
-const VERSION = '0.10.0';
+const VERSION = '0.11.0';
 
 /* ---------- tiny DOM helpers ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -96,13 +97,16 @@ function dueLabel(card) {
 
 /* ---------- activity timer (counts toward the daily goal) ---------- */
 let lastActive = Date.now(), listening = false, currentRoute = 'home';
+// which language you're studying right now: counts your minutes per language and sets the color theme
+let activeLang = 'es';
+function setLang(l) { activeLang = l || mainLang(); document.body.dataset.lang = activeLang; }
 ['pointerdown', 'keydown', 'scroll', 'touchmove'].forEach(ev => addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
 setInterval(() => {
   if (document.visibilityState !== 'visible') return;
   if (!['read', 'review', 'practice'].includes(currentRoute)) return;
   if (!listening && Date.now() - lastActive > 90000) return;
   const goalSec = settings().goal * 60, before = store.today().sec;
-  store.addSeconds(5);
+  store.addSeconds(5, activeLang);
   if (before < goalSec && store.today().sec >= goalSec) {
     confetti(140); sfx('win');
     toast('🎯 ¡Meta cumplida! Daily goal reached');
@@ -170,10 +174,11 @@ function route() {
   listening = false;
   currentRoute = name || 'home';
   document.body.dataset.route = currentRoute;
+  setLang(mainLang());
   document.querySelectorAll('#tabbar a').forEach(a => a.classList.toggle('active', a.dataset.r === currentRoute));
   view.replaceChildren();
   scrollTo(0, 0);
-  const views = { home: viewHome, read: () => viewRead(decodeURIComponent(arg || '')), review: viewReview, practice: () => viewPractice(view, { h, icon, say, toast, goalText, updateBadge, route, setCleanup: f => { cleanup = f; } }, arg, arg2), words: viewWords, settings: viewSettings };
+  const views = { home: viewHome, read: () => viewRead(decodeURIComponent(arg || '')), review: viewReview, practice: () => viewPractice(view, { h, icon, say, toast, goalText, updateBadge, route, setLang, setCleanup: f => { cleanup = f; } }, arg, arg2), words: viewWords, settings: viewSettings };
   Promise.resolve((views[currentRoute] || viewHome)()).catch(err => {
     console.error(err);
     view.append(h('div', { class: 'card error' }, h('h3', {}, 'Something went wrong'), h('p', {}, String(err.message || err)), h('a', { class: 'btn ghost', href: '#/' }, 'Back to library')));
@@ -220,6 +225,7 @@ async function viewHome() {
     h('button', { class: 'badges-btn', onclick: openBadges },
       h('span', {}, `🏅 Badges · ${earned.length}/${BADGES.length}`),
       h('span', { class: 'mini' }, earned.slice(-4).map(b => b.icon).join('') || '—')),
+    planCard(lastItem),
     wotdSlot,
     h('div', { class: 'home-actions' },
       lastItem ? h('a', { class: 'btn primary', href: `#/read/${lastItem.id}` }, icon('book'), ' Continue: ', lastItem.title) : null,
@@ -280,6 +286,34 @@ async function viewHome() {
   }).catch(() => {});
 }
 
+function planCard(lastItem) {
+  const rows = plan();
+  const f = foundation();
+  const card = h('section', { class: 'card plan' },
+    h('div', { class: 'wotd-label' }, rows.length > 1 ? '🗓️ Today\'s plan · main first, then second' : '🗓️ Today\'s plan'));
+  rows.forEach((r, n) => {
+    const min = Math.floor(r.sec / 60), done = r.sec >= r.target * 60;
+    const L = LANGS[r.lang];
+    const go = n === 0
+      ? h('a', { class: 'chip', href: lastItem ? `#/read/${lastItem.id}` : '#/practice' }, lastItem ? 'Read' : 'Practice')
+      : h('a', { class: 'chip', href: '#/practice' }, 'Practice');
+    card.append(h('div', { class: 'plan-row' + (done ? ' done' : ''), 'data-lang': r.lang },
+      h('span', { class: 'plan-flag' }, L.flag),
+      h('div', { class: 'plan-main' },
+        h('div', { class: 'plan-name' }, h('b', {}, L.native), h('span', {}, ` · ${r.role.toLowerCase()} · ${r.target} min`)),
+        h('div', { class: 'bar' }, h('i', { style: `width:${Math.min(100, (r.sec / (r.target * 60)) * 100)}%` }))),
+      done ? h('span', { class: 'plan-done' }, '✓') : h('span', { class: 'plan-min' }, `${min}/${r.target}`),
+      go));
+  });
+  if (rows.length === 1 && !f.done) {
+    card.append(h('div', { class: 'found' },
+      h('div', { class: 'plan-name' }, h('b', {}, `${LANGS[mainLang()].native} foundation`), h('span', {}, ` · ${f.known}/${f.need} words`)),
+      h('div', { class: 'bar' }, h('i', { style: `width:${f.pct * 100}%` }))));
+  }
+  card.append(h('p', { class: 'hint', style: 'margin:10px 0 0' }, tip(rows)));
+  return card;
+}
+
 function openBadges() {
   const got = S().badges || {};
   const close = () => back.remove();
@@ -294,6 +328,7 @@ function openBadges() {
 /* ---------- Reader ---------- */
 async function viewRead(id) {
   const [text] = await Promise.all([loadText(id), loadDict()]);
+  setLang(text.lang || 'es');
   const st = settings();
   S().lastRead = id; save();
 
@@ -856,8 +891,23 @@ async function viewSettings() {
     try { store.importData(await f.text()); toast('Progress restored'); route(); } catch (err) { alert('Could not import: ' + err.message); }
   } });
 
+  const f = foundation();
+  const ladderRow = row(`Learn ${LANGS.it.name} through ${LANGS[mainLang()].name}`, toggle(st.ladder, v => { st.ladder = v; save(); }),
+    `Italian practice shows ${LANGS[mainLang()].name} meanings instead of English ("laddering"). Recommended once your main language feels comfortable.`);
+  const splitRow = row('Daily time split', segmented([0.9, 0.8, 0.7], st.split, ['90/10', '80/20 ★', '70/30'], v => { st.split = v; save(); }),
+    'Main language / second language. 80/20 keeps your main language growing fastest.');
+  const secondDetails = h('div', { hidden: !st.second }, splitRow, ladderRow);
   view.append(
     h('header', { class: 'page-head' }, h('h1', {}, 'Settings')),
+    h('section', { class: 'card sgroup' },
+      h('h3', {}, 'Languages'),
+      row('Main language', segmented(['es'], st.main || 'es', [`${LANGS.es.flag} Español`], v => { st.main = v; save(); }),
+        'Reading, review and most of your daily time. Italian reading is coming later.'),
+      row('Second language', segmented(['', 'it'], st.second || '', ['None', `${LANGS.it.flag} Italiano`], v => {
+        st.second = v; save(); secondDetails.hidden = !v;
+        if (v && !f.done) toast(`Tip: experts suggest a ${f.need}-word ${LANGS[mainLang()].name} foundation first (you're at ${f.known}). Keep Italian small for now.`);
+      }), `Practice-only for now. Best added after about ${f.need} known ${LANGS[mainLang()].name} words (you know ${f.known}).`),
+      secondDetails),
     h('section', { class: 'card sgroup' },
       h('h3', {}, 'Daily goal'),
       row('Minutes per day', segmented([5, 10, 15, 20, 30], st.goal, null, v => { st.goal = v; save(); })),
