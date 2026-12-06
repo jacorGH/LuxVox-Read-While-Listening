@@ -8,7 +8,7 @@ import { confetti, sfx, BADGES, checkBadges, lastWeek } from './fun.js';
 import { viewPractice } from './practice.js';
 import { loadDict, loadLibrary, loadText, sentencesOf, tokenize, formsOf, lookup } from './data.js';
 
-const VERSION = '0.9.1';
+const VERSION = '0.10.0';
 
 /* ---------- tiny DOM helpers ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -57,9 +57,9 @@ function toast(msg) {
   setTimeout(() => { t.classList.remove('in'); setTimeout(() => t.remove(), 300); }, 2200);
 }
 
-const say = (text, slow) => {
+const say = (text, slow, lang = 'es') => {
   const st = settings();
-  speech.speak(text, { rate: slow ? Math.min(st.rate, 0.8) : st.rate, voice: st.voice });
+  speech.speak(text, { rate: slow ? Math.min(st.rate, 0.8) : st.rate, voice: st.voice, lang });
 };
 
 /* ---------- review queue ---------- */

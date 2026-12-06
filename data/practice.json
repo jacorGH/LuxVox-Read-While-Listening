@@ -707,7 +707,9 @@
      "ex": "Es lo mismo.",
      "exEn": "It's the same."
     }
-   ]
+   ],
+   "lang": "es",
+   "flag": "🇪🇸"
   },
   {
    "id": "phrases",
@@ -966,6 +968,587 @@
      "id": "p50",
      "es": "Que Dios te bendiga.",
      "en": "God bless you."
+    }
+   ],
+   "lang": "es",
+   "flag": "🇪🇸"
+  },
+  {
+   "id": "it-phrases",
+   "lang": "it",
+   "flag": "🇮🇹",
+   "title": "50 essential phrases in Italian",
+   "titleEs": "50 frasi essenziali",
+   "icon": "💬",
+   "note": "The same everyday phrases as the Spanish deck, so you can compare them side by side.",
+   "build": true,
+   "items": [
+    {
+     "id": "it-p1",
+     "it": "Ciao.",
+     "en": "Hello. / Hi."
+    },
+    {
+     "id": "it-p2",
+     "it": "Buongiorno.",
+     "en": "Good morning."
+    },
+    {
+     "id": "it-p3",
+     "it": "Buon pomeriggio.",
+     "en": "Good afternoon."
+    },
+    {
+     "id": "it-p4",
+     "it": "Buonasera.",
+     "en": "Good evening."
+    },
+    {
+     "id": "it-p5",
+     "it": "Come stai?",
+     "en": "How are you?"
+    },
+    {
+     "id": "it-p6",
+     "it": "Bene, grazie. E tu?",
+     "en": "Fine, thanks. And you?"
+    },
+    {
+     "id": "it-p7",
+     "it": "Come va?",
+     "en": "How's it going?"
+    },
+    {
+     "id": "it-p8",
+     "it": "Mi chiamo Anna.",
+     "en": "My name is Anna."
+    },
+    {
+     "id": "it-p9",
+     "it": "Come ti chiami?",
+     "en": "What's your name?"
+    },
+    {
+     "id": "it-p10",
+     "it": "Piacere.",
+     "en": "Nice to meet you."
+    },
+    {
+     "id": "it-p11",
+     "it": "Per favore.",
+     "en": "Please."
+    },
+    {
+     "id": "it-p12",
+     "it": "Grazie.",
+     "en": "Thank you."
+    },
+    {
+     "id": "it-p13",
+     "it": "Grazie mille.",
+     "en": "Thank you very much."
+    },
+    {
+     "id": "it-p14",
+     "it": "Prego.",
+     "en": "You're welcome."
+    },
+    {
+     "id": "it-p15",
+     "it": "Mi dispiace.",
+     "en": "I'm sorry."
+    },
+    {
+     "id": "it-p16",
+     "it": "Scusi.",
+     "en": "Excuse me. / Sorry."
+    },
+    {
+     "id": "it-p17",
+     "it": "Permesso.",
+     "en": "Excuse me (may I pass?)."
+    },
+    {
+     "id": "it-p18",
+     "it": "Sì, certo.",
+     "en": "Yes, of course."
+    },
+    {
+     "id": "it-p19",
+     "it": "Non lo so.",
+     "en": "I don't know."
+    },
+    {
+     "id": "it-p20",
+     "it": "Non capisco.",
+     "en": "I don't understand."
+    },
+    {
+     "id": "it-p21",
+     "it": "Può ripetere, per favore?",
+     "en": "Can you repeat that, please?"
+    },
+    {
+     "id": "it-p22",
+     "it": "Più piano, per favore.",
+     "en": "Slower, please."
+    },
+    {
+     "id": "it-p23",
+     "it": "Parla inglese?",
+     "en": "Do you speak English?"
+    },
+    {
+     "id": "it-p24",
+     "it": "Parlo un po' di italiano.",
+     "en": "I speak a little Italian."
+    },
+    {
+     "id": "it-p25",
+     "it": "Sto imparando l'italiano.",
+     "en": "I'm learning Italian."
+    },
+    {
+     "id": "it-p26",
+     "it": "Come si dice questo in italiano?",
+     "en": "How do you say this in Italian?"
+    },
+    {
+     "id": "it-p27",
+     "it": "Che cosa significa?",
+     "en": "What does it mean?"
+    },
+    {
+     "id": "it-p28",
+     "it": "Dov'è il bagno?",
+     "en": "Where is the bathroom?"
+    },
+    {
+     "id": "it-p29",
+     "it": "Quanto costa?",
+     "en": "How much does it cost?"
+    },
+    {
+     "id": "it-p30",
+     "it": "Il conto, per favore.",
+     "en": "The check, please."
+    },
+    {
+     "id": "it-p31",
+     "it": "Vorrei un caffè.",
+     "en": "I'd like a coffee."
+    },
+    {
+     "id": "it-p32",
+     "it": "Ho fame.",
+     "en": "I'm hungry."
+    },
+    {
+     "id": "it-p33",
+     "it": "Ho sete.",
+     "en": "I'm thirsty."
+    },
+    {
+     "id": "it-p34",
+     "it": "Ho bisogno di aiuto.",
+     "en": "I need help."
+    },
+    {
+     "id": "it-p35",
+     "it": "Mi può aiutare?",
+     "en": "Can you help me?"
+    },
+    {
+     "id": "it-p36",
+     "it": "Che ore sono?",
+     "en": "What time is it?"
+    },
+    {
+     "id": "it-p37",
+     "it": "Di dove sei?",
+     "en": "Where are you from?"
+    },
+    {
+     "id": "it-p38",
+     "it": "Vengo dagli Stati Uniti.",
+     "en": "I'm from the United States."
+    },
+    {
+     "id": "it-p39",
+     "it": "Mi piace.",
+     "en": "I like it."
+    },
+    {
+     "id": "it-p40",
+     "it": "Non mi piace.",
+     "en": "I don't like it."
+    },
+    {
+     "id": "it-p41",
+     "it": "Che bello!",
+     "en": "How beautiful!"
+    },
+    {
+     "id": "it-p42",
+     "it": "Buon appetito!",
+     "en": "Enjoy your meal!"
+    },
+    {
+     "id": "it-p43",
+     "it": "Salute!",
+     "en": "Cheers! / Bless you!"
+    },
+    {
+     "id": "it-p44",
+     "it": "A più tardi.",
+     "en": "See you later."
+    },
+    {
+     "id": "it-p45",
+     "it": "A domani.",
+     "en": "See you tomorrow."
+    },
+    {
+     "id": "it-p46",
+     "it": "Arrivederci.",
+     "en": "Goodbye."
+    },
+    {
+     "id": "it-p47",
+     "it": "Ci vediamo.",
+     "en": "See you."
+    },
+    {
+     "id": "it-p48",
+     "it": "Buona giornata.",
+     "en": "Have a good day."
+    },
+    {
+     "id": "it-p49",
+     "it": "Buon Natale!",
+     "en": "Merry Christmas!"
+    },
+    {
+     "id": "it-p50",
+     "it": "Dio ti benedica.",
+     "en": "God bless you."
+    }
+   ]
+  },
+  {
+   "id": "es-it",
+   "lang": "es",
+   "answerLang": "it",
+   "flag": "🇪🇸↔🇮🇹",
+   "title": "Spanish ↔ Italian",
+   "titleEs": "Español ↔ Italiano",
+   "icon": "🔀",
+   "note": "See a Spanish word, pick the Italian one. Many are cousins, some are completely different, and a few are false friends that will trip you up.",
+   "modes": [
+    "cards",
+    "quiz"
+   ],
+   "items": [
+    {
+     "id": "esit1",
+     "es": "casa",
+     "en": "casa",
+     "mean": "house",
+     "note": "Same word!"
+    },
+    {
+     "id": "esit2",
+     "es": "agua",
+     "en": "acqua",
+     "mean": "water",
+     "note": ""
+    },
+    {
+     "id": "esit3",
+     "es": "gracias",
+     "en": "grazie",
+     "mean": "thank you",
+     "note": ""
+    },
+    {
+     "id": "esit4",
+     "es": "bueno",
+     "en": "buono",
+     "mean": "good",
+     "note": ""
+    },
+    {
+     "id": "esit5",
+     "es": "noche",
+     "en": "notte",
+     "mean": "night",
+     "note": ""
+    },
+    {
+     "id": "esit6",
+     "es": "libro",
+     "en": "libro",
+     "mean": "book",
+     "note": "Same word!"
+    },
+    {
+     "id": "esit7",
+     "es": "amigo",
+     "en": "amico",
+     "mean": "friend",
+     "note": ""
+    },
+    {
+     "id": "esit8",
+     "es": "tiempo",
+     "en": "tempo",
+     "mean": "time",
+     "note": ""
+    },
+    {
+     "id": "esit9",
+     "es": "mundo",
+     "en": "mondo",
+     "mean": "world",
+     "note": ""
+    },
+    {
+     "id": "esit10",
+     "es": "vida",
+     "en": "vita",
+     "mean": "life",
+     "note": ""
+    },
+    {
+     "id": "esit11",
+     "es": "poco",
+     "en": "poco",
+     "mean": "little",
+     "note": "Same word!"
+    },
+    {
+     "id": "esit12",
+     "es": "siempre",
+     "en": "sempre",
+     "mean": "always",
+     "note": ""
+    },
+    {
+     "id": "esit13",
+     "es": "ver",
+     "en": "vedere",
+     "mean": "to see",
+     "note": ""
+    },
+    {
+     "id": "esit14",
+     "es": "saber",
+     "en": "sapere",
+     "mean": "to know",
+     "note": ""
+    },
+    {
+     "id": "esit15",
+     "es": "pan",
+     "en": "pane",
+     "mean": "bread",
+     "note": ""
+    },
+    {
+     "id": "esit16",
+     "es": "gato",
+     "en": "gatto",
+     "mean": "cat",
+     "note": ""
+    },
+    {
+     "id": "esit17",
+     "es": "leche",
+     "en": "latte",
+     "mean": "milk",
+     "note": ""
+    },
+    {
+     "id": "esit18",
+     "es": "porque",
+     "en": "perché",
+     "mean": "because",
+     "note": ""
+    },
+    {
+     "id": "esit19",
+     "es": "dónde",
+     "en": "dove",
+     "mean": "where?",
+     "note": ""
+    },
+    {
+     "id": "esit20",
+     "es": "ahora",
+     "en": "adesso",
+     "mean": "now",
+     "note": "Different word."
+    },
+    {
+     "id": "esit21",
+     "es": "día",
+     "en": "giorno",
+     "mean": "day",
+     "note": "Different word, but you'll see the old form dì in lunedì (Monday)."
+    },
+    {
+     "id": "esit22",
+     "es": "hombre",
+     "en": "uomo",
+     "mean": "man",
+     "note": "Different word."
+    },
+    {
+     "id": "esit23",
+     "es": "mujer",
+     "en": "donna",
+     "mean": "woman",
+     "note": "Different word."
+    },
+    {
+     "id": "esit24",
+     "es": "hablar",
+     "en": "parlare",
+     "mean": "to speak",
+     "note": "Different word."
+    },
+    {
+     "id": "esit25",
+     "es": "comer",
+     "en": "mangiare",
+     "mean": "to eat",
+     "note": "Different word."
+    },
+    {
+     "id": "esit26",
+     "es": "querer",
+     "en": "volere",
+     "mean": "to want",
+     "note": "Different word."
+    },
+    {
+     "id": "esit27",
+     "es": "tener",
+     "en": "avere",
+     "mean": "to have",
+     "note": "Different word."
+    },
+    {
+     "id": "esit28",
+     "es": "hacer",
+     "en": "fare",
+     "mean": "to do; to make",
+     "note": "Different word."
+    },
+    {
+     "id": "esit29",
+     "es": "ir",
+     "en": "andare",
+     "mean": "to go",
+     "note": "Different word."
+    },
+    {
+     "id": "esit30",
+     "es": "mucho",
+     "en": "molto",
+     "mean": "a lot",
+     "note": ""
+    },
+    {
+     "id": "esit31",
+     "es": "nunca",
+     "en": "mai",
+     "mean": "never",
+     "note": "Different word."
+    },
+    {
+     "id": "esit32",
+     "es": "aquí",
+     "en": "qui",
+     "mean": "here",
+     "note": ""
+    },
+    {
+     "id": "esit33",
+     "es": "también",
+     "en": "anche",
+     "mean": "also; too",
+     "note": "Different word."
+    },
+    {
+     "id": "esit34",
+     "es": "pero",
+     "en": "ma",
+     "mean": "but",
+     "note": "Different word."
+    },
+    {
+     "id": "esit35",
+     "es": "hoy",
+     "en": "oggi",
+     "mean": "today",
+     "note": ""
+    },
+    {
+     "id": "esit36",
+     "es": "mañana",
+     "en": "domani",
+     "mean": "tomorrow",
+     "note": ""
+    },
+    {
+     "id": "esit37",
+     "es": "perro",
+     "en": "cane",
+     "mean": "dog",
+     "note": "Different word."
+    },
+    {
+     "id": "esit38",
+     "es": "burro",
+     "en": "asino",
+     "mean": "donkey",
+     "note": "⚠️ False friend: in Italian, burro means butter!"
+    },
+    {
+     "id": "esit39",
+     "es": "salir",
+     "en": "uscire",
+     "mean": "to go out",
+     "note": "⚠️ False friend: Italian salire means to go up."
+    },
+    {
+     "id": "esit40",
+     "es": "largo",
+     "en": "lungo",
+     "mean": "long",
+     "note": "⚠️ False friend: Italian largo means wide."
+    },
+    {
+     "id": "esit41",
+     "es": "embarazada",
+     "en": "incinta",
+     "mean": "pregnant",
+     "note": "⚠️ False friend: Italian imbarazzata means embarrassed."
+    },
+    {
+     "id": "esit42",
+     "es": "ropa",
+     "en": "vestiti",
+     "mean": "clothes",
+     "note": "⚠️ Italian roba means stuff, things."
+    },
+    {
+     "id": "esit43",
+     "es": "subir",
+     "en": "salire",
+     "mean": "to go up",
+     "note": ""
     }
    ]
   }
