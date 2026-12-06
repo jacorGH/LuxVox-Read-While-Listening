@@ -8,7 +8,7 @@ import { confetti, sfx, BADGES, checkBadges, lastWeek } from './fun.js';
 import { viewPractice } from './practice.js';
 import { loadDict, loadLibrary, loadText, sentencesOf, tokenize, formsOf, lookup } from './data.js';
 
-const VERSION = '0.9.0';
+const VERSION = '0.9.1';
 
 /* ---------- tiny DOM helpers ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);

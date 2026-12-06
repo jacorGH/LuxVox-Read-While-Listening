@@ -286,31 +286,52 @@ function runRound(view, ui, deck, mode) {
 
     function toggleListen() {
       if (!Recognition) return;
-      if (listening) { rec?.stop(); return; }
+      if (listening) { finishAttempt(); return; }
+      const single = !/\s/.test(item.es.trim());
       rec = new Recognition();
       rec.lang = 'es-MX';
       rec.interimResults = true;
       rec.maxAlternatives = 5;
       rec.continuous = false;
-      let finalAlts = null;
-      rec.onstart = () => { listening = true; mic.classList.add('on'); status.textContent = 'Listening… say it now.'; heardEl.hidden = true; };
+      let alts = null, settled = false, silenceTimer = null;
+      const maxTimer = setTimeout(() => finishAttempt(), single ? 5000 : 9000);
+      // iPhone often never marks a result as final and keeps listening, so we decide when you're done:
+      // right away if it already matches, otherwise after a short pause in what it hears.
+      finishAttempt = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(silenceTimer); clearTimeout(maxTimer);
+        listening = false; mic.classList.remove('on');
+        try { rec.abort(); } catch (e) { /* already stopped */ }
+        if (alts) judge(alts);
+        else { status.className = 'sp-status muted'; status.textContent = 'I didn\'t catch that. Tap the mic and try again.'; }
+      };
+      rec.onstart = () => {
+        listening = true; mic.classList.add('on');
+        status.className = 'sp-status muted'; status.textContent = 'Listening… say it now.'; heardEl.hidden = true;
+      };
       rec.onresult = e => {
-        const r = e.results[e.results.length - 1];
-        status.textContent = '“' + r[0].transcript + '”';
-        if (r.isFinal) finalAlts = Array.from(r).map(a => a.transcript);
+        const all = Array.from(e.results);
+        const text = all.map(r => r[0].transcript).join(' ').trim();
+        const last = all[all.length - 1];
+        alts = [text, ...Array.from(last).slice(1).map(a => (all.length > 1 ? all.slice(0, -1).map(r => r[0].transcript).join(' ') + ' ' : '') + a.transcript)];
+        status.textContent = '“' + text + '”';
+        if (last.isFinal || compare(item.es, text).score >= 0.95) { finishAttempt(); return; }
+        clearTimeout(silenceTimer);
+        silenceTimer = setTimeout(finishAttempt, single ? 800 : 1400);
       };
       rec.onerror = e => {
+        if (settled) return;
+        if (e.error === 'no-speech') { alts = null; finishAttempt(); return; }
+        settled = true; clearTimeout(silenceTimer); clearTimeout(maxTimer);
         listening = false; mic.classList.remove('on');
-        if (e.error === 'no-speech') status.textContent = 'I didn\'t hear anything. Tap the mic and try again.';
-        else if (e.error === 'not-allowed' || e.error === 'service-not-allowed') fallback('Speech checking isn\'t allowed here. On iPhone it needs Siri & Dictation turned on, and it may only work in Safari, not from the home-screen app. You can still record yourself and compare.');
-        else status.textContent = 'Something went wrong (' + e.error + '). Try again.';
+        if (e.error === 'not-allowed' || e.error === 'service-not-allowed') fallback('Speech checking isn\'t allowed here. On iPhone it needs Siri & Dictation turned on. You can still record yourself and compare.');
+        else if (e.error !== 'aborted') status.textContent = 'Something went wrong (' + e.error + '). Try again.';
       };
-      rec.onend = () => {
-        listening = false; mic.classList.remove('on');
-        if (finalAlts) judge(finalAlts);
-      };
-      try { rec.start(); } catch (err) { fallback('Speech checking couldn\'t start here. Record yourself and compare instead.'); }
+      rec.onend = () => finishAttempt();
+      try { rec.start(); } catch (err) { settled = true; clearTimeout(maxTimer); fallback('Speech checking couldn\'t start here. Record yourself and compare instead.'); }
     }
+    let finishAttempt = () => {};
 
     function judge(alts) {
       tries++;
