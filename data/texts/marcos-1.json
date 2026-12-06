@@ -1,0 +1,256 @@
+{
+  "id": "marcos-1",
+  "kind": "bible",
+  "level": "B1",
+  "title": "Marcos 1",
+  "titleEn": "Mark 1",
+  "versionEs": "Reina-Valera 1909",
+  "versionEn": "King James Version",
+  "source": "Reina-Valera 1909 and King James Version (both public domain). The 1909 text uses the old spellings á, fué and vió (today: a, fue, vio).",
+  "recordings": {
+    "note": "Free LibriVox recordings. Each starts with a short LibriVox introduction. The Spanish track reads all of Mark 1; the English track reads Mark 1–2, so chapter 2 starts about halfway through.",
+    "items": [
+      {
+        "lang": "es",
+        "label": "Español · Marcos 1 (Reina-Valera)",
+        "by": "Joyfull",
+        "url": "https://archive.org/download/reina_valera_nt_02_marcos_1609_librivox/marcos_01_rva_64kb.mp3",
+        "page": "https://librivox.org/el-bible-reina-valera-nt-02-evangelio-segun-marcos-by-reina-valera/"
+      },
+      {
+        "lang": "en",
+        "label": "English · Mark 1–2 (KJV)",
+        "by": "LibriVox volunteer",
+        "url": "https://archive.org/download/mark_kjv_sw_librivox/gospelofmark_01_kjv_64kb.mp3",
+        "page": "https://librivox.org/gospel-of-mark-king-james-version"
+      }
+    ]
+  },
+  "verses": [
+    {
+      "n": 1,
+      "es": "Principio del evangelio de Jesucristo, Hijo de Dios.",
+      "en": "The beginning of the gospel of Jesus Christ, the Son of God;"
+    },
+    {
+      "n": 2,
+      "es": "Como está escrito en Isaías el profeta: He aquí yo envío á mi mensajero delante de tu faz, que apareje tu camino delante de ti.",
+      "en": "As it is written in the prophets, Behold, I send my messenger before thy face, which shall prepare thy way before thee."
+    },
+    {
+      "n": 3,
+      "es": "Voz del que clama en el desierto: Aparejad el camino del Señor; enderezad sus veredas.",
+      "en": "The voice of one crying in the wilderness, Prepare ye the way of the Lord, make his paths straight."
+    },
+    {
+      "n": 4,
+      "es": "Bautizaba Juan en el desierto, y predicaba el bautismo del arrepentimiento para remisión de pecados.",
+      "en": "John did baptize in the wilderness, and preach the baptism of repentance for the remission of sins."
+    },
+    {
+      "n": 5,
+      "es": "Y salía á él toda la provincia de Judea, y los de Jerusalem; y eran todos bautizados por él en el río de Jordán, confesando sus pecados.",
+      "en": "And there went out unto him all the land of Judea, and they of Jerusalem, and were all baptized of him in the river of Jordan, confessing their sins."
+    },
+    {
+      "n": 6,
+      "es": "Y Juan andaba vestido de pelos de camello, y con un cinto de cuero alrededor de sus lomos; y comía langostas y miel silvestre.",
+      "en": "And John was clothed with camel's hair, and with a girdle of a skin about his loins; and he did eat locusts and wild honey;"
+    },
+    {
+      "n": 7,
+      "es": "Y predicaba, diciendo: Viene tras mí el que es más poderoso que yo, al cual no soy digno de desatar encorvado la correa de sus zapatos.",
+      "en": "And preached, saying, There cometh one mightier than I after me, the latchet of whose shoes I am not worthy to stoop down and unloose."
+    },
+    {
+      "n": 8,
+      "es": "Yo á la verdad os he bautizado con agua; mas él os bautizará con Espíritu Santo.",
+      "en": "I indeed have baptized you with water: but he shall baptize you with the Holy Ghost."
+    },
+    {
+      "n": 9,
+      "es": "Y aconteció en aquellos días, que Jesús vino de Nazaret de Galilea, y fué bautizado por Juan en el Jordán.",
+      "en": "And it came to pass in those days, that Jesus came from Nazareth of Galilee, and was baptized of John in Jordan."
+    },
+    {
+      "n": 10,
+      "es": "Y luego, subiendo del agua, vió abrirse los cielos, y al Espíritu como paloma, que descendía sobre él.",
+      "en": "And straightway coming up out of the water, he saw the heavens opened, and the Spirit like a dove descending upon him:"
+    },
+    {
+      "n": 11,
+      "es": "Y hubo una voz de los cielos que decía: Tú eres mi Hijo amado; en ti tomo contentamiento.",
+      "en": "And there came a voice from heaven, saying, Thou art my beloved Son, in whom I am well pleased."
+    },
+    {
+      "n": 12,
+      "es": "Y luego el Espíritu le impele al desierto.",
+      "en": "And immediately the Spirit driveth him into the wilderness."
+    },
+    {
+      "n": 13,
+      "es": "Y estuvo allí en el desierto cuarenta días, y era tentado de Satanás; y estaba con las fieras; y los ángeles le servían.",
+      "en": "And he was there in the wilderness forty days, tempted of Satan; and was with the wild beasts; and the angels ministered unto him."
+    },
+    {
+      "n": 14,
+      "es": "Mas después que Juan fué encarcelado, Jesús vino á Galilea predicando el evangelio del reino de Dios,",
+      "en": "Now after that John was put in prison, Jesus came into Galilee, preaching the gospel of the kingdom of God,"
+    },
+    {
+      "n": 15,
+      "es": "Y diciendo: El tiempo es cumplido, y el reino de Dios está cerca: arrepentíos, y creed al evangelio.",
+      "en": "And saying, The time is fulfilled, and the kingdom of God is at hand: repent ye, and believe the gospel."
+    },
+    {
+      "n": 16,
+      "es": "Y pasando junto á la mar de Galilea, vió á Simón, y á Andrés su hermano, que echaban la red en la mar; porque eran pescadores.",
+      "en": "Now as he walked by the sea of Galilee, he saw Simon and Andrew his brother casting a net into the sea: for they were fishers."
+    },
+    {
+      "n": 17,
+      "es": "Y les dijo Jesús: Venid en pos de mí, y haré que seáis pescadores de hombres.",
+      "en": "And Jesus said unto them, Come ye after me, and I will make you to become fishers of men."
+    },
+    {
+      "n": 18,
+      "es": "Y luego, dejadas sus redes, le siguieron.",
+      "en": "And straightway they forsook their nets, and followed him."
+    },
+    {
+      "n": 19,
+      "es": "Y pasando de allí un poco más adelante, vió á Jacobo, hijo de Zebedeo, y á Juan su hermano, también ellos en el navío, que aderezaban las redes.",
+      "en": "And when he had gone a little further thence, he saw James the son of Zebedee, and John his brother, who also were in the ship mending their nets."
+    },
+    {
+      "n": 20,
+      "es": "Y luego los llamó: y dejando á su padre Zebedeo en el barco con los jornaleros, fueron en pos de él.",
+      "en": "And straightway he called them: and they left their father Zebedee in the ship with the hired servants, and went after him."
+    },
+    {
+      "n": 21,
+      "es": "Y entraron en Capernaum; y luego los sábados, entrando en la sinagoga, enseñaba.",
+      "en": "And they went into Capernaum; and straightway on the sabbath day he entered into the synagogue, and taught."
+    },
+    {
+      "n": 22,
+      "es": "Y se admiraban de su doctrina; porque les enseñaba como quien tiene potestad, y no como los escribas.",
+      "en": "And they were astonished at his doctrine: for he taught them as one that had authority, and not as the scribes."
+    },
+    {
+      "n": 23,
+      "es": "Y había en la sinagoga de ellos un hombre con espíritu inmundo, el cual dió voces,",
+      "en": "And there was in their synagogue a man with an unclean spirit; and he cried out,"
+    },
+    {
+      "n": 24,
+      "es": "Diciendo: ¡Ah! ¿qué tienes con nosotros, Jesús Nazareno? ¿Has venido á destruirnos? Sé quién eres, el Santo de Dios.",
+      "en": "Saying, Let us alone; what have we to do with thee, thou Jesus of Nazareth? art thou come to destroy us? I know thee who thou art, the Holy One of God."
+    },
+    {
+      "n": 25,
+      "es": "Y Jesús le riñó, diciendo: Enmudece, y sal de él.",
+      "en": "And Jesus rebuked him, saying, Hold thy peace, and come out of him."
+    },
+    {
+      "n": 26,
+      "es": "Y el espíritu inmundo, haciéndole pedazos, y clamando á gran voz, salió de él.",
+      "en": "And when the unclean spirit had torn him, and cried with a loud voice, he came out of him."
+    },
+    {
+      "n": 27,
+      "es": "Y todos se maravillaron, de tal manera que inquirían entre sí, diciendo: ¿Qué es esto? ¿Qué nueva doctrina es ésta, que con potestad aun á los espíritus inmundos manda, y le obedecen?",
+      "en": "And they were all amazed, insomuch that they questioned among themselves, saying, What thing is this? what new doctrine is this? for with authority commandeth he even the unclean spirits, and they do obey him."
+    },
+    {
+      "n": 28,
+      "es": "Y vino luego su fama por toda la provincia alrededor de Galilea.",
+      "en": "And immediately his fame spread abroad throughout all the region round about Galilee."
+    },
+    {
+      "n": 29,
+      "es": "Y luego saliendo de la sinagoga, vinieron á casa de Simón y de Andrés, con Jacobo y Juan.",
+      "en": "And forthwith, when they were come out of the synagogue, they entered into the house of Simon and Andrew, with James and John."
+    },
+    {
+      "n": 30,
+      "es": "Y la suegra de Simón estaba acostada con calentura; y le hablaron luego de ella.",
+      "en": "But Simon's wife's mother lay sick of a fever, and anon they tell him of her."
+    },
+    {
+      "n": 31,
+      "es": "Entonces llegando él, la tomó de su mano y la levantó; y luego la dejó la calentura, y les servía.",
+      "en": "And he came and took her by the hand, and lifted her up; and immediately the fever left her, and she ministered unto them."
+    },
+    {
+      "n": 32,
+      "es": "Y cuando fué la tarde, luego que el sol se puso, traían á él todos los que tenían mal, y endemoniados;",
+      "en": "And at even, when the sun did set, they brought unto him all that were diseased, and them that were possessed with devils."
+    },
+    {
+      "n": 33,
+      "es": "Y toda la ciudad se juntó á la puerta.",
+      "en": "And all the city was gathered together at the door."
+    },
+    {
+      "n": 34,
+      "es": "Y sanó á muchos que estaban enfermos de diversas enfermedades, y echó fuera muchos demonios; y no dejaba decir á los demonios que le conocían.",
+      "en": "And he healed many that were sick of divers diseases, and cast out many devils; and suffered not the devils to speak, because they knew him."
+    },
+    {
+      "n": 35,
+      "es": "Y levantándose muy de mañana, aun muy de noche, salió y se fué á un lugar desierto, y allí oraba.",
+      "en": "And in the morning, rising up a great while before day, he went out, and departed into a solitary place, and there prayed."
+    },
+    {
+      "n": 36,
+      "es": "Y le siguió Simón, y los que estaban con él;",
+      "en": "And Simon and they that were with him followed after him."
+    },
+    {
+      "n": 37,
+      "es": "Y hallándole, le dicen: Todos te buscan.",
+      "en": "And when they had found him, they said unto him, All men seek for thee."
+    },
+    {
+      "n": 38,
+      "es": "Y les dice: Vamos á los lugares vecinos, para que predique también allí; porque para esto he venido.",
+      "en": "And he said unto them, Let us go into the next towns, that I may preach there also: for therefore came I forth."
+    },
+    {
+      "n": 39,
+      "es": "Y predicaba en las sinagogas de ellos en toda Galilea, y echaba fuera los demonios.",
+      "en": "And he preached in their synagogues throughout all Galilee, and cast out devils."
+    },
+    {
+      "n": 40,
+      "es": "Y un leproso vino á él, rogándole; é hincada la rodilla, le dice: Si quieres, puedes limpiarme.",
+      "en": "And there came a leper to him, beseeching him, and kneeling down to him, and saying unto him, If thou wilt, thou canst make me clean."
+    },
+    {
+      "n": 41,
+      "es": "Y Jesús, teniendo misericordia de él, extendió su mano, y le tocó, y le dice: Quiero, sé limpio.",
+      "en": "And Jesus, moved with compassion, put forth his hand, and touched him, and saith unto him, I will; be thou clean."
+    },
+    {
+      "n": 42,
+      "es": "Y así que hubo él hablado, la lepra se fué luego de aquél, y fué limpio.",
+      "en": "And as soon as he had spoken, immediately the leprosy departed from him, and he was cleansed."
+    },
+    {
+      "n": 43,
+      "es": "Entonces le apercibió, y despidióle luego,",
+      "en": "And he straitly charged him, and forthwith sent him away;"
+    },
+    {
+      "n": 44,
+      "es": "Y le dice: Mira, no digas á nadie nada; sino ve, muéstrate al sacerdote, y ofrece por tu limpieza lo que Moisés mandó, para testimonio á ellos.",
+      "en": "And saith unto him, See thou say nothing to any man: but go thy way, shew thyself to the priest, and offer for thy cleansing those things which Moses commanded, for a testimony unto them."
+    },
+    {
+      "n": 45,
+      "es": "Mas él salido, comenzó á publicarlo mucho, y á divulgar el hecho, de manera que ya Jesús no podía entrar manifiestamente en la ciudad, sino que estaba fuera en los lugares desiertos; y venían á él de todas partes.",
+      "en": "But he went out, and began to publish it much, and to blaze abroad the matter, insomuch that Jesus could no more openly enter into the city, but was without in desert places: and they came to him from every quarter."
+    }
+  ]
+}

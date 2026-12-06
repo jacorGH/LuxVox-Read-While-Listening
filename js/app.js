@@ -1,0 +1,774 @@
+// Lucerna: Read While Listening. © Jacob Cooper. See LICENSE.md.
+import * as store from './store.js';
+import { S, settings, save } from './store.js';
+import * as speech from './speech.js';
+import { rate, newCard, fmtInterval, DAY } from './fsrs.js';
+import { pronounce } from './syllables.js';
+import { loadDict, loadLibrary, loadText, sentencesOf, tokenize, formsOf, lookup } from './data.js';
+
+const VERSION = '0.5.0';
+
+/* ---------- tiny DOM helpers ---------- */
+const $ = (sel, root = document) => root.querySelector(sel);
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'html') el.innerHTML = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat(Infinity)) {
+    if (kid == null || kid === false) continue;
+    el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+const svg = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+
+const ICONS = {
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>',
+  pause: '<path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor" stroke="none"/>',
+  prev: '<path d="M6 5v14M19 5.5v13L9 12z"/>',
+  next: '<path d="M18 5v14M5 5.5v13L15 12z"/>',
+  speaker: '<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9a4.5 4.5 0 010 6M18 6.5a8 8 0 010 11"/>',
+  book: '<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/>',
+  cards: '<rect x="3.5" y="7" width="13" height="13" rx="2"/><path d="M8 4h10.5A2 2 0 0120.5 6v10.5"/>',
+  list: '<path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="17.5" r="1" fill="currentColor"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>'
+};
+const icon = name => svg(`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`);
+
+const logo = () => svg(`<svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+  <path d="M32 6c7 9 11 15 11 21a11 11 0 01-22 0c0-6 4-12 11-21z" fill="#f2b33d"/>
+  <path d="M32 18c3.5 4.5 5.5 8 5.5 11a5.5 5.5 0 01-11 0c0-3 2-6.5 5.5-11z" fill="#fff2c9"/>
+  <path d="M10 44h44c-2 8-10 13-22 13S12 52 10 44z" fill="currentColor"/>
+  <path d="M52 46c5-1 7 2 6 5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`);
+
+const POS = { noun: 'noun', verb: 'verb', adj: 'adjective', adv: 'adverb', prep: 'preposition', pron: 'pronoun', art: 'article', conj: 'conjunction', contr: 'contraction', interj: 'interjection', num: 'number', name: 'name' };
+
+function toast(msg) {
+  document.querySelectorAll('.toast').forEach(x => x.remove());
+  const t = h('div', { class: 'toast' }, msg);
+  document.body.append(t);
+  requestAnimationFrame(() => t.classList.add('in'));
+  setTimeout(() => { t.classList.remove('in'); setTimeout(() => t.remove(), 300); }, 2200);
+}
+
+const say = (text, slow) => {
+  const st = settings();
+  speech.speak(text, { rate: slow ? Math.min(st.rate, 0.8) : st.rate, voice: st.voice });
+};
+
+/* ---------- review queue ---------- */
+function endOfToday() { const d = new Date(); d.setHours(23, 59, 59, 999); return d.getTime(); }
+
+function reviewQueue() {
+  const words = S().words, end = endOfToday(), todayK = store.todayKey();
+  const due = [], fresh = [];
+  let introduced = 0;
+  for (const k in words) {
+    const w = words[k];
+    if (w.s !== 'learning' || !w.card) continue;
+    if (w.card.first && store.todayKey(new Date(w.card.first)) === todayK) introduced++;
+    if (w.card.state === 'new') fresh.push(k);
+    else if (w.card.due <= end) due.push(k);
+  }
+  due.sort((a, b) => words[a].card.due - words[b].card.due);
+  fresh.sort((a, b) => words[a].added - words[b].added);
+  const room = Math.max(0, settings().newPerDay - introduced);
+  return { due, fresh: fresh.slice(0, room), waiting: Math.max(0, fresh.length - room) };
+}
+
+function updateBadge() {
+  const { due, fresh } = reviewQueue();
+  const n = due.length + fresh.length, b = $('#badge');
+  b.textContent = n; b.hidden = !n;
+}
+
+function dueLabel(card) {
+  if (!card || card.state === 'new') return 'new';
+  if (card.due <= endOfToday()) return 'due';
+  return 'in ' + fmtInterval(Math.ceil((card.due - Date.now()) / DAY));
+}
+
+/* ---------- activity timer (counts toward the daily goal) ---------- */
+let lastActive = Date.now(), listening = false, currentRoute = 'home';
+['pointerdown', 'keydown', 'scroll', 'touchmove'].forEach(ev => addEventListener(ev, () => { lastActive = Date.now(); }, { passive: true }));
+setInterval(() => {
+  if (document.visibilityState !== 'visible') return;
+  if (currentRoute !== 'read' && currentRoute !== 'review') return;
+  if (!listening && Date.now() - lastActive > 90000) return;
+  store.addSeconds(5);
+  const chip = $('#goalchip');
+  if (chip) chip.textContent = goalText();
+}, 5000);
+
+function goalText() {
+  const m = Math.floor(store.today().sec / 60), g = settings().goal;
+  return m >= g ? `✓ ${m} min` : `${m}/${g} min`;
+}
+
+/* ---------- word popover ---------- */
+const pop = $('#popover');
+let popAnchor = null, popRender = null;
+
+function showPopover(anchor, render) {
+  popAnchor = anchor; popRender = render;
+  pop.replaceChildren(render());
+  pop.hidden = false;
+  placePopover();
+}
+function rerenderPopover() { if (!pop.hidden && popRender) { pop.replaceChildren(popRender()); placePopover(); } }
+function placePopover() {
+  const r = popAnchor.getBoundingClientRect();
+  const pw = Math.min(window.innerWidth - 16, 360);
+  pop.style.width = pw + 'px';
+  pop.classList.remove('below');
+  const ph = pop.offsetHeight;
+  let left = r.left + r.width / 2 - pw / 2;
+  left = Math.max(8, Math.min(window.innerWidth - pw - 8, left));
+  const above = r.top - ph - 14 > 64;
+  const top = above ? r.top + scrollY - ph - 12 : r.bottom + scrollY + 12;
+  if (!above) pop.classList.add('below');
+  pop.style.left = left + 'px';
+  pop.style.top = top + 'px';
+  pop.style.setProperty('--ax', Math.max(18, Math.min(pw - 18, r.left + r.width / 2 - left)) + 'px');
+  if (!above) {
+    const overflow = r.bottom + 12 + ph + 90 - innerHeight; // keep clear of the listen bar
+    if (overflow > 0) scrollBy({ top: overflow, behavior: 'smooth' });
+  }
+}
+function closePopover() {
+  pop.hidden = true; pop.replaceChildren(); popAnchor = null; popRender = null;
+  document.querySelectorAll('.w.sel').forEach(x => x.classList.remove('sel'));
+}
+document.addEventListener('click', e => {
+  // composedPath is fixed at dispatch, so buttons that re-render the popover still count as inside
+  if (!pop.hidden && !e.composedPath().includes(pop) && !e.target.closest?.('.w')) closePopover();
+});
+addEventListener('resize', () => { if (!pop.hidden) placePopover(); });
+
+/* ---------- router ---------- */
+const view = $('#view');
+let cleanup = null;
+
+function route() {
+  const [, name = '', arg] = (location.hash.slice(1) || '/').split('/');
+  if (cleanup) { cleanup(); cleanup = null; }
+  closePopover();
+  speech.stop();
+  listening = false;
+  currentRoute = name || 'home';
+  document.body.dataset.route = currentRoute;
+  document.querySelectorAll('#tabbar a').forEach(a => a.classList.toggle('active', a.dataset.r === currentRoute));
+  view.replaceChildren();
+  scrollTo(0, 0);
+  const views = { home: viewHome, read: () => viewRead(decodeURIComponent(arg || '')), review: viewReview, words: viewWords, settings: viewSettings };
+  Promise.resolve((views[currentRoute] || viewHome)()).catch(err => {
+    console.error(err);
+    view.append(h('div', { class: 'card error' }, h('h3', {}, 'Something went wrong'), h('p', {}, String(err.message || err)), h('a', { class: 'btn ghost', href: '#/' }, 'Back to library')));
+  });
+  updateBadge();
+}
+addEventListener('hashchange', route);
+
+/* ---------- Home / library ---------- */
+function ring(pct, big, small) {
+  const R = 34, C = 2 * Math.PI * R;
+  return h('div', { class: 'ring' },
+    svg(`<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="${R}" class="ring-bg"/><circle cx="40" cy="40" r="${R}" class="ring-fg" ${pct <= 0 ? 'style="display:none"' : ''} stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct)}" transform="rotate(-90 40 40)"/></svg>`),
+    h('div', { class: 'ring-label' }, h('b', {}, big), h('small', {}, small)));
+}
+const stat = (n, label) => h('div', { class: 'stat' }, h('b', {}, n), h('span', {}, label));
+
+async function viewHome() {
+  const lib = await loadLibrary();
+  const t = store.today(), goal = settings().goal;
+  const { known, learning } = store.counts();
+  const { due, fresh } = reviewQueue();
+  const nDue = due.length + fresh.length;
+  const streak = store.streak();
+  const last = S().lastRead;
+  let lastItem = null;
+  for (const sec of lib.sections) for (const it of sec.items) if (it.id === last) lastItem = it;
+
+  view.append(
+    h('header', { class: 'home-head' }, logo(), h('div', {}, h('h1', {}, 'Lucerna'), h('p', { class: 'tag' }, 'Read While Listening · 10 minutes a day'))),
+    h('section', { class: 'today card' },
+      ring(Math.min(1, t.sec / (goal * 60)), Math.floor(t.sec / 60), `of ${goal} min`),
+      h('div', { class: 'stats' },
+        stat('🔥 ' + streak, 'day streak'),
+        stat(known, 'known words'),
+        stat(learning, 'learning'))),
+    h('div', { class: 'home-actions' },
+      lastItem ? h('a', { class: 'btn primary', href: `#/read/${lastItem.id}` }, icon('book'), ' Continue: ', lastItem.title) : null,
+      nDue ? h('a', { class: 'btn learn', href: '#/review' }, icon('cards'), ` Review ${nDue} word${nDue > 1 ? 's' : ''}`) : null)
+  );
+
+  for (const sec of lib.sections) {
+    const shelf = h('div', { class: 'shelf' });
+    view.append(h('h2', { class: 'sec-title' }, sec.title), h('p', { class: 'sec-sub' }, sec.subtitle), shelf);
+    for (const it of sec.items) {
+      const fill = h('i');
+      const pctLabel = h('span', { class: 'pct' }, ' ');
+      shelf.append(h('a', { class: 'book card', href: `#/read/${it.id}` },
+        h('div', { class: 'book-top' }, h('span', { class: `lvl lvl-${it.level}` }, it.level), h('span', { class: 'book-flags' }, it.audio ? h('span', { class: 'audio-flag', title: 'Free recordings' }, '🎧') : null, S().finished[it.id] ? h('span', { class: 'done' }, '✓ Finished') : null)),
+        h('div', { class: 'book-title' }, it.title),
+        h('div', { class: 'book-en' }, `${it.titleEn} · ${it.by}`),
+        h('div', { class: 'book-prog' }, h('div', { class: 'bar' }, fill), pctLabel)));
+      loadText(it.id).then(text => {
+        const forms = formsOf(text);
+        let k = 0;
+        for (const f of forms) if (store.wordStatus(f) === 'known') k++;
+        const p = Math.round((k / forms.size) * 100);
+        fill.style.width = p + '%';
+        pctLabel.textContent = `${p}% known · ${forms.size} words`;
+      }).catch(() => { pctLabel.textContent = 'Could not load'; });
+    }
+  }
+  view.append(h('p', { class: 'foot' }, 'Tap a word to see what it means. Long-press a sentence to see it in English. 🎧 = free audiobook recordings.'));
+}
+
+/* ---------- Reader ---------- */
+async function viewRead(id) {
+  const [text] = await Promise.all([loadText(id), loadDict()]);
+  const st = settings();
+  S().lastRead = id; save();
+
+  const sents = sentencesOf(text);
+  const wordEls = new Map();  // key -> [span]
+  const units = [];           // per sentence: { el, en, s, words: [{ el, o }] }
+  let enMode = st.en;
+
+  const cls = k => {
+    const s = store.wordStatus(k);
+    return 'w' + (s === 'learning' ? ' w-learn' : s === 'known' ? ' w-known' : settings().highlightNew ? ' w-new' : '');
+  };
+  const refreshWord = k => (wordEls.get(k) || []).forEach(el => {
+    const keep = ['sel', 'speaking'].filter(c => el.classList.contains(c));
+    el.className = cls(k); keep.forEach(c => el.classList.add(c));
+  });
+
+  function buildSentence(s, i) {
+    const el = h('span', { class: 'sent', 'data-i': i });
+    const words = [];
+    for (const tok of tokenize(s.es)) {
+      if (!tok.w) { el.append(tok.text); continue; }
+      const w = h('span', { class: cls(tok.k), 'data-k': tok.k, 'data-i': i }, tok.text);
+      words.push({ el: w, o: tok.start });
+      el.append(w);
+      if (!wordEls.has(tok.k)) wordEls.set(tok.k, []);
+      wordEls.get(tok.k).push(w);
+    }
+    const en = h('span', { class: 'en' }, s.en);
+    units[i] = { el, en, s, words };
+    return [el, en];
+  }
+
+  const enLabel = () => ({ off: 'EN off', tap: 'EN tap', on: 'EN on' })[enMode];
+  const enBtn = h('button', { class: 'chip', onclick: cycleEn, title: 'English translation: off, tap a sentence, or always on' }, enLabel());
+  const article = h('article', { class: `reader en-${enMode}${text.kind === 'bible' ? ' bible' : ''}`, style: `font-size:${st.fontSize}px` });
+
+  function cycleEn() {
+    enMode = { off: 'tap', tap: 'on', on: 'off' }[enMode];
+    st.en = enMode; save();
+    article.classList.remove('en-off', 'en-tap', 'en-on');
+    article.classList.add('en-' + enMode);
+    article.querySelectorAll('.en.show').forEach(e => e.classList.remove('show'));
+    enBtn.textContent = enLabel();
+    toast({ off: 'English hidden (long-press still works)', tap: 'Long-press a sentence to see its English', on: 'English shown under each line' }[enMode]);
+  }
+
+  article.append(h('header', { class: 'text-head' },
+    h('span', { class: `lvl lvl-${text.level}` }, text.level),
+    h('h1', {}, text.title),
+    h('p', { class: 'text-en' }, text.titleEn),
+    h('p', { class: 'text-src' }, text.source)));
+
+  /* free recordings (LibriVox etc.), streamed from archive.org */
+  const audios = [];
+  if (text.recordings?.items?.length) {
+    const rec = text.recordings;
+    const box = h('details', { class: 'recs card' },
+      h('summary', {}, h('span', {}, '🎧 Free audiobook recordings'), h('small', {}, `${rec.items.length} track${rec.items.length > 1 ? 's' : ''}`)),
+      rec.note ? h('p', { class: 'hint' }, rec.note) : null);
+    for (const r of rec.items) {
+      const a = h('audio', { controls: true, preload: 'none', src: r.url });
+      a.addEventListener('play', () => {
+        if (player.playing) player.pause();
+        audios.forEach(o => { if (o !== a) o.pause(); });
+      });
+      audios.push(a);
+      box.append(h('div', { class: 'rec' },
+        h('div', { class: 'rec-head' },
+          h('span', { class: `rec-lang ${r.lang}` }, r.lang.toUpperCase()),
+          h('b', {}, r.label)),
+        a,
+        h('div', { class: 'rec-meta' }, r.by ? `Read by ${r.by} · ` : '', h('a', { href: r.page || r.url, target: '_blank', rel: 'noopener' }, 'LibriVox page ↗'))));
+    }
+    box.append(h('p', { class: 'hint' }, 'LibriVox recordings are in the public domain.'));
+    article.append(box);
+  }
+
+  let i = 0;
+  if (text.verses) {
+    for (const v of text.verses) article.append(h('p', { class: 'verse' }, h('sup', { class: 'vn' }, v.n), ' ', buildSentence(v, i++)));
+  } else {
+    for (const para of text.paragraphs) {
+      const p = h('p', { class: 'para' });
+      para.forEach((s, j) => { p.append(...buildSentence(s, i++)); if (j < para.length - 1) p.append(' '); });
+      article.append(p);
+    }
+  }
+
+  /* finish block */
+  const finish = h('section', { class: 'finish card' });
+  function renderFinish() {
+    const fresh = [...formsOf(text)].filter(k => store.wordStatus(k) === 'new');
+    finish.replaceChildren(
+      h('h3', {}, '¡Terminado!'),
+      h('p', {}, fresh.length
+        ? `${fresh.length} word${fresh.length > 1 ? 's are' : ' is'} still unmarked. If you understood them, mark them as known.`
+        : 'Every word here is known or in your review deck.'),
+      fresh.length
+        ? h('button', { class: 'btn primary block', onclick: () => {
+            // re-check now: words may have been marked since this button was drawn
+            const now = [...formsOf(text)].filter(k => store.wordStatus(k) === 'new');
+            now.forEach(k => { store.setKnown(k); refreshWord(k); });
+            S().finished[id] = Date.now(); save();
+            toast(`${now.length} words marked as known`);
+            renderFinish();
+          } }, icon('check'), ` Finish · mark ${fresh.length} as known`)
+        : h('button', { class: 'btn primary block', onclick: () => { S().finished[id] = Date.now(); save(); location.hash = '#/'; } }, icon('check'), ' Finish'),
+      h('a', { class: 'btn ghost block', href: '#/' }, 'Back to library'));
+  }
+  renderFinish();
+  article.append(finish);
+
+  /* listening */
+  const playBtn = h('button', { class: 'play-btn', 'aria-label': 'Listen', onclick: () => (player.playing ? player.pause() : player.play()) }, icon('play'), h('span', {}, 'Listen'));
+  const speedBtn = h('button', { class: 'chip', onclick: cycleSpeed }, st.rate.toFixed(2).replace(/0$/, '') + '×');
+  const listenBar = h('div', { class: 'listenbar' },
+    h('button', { class: 'icon-btn', 'aria-label': 'Previous sentence', onclick: () => player.step(-1) }, icon('prev')),
+    playBtn,
+    h('button', { class: 'icon-btn', 'aria-label': 'Next sentence', onclick: () => player.step(1) }, icon('next')),
+    speedBtn);
+
+  function cycleSpeed() {
+    const steps = [0.6, 0.75, 0.85, 1, 1.15];
+    const idx = steps.findIndex(x => Math.abs(x - st.rate) < 0.01);
+    st.rate = steps[(idx + 1) % steps.length]; save();
+    speedBtn.textContent = st.rate.toFixed(2).replace(/0$/, '') + '×';
+    if (player.playing) player.speak();
+  }
+
+  let speakingEl = null;
+  const setSpeaking = el => { speakingEl?.classList.remove('speaking'); speakingEl = el || null; el?.classList.add('speaking'); };
+  let playingSent = null;
+  function markSentence(n) {
+    playingSent?.classList.remove('playing');
+    playingSent = units[n]?.el || null;
+    playingSent?.classList.add('playing');
+    if (playingSent) {
+      const r = playingSent.getBoundingClientRect();
+      if (r.top < 70 || r.bottom > innerHeight - 110) playingSent.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  }
+
+  const player = {
+    i: 0, playing: false, run: 0, audio: null,
+    play(from = this.i) {
+      if (!speech.supported() && !units[from]?.s.audio) { toast('This browser has no speech voices'); return; }
+      this.i = Math.max(0, Math.min(units.length - 1, from));
+      this.playing = true; listening = true;
+      playBtn.replaceChildren(icon('pause'), h('span', {}, 'Pause'));
+      closePopover();
+      this.speak();
+    },
+    speak() {
+      const run = ++this.run;
+      const u = units[this.i];
+      markSentence(this.i); setSpeaking(null);
+      const next = () => {
+        if (run !== this.run || !this.playing) return;
+        if (this.i >= units.length - 1) { this.pause(); this.i = 0; setTimeout(() => markSentence(-1), 600); return; }
+        this.i++;
+        setTimeout(() => { if (run === this.run && this.playing) this.speak(); }, 220);
+      };
+      if (u.s.audio) {
+        // Pre-recorded audio (e.g. from TTS Studio). Optional u.s.times = word start times in seconds.
+        speech.stop();
+        const a = this.audio || (this.audio = new Audio());
+        a.src = u.s.audio;
+        // Speed chip 0.85× (the default) = the recording's normal speed.
+        a.playbackRate = Math.min(1.3, Math.max(0.7, settings().rate + 0.15));
+        a.preservesPitch = true;
+        let times = u.s.times || null;
+        a.onloadedmetadata = () => {
+          // No exact timings? Estimate them: share the clip's length across the words
+          // by letter count, leaving a little silence at the start and end.
+          if (times || !isFinite(a.duration)) return;
+          const lens = u.words.map(w => w.el.textContent.length + 1);
+          const total = lens.reduce((x, y) => x + y, 0);
+          const lead = Math.min(0.25, a.duration * 0.05), span = a.duration * 0.92 - lead;
+          let acc = 0;
+          times = lens.map(n => { const t = lead + (acc / total) * span; acc += n; return t; });
+        };
+        a.ontimeupdate = () => {
+          if (run !== this.run || !times) return;
+          let j = 0;
+          while (j + 1 < times.length && times[j + 1] <= a.currentTime) j++;
+          setSpeaking(u.words[j]?.el);
+        };
+        a.onended = next;
+        a.play().catch(() => this.pause());
+      } else {
+        speech.speak(u.s.es, {
+          rate: settings().rate, voice: settings().voice,
+          onboundary: ci => {
+            if (run !== this.run) return;
+            let best = null;
+            for (const w of u.words) if (w.o <= ci) best = w.el;
+            setSpeaking(best);
+          },
+          onend: next
+        });
+      }
+    },
+    pause() {
+      this.playing = false; listening = false; this.run++;
+      speech.stop(); this.audio?.pause();
+      setSpeaking(null);
+      playBtn.replaceChildren(icon('play'), h('span', {}, 'Listen'));
+    },
+    step(d) {
+      this.i = Math.max(0, Math.min(units.length - 1, this.i + d));
+      if (this.playing) this.speak(); else markSentence(this.i);
+    }
+  };
+
+  /* tapping */
+  function openWord(wEl) {
+    if (player.playing) player.pause();
+    document.querySelectorAll('.w.sel').forEach(x => x.classList.remove('sel'));
+    wEl.classList.add('sel');
+    const k = wEl.dataset.k, si = +wEl.dataset.i, surface = wEl.textContent;
+    player.i = si;
+    if (settings().speakOnTap) say(surface, true);
+    showPopover(wEl, () => wordCard(k, surface, units[si].s, si));
+  }
+
+  function wordCard(k, surface, s, si) {
+    const e = lookup(k, text, s);
+    const status = store.wordStatus(k);
+    const custom = S().custom[k];
+    const done = msg => { refreshWord(k); renderFinish(); closePopover(); updateBadge(); if (msg) toast(msg); };
+
+    let meaning;
+    if (e) meaning = h('div', { class: 'wc-en' }, e.en);
+    else if (custom) meaning = h('div', { class: 'wc-en' }, custom, ' ', h('button', { class: 'linkish', onclick: () => { delete S().custom[k]; save(); rerenderPopover(); } }, 'edit'));
+    else {
+      const input = h('input', { class: 'wc-input', placeholder: 'Type your own meaning…', autocapitalize: 'off' });
+      meaning = h('div', { class: 'wc-missing' },
+        h('p', {}, 'No glossary entry yet.'),
+        h('div', { class: 'wc-links' },
+          h('a', { href: `https://www.spanishdict.com/translate/${encodeURIComponent(k)}`, target: '_blank', rel: 'noopener' }, 'SpanishDict ↗'),
+          h('a', { href: `https://www.wordreference.com/es/en/translation.asp?spen=${encodeURIComponent(k)}`, target: '_blank', rel: 'noopener' }, 'WordReference ↗')),
+        h('form', { class: 'wc-form', onsubmit: ev => { ev.preventDefault(); if (input.value.trim()) { S().custom[k] = input.value.trim(); save(); rerenderPopover(); } } },
+          input, h('button', { class: 'btn small' }, 'Save')));
+    }
+
+    const showSentence = enMode === 'on' ? null : h('button', { class: 'linkish', onclick: ev => {
+      ev.currentTarget.replaceWith(h('div', { class: 'wc-sent' }, s.en));
+      placePopover();
+    } }, 'Translate sentence');
+
+    let actions;
+    if (status === 'new') {
+      actions = h('div', { class: 'wc-actions' },
+        h('button', { class: 'btn know', onclick: () => { store.setKnown(k); done(); } }, 'I know it'),
+        h('button', { class: 'btn learn', onclick: () => { store.setLearning(k, newCard(), { es: s.es, en: s.en, text: id, form: surface, g: s.gloss?.[k] || text.gloss?.[k] }); done('Added to your review deck'); } }, 'Learn'));
+    } else if (status === 'learning') {
+      const card = S().words[k].card;
+      actions = h('div', {},
+        h('p', { class: 'wc-status' }, 'In your review deck · ', dueLabel(card)),
+        h('div', { class: 'wc-actions' },
+          h('button', { class: 'btn know', onclick: () => { store.setKnown(k); done('Moved to known words'); } }, 'Known now'),
+          h('button', { class: 'btn ghost', onclick: () => { store.setNew(k); done('Removed from review'); } }, 'Remove')));
+    } else {
+      actions = h('div', {},
+        h('p', { class: 'wc-status' }, '✓ Known word'),
+        h('div', { class: 'wc-actions' },
+          h('button', { class: 'btn ghost', onclick: () => { store.setNew(k); done(); } }, 'Mark as new'),
+          h('button', { class: 'btn learn', onclick: () => { store.setLearning(k, newCard(), { es: s.es, en: s.en, text: id, form: surface, g: s.gloss?.[k] || text.gloss?.[k] }); done('Added to your review deck'); } }, 'Learn')));
+    }
+
+    return h('div', { class: 'wcard' },
+      h('div', { class: 'wc-head' },
+        h('button', { class: 'icon-btn spk', 'aria-label': 'Play word', onclick: () => say(surface, true) }, icon('speaker')),
+        h('div', { class: 'wc-word' }, surface)),
+      h('div', { class: 'wc-pron' }, pronounce(surface)),
+      meaning,
+      e ? h('div', { class: 'wc-meta' }, h('b', {}, e.lemma), ' · ', POS[e.pos] || e.pos) : null,
+      e?.note ? h('div', { class: 'wc-note' }, e.note) : null,
+      showSentence,
+      actions);
+  }
+
+  /* long-press any sentence (on a word or between words) to show/hide its English */
+  let press = null, suppressClick = false;
+  const cancelPress = () => { if (press) { clearTimeout(press.t); press.el.classList.remove('pressing'); press = null; } };
+  article.addEventListener('pointerdown', e => {
+    suppressClick = false;
+    const s = e.target.closest('.sent');
+    if (!s) return;
+    cancelPress();
+    s.classList.add('pressing');
+    press = { el: s, x: e.clientX, y: e.clientY, t: setTimeout(() => {
+      const n = +s.dataset.i;
+      cancelPress();
+      suppressClick = true;
+      closePopover();
+      const shown = units[n].en.classList.toggle('show');
+      if (enMode === 'on') toast('English is already on for every line');
+      else if (shown) units[n].en.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+    }, 450) };
+  });
+  article.addEventListener('pointermove', e => { if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10) cancelPress(); });
+  ['pointerup', 'pointercancel'].forEach(ev => article.addEventListener(ev, cancelPress));
+  article.addEventListener('contextmenu', e => { if (e.target.closest('.sent')) e.preventDefault(); });
+
+  article.addEventListener('click', e => {
+    if (suppressClick) { suppressClick = false; e.stopPropagation(); return; }
+    const w = e.target.closest('.w');
+    if (w) { e.stopPropagation(); openWord(w); return; }
+    const en = e.target.closest('.en');
+    if (en && enMode === 'tap') { en.classList.remove('show'); return; }
+    const s = e.target.closest('.sent');
+    if (!s) return;
+    const n = +s.dataset.i;
+    if (player.playing) { player.i = n; player.speak(); return; }
+    if (enMode === 'tap') units[n].en.classList.toggle('show');
+  });
+
+  view.append(
+    h('div', { class: 'topbar' },
+      h('a', { class: 'icon-btn', href: '#/', 'aria-label': 'Back' }, icon('back')),
+      h('div', { class: 'top-title' }, text.title),
+      h('span', { class: 'goalchip', id: 'goalchip' }, goalText()),
+      enBtn),
+    article,
+    listenBar);
+
+  cleanup = () => { player.pause(); audios.forEach(a => a.pause()); };
+}
+
+/* ---------- Review ---------- */
+function highlightIn(sentence, k) {
+  return tokenize(sentence).map(t => (t.w && t.k === k ? h('mark', {}, t.text) : t.text));
+}
+
+function viewReview() {
+  const words = S().words;
+  const { due, fresh, waiting } = reviewQueue();
+  const queue = [...due];
+  // mix new words in after every few reviews
+  fresh.forEach((k, n) => queue.splice(Math.min(queue.length, (n + 1) * 4 - 1), 0, k));
+  let done = 0;
+  const wrap = h('div', { class: 'review' });
+  view.append(h('header', { class: 'page-head' }, h('h1', {}, 'Review'), h('span', { class: 'goalchip', id: 'goalchip' }, goalText())), wrap);
+
+  if (!queue.length) {
+    const learning = Object.values(words).filter(w => w.s === 'learning' && w.card);
+    const nextDue = learning.filter(w => w.card.state !== 'new').map(w => w.card.due).sort((a, b) => a - b)[0];
+    wrap.append(h('div', { class: 'card empty' },
+      h('div', { class: 'big-emoji' }, learning.length ? '✨' : '📖'),
+      h('h3', {}, learning.length ? 'All caught up' : 'No words yet'),
+      h('p', {}, learning.length
+        ? (waiting ? `You've hit today's limit for new words. ${waiting} more will come tomorrow.` : nextDue ? `Next review ${dueLabel({ state: 'review', due: nextDue })}.` : '')
+        : 'While reading, tap a word and choose Learn. It will show up here for review.'),
+      h('a', { class: 'btn primary', href: '#/' }, 'Go read')));
+    return;
+  }
+
+  show();
+  function show() {
+    wrap.replaceChildren();
+    if (!queue.length) {
+      wrap.append(h('div', { class: 'card empty' }, h('div', { class: 'big-emoji' }, '🎉'), h('h3', {}, '¡Muy bien!'), h('p', {}, `You reviewed ${done} word${done === 1 ? '' : 's'}.`), h('a', { class: 'btn primary', href: '#/' }, 'Back to reading')));
+      updateBadge();
+      return;
+    }
+    const k = queue[0], w = words[k];
+    if (!w || w.s !== 'learning' || !w.card) { queue.shift(); return show(); }
+    const ctx = w.ctx || {};
+    const e = ctx.g ? { lemma: ctx.g[0], en: ctx.g[1], pos: ctx.g[2], note: ctx.g[3] || '' } : lookup(k);
+    const meaning = e?.en || S().custom[k] || '(no meaning saved)';
+    const shown = e?.pos === 'name' ? (ctx.form || k) : k;
+    const left = queue.length;
+
+    const ans = h('div', { class: 'rv-ans', hidden: true },
+      h('div', { class: 'rv-en' }, meaning),
+      e ? h('div', { class: 'wc-meta' }, h('b', {}, e.lemma), ' · ', POS[e.pos] || e.pos) : null,
+      e?.note ? h('div', { class: 'wc-note' }, e.note) : null,
+      ctx.en ? h('p', { class: 'rv-ctx-en' }, ctx.en) : null);
+    const showBtn = h('button', { class: 'btn primary block', onclick: reveal }, 'Show answer');
+    const grades = h('div', { class: 'grades', hidden: true },
+      [1, 2, 3, 4].map(g => h('button', { class: `grade g${g}`, onclick: () => answer(g) },
+        h('b', {}, ['Again', 'Hard', 'Good', 'Easy'][g - 1]),
+        h('small', {}, fmtInterval(rate(w.card, g).ivl)))));
+
+    wrap.append(
+      h('div', { class: 'rv-prog' }, h('div', { class: 'bar' }, h('i', { style: `width:${(done / (done + left)) * 100}%` })), h('span', {}, `${left} left`)),
+      h('div', { class: 'rv-card card', onclick: () => { if (ans.hidden) reveal(); } },
+        w.card.state === 'new' ? h('span', { class: 'pill' }, 'New word') : null,
+        h('div', { class: 'rv-word-row' },
+          h('button', { class: 'icon-btn spk', 'aria-label': 'Play word', onclick: ev => { ev.stopPropagation(); say(shown, true); } }, icon('speaker')),
+          h('div', { class: 'rv-word' }, shown)),
+        h('div', { class: 'rv-pron' }, pronounce(shown)),
+        ctx.es ? h('p', { class: 'rv-ctx' }, highlightIn(ctx.es, k), ' ', h('button', { class: 'icon-btn tiny', 'aria-label': 'Play sentence', onclick: ev => { ev.stopPropagation(); say(ctx.es); } }, icon('speaker'))) : null,
+        ans),
+      showBtn, grades,
+      h('button', { class: 'linkish center', onclick: () => { store.setKnown(k); queue.shift(); done++; toast('Moved to known words'); updateBadge(); show(); } }, 'I know this word — stop reviewing it'));
+
+    if (settings().autoplay) say(shown, true);
+
+    function reveal() { ans.hidden = false; showBtn.hidden = true; grades.hidden = false; }
+    function answer(g) {
+      store.updateCard(k, rate(w.card, g));
+      store.today().reviews++; save();
+      queue.shift();
+      if (g === 1) queue.splice(Math.min(queue.length, 3), 0, k); else done++;
+      updateBadge();
+      show();
+    }
+  }
+}
+
+/* ---------- Words ---------- */
+function viewWords() {
+  let tab = 'learning', q = '';
+  const list = h('div', { class: 'wlist' });
+  const seg = h('div', { class: 'seg' });
+  const search = h('input', { class: 'search', type: 'search', placeholder: 'Search words', autocapitalize: 'off', oninput: () => { q = search.value.trim().toLowerCase(); render(); } });
+  view.append(h('header', { class: 'page-head' }, h('h1', {}, 'Words')), seg, search, list);
+  loadDict().then(render);
+
+  function render() {
+    const { known, learning } = store.counts();
+    seg.replaceChildren(
+      h('button', { class: tab === 'learning' ? 'on' : '', onclick: () => { tab = 'learning'; render(); } }, `Learning (${learning})`),
+      h('button', { class: tab === 'known' ? 'on' : '', onclick: () => { tab = 'known'; render(); } }, `Known (${known})`));
+    const words = S().words;
+    const rows = Object.entries(words)
+      .filter(([k, w]) => w.s === tab && (!q || k.includes(q) || (lookup(k)?.en || '').toLowerCase().includes(q)))
+      .sort((a, b) => tab === 'learning' ? (a[1].card?.due || 0) - (b[1].card?.due || 0) : (b[1].added || 0) - (a[1].added || 0));
+    list.replaceChildren();
+    if (!rows.length) {
+      list.append(h('p', { class: 'muted center' }, tab === 'learning' ? 'Words you choose to Learn show up here.' : 'Words you mark as known show up here.'));
+      return;
+    }
+    for (const [k, w] of rows.slice(0, 500)) {
+      const e = lookup(k);
+      list.append(h('div', { class: 'wrow' },
+        h('button', { class: 'icon-btn spk', 'aria-label': 'Play', onclick: () => say(k, true) }, icon('speaker')),
+        h('div', { class: 'wr-main' }, h('div', { class: 'wr-word' }, k), h('div', { class: 'wr-en' }, e?.en || S().custom[k] || '')),
+        tab === 'learning' ? h('span', { class: 'due' }, dueLabel(w.card)) : null,
+        tab === 'learning'
+          ? h('button', { class: 'icon-btn ok', 'aria-label': 'Mark known', onclick: () => { store.setKnown(k); updateBadge(); render(); } }, icon('check'))
+          : h('button', { class: 'chip', onclick: () => { store.setLearning(k, newCard(), null); updateBadge(); render(); } }, 'Learn'),
+        h('button', { class: 'icon-btn rm', 'aria-label': 'Reset to new', onclick: () => { store.setNew(k); updateBadge(); render(); } }, icon('x'))));
+    }
+  }
+}
+
+/* ---------- Settings ---------- */
+function segmented(values, current, labels, onpick) {
+  const el = h('div', { class: 'seg small' });
+  const draw = cur => el.replaceChildren(...values.map((v, i) => h('button', { class: v === cur ? 'on' : '', onclick: () => { onpick(v); draw(v); } }, labels ? labels[i] : String(v))));
+  draw(current);
+  return el;
+}
+const row = (label, control, hint) => h('div', { class: 'srow' }, h('div', { class: 'slabel' }, h('span', {}, label), hint ? h('small', {}, hint) : null), control);
+function toggle(on, onchange) {
+  const input = h('input', { type: 'checkbox', class: 'switch', onchange: () => onchange(input.checked) });
+  input.checked = on;
+  return input;
+}
+
+async function viewSettings() {
+  const st = settings();
+  const voices = await speech.loadVoices();
+  const voiceSel = h('select', { class: 'select', onchange: () => { st.voice = voiceSel.value; save(); } },
+    h('option', { value: '' }, 'Best available'),
+    voices.map(v => h('option', { value: v.name }, `${v.name} (${v.lang})`)));
+  voiceSel.value = st.voice;
+  const rateLabel = h('b', {}, st.rate.toFixed(2) + '×');
+  const rateIn = h('input', { type: 'range', min: '0.5', max: '1.2', step: '0.05', value: st.rate, oninput: () => { st.rate = +rateIn.value; rateLabel.textContent = st.rate.toFixed(2) + '×'; save(); } });
+  const sizeLabel = h('b', {}, st.fontSize + 'px');
+  const sizeIn = h('input', { type: 'range', min: '16', max: '30', step: '1', value: st.fontSize, oninput: () => { st.fontSize = +sizeIn.value; sizeLabel.textContent = st.fontSize + 'px'; preview.style.fontSize = st.fontSize + 'px'; save(); } });
+  const preview = h('p', { class: 'preview', style: `font-size:${st.fontSize}px` }, 'Te lo digo, amigo mío: esta casa ejerce un extraño poder.');
+  const fileIn = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async () => {
+    const f = fileIn.files[0]; if (!f) return;
+    try { store.importData(await f.text()); toast('Progress restored'); route(); } catch (err) { alert('Could not import: ' + err.message); }
+  } });
+
+  view.append(
+    h('header', { class: 'page-head' }, h('h1', {}, 'Settings')),
+    h('section', { class: 'card sgroup' },
+      h('h3', {}, 'Daily goal'),
+      row('Minutes per day', segmented([5, 10, 15, 20, 30], st.goal, null, v => { st.goal = v; save(); })),
+      row('New review words per day', segmented([5, 10, 15, 20, 30], st.newPerDay, null, v => { st.newPerDay = v; save(); updateBadge(); }))),
+    h('section', { class: 'card sgroup' },
+      h('h3', {}, 'Voice'),
+      voices.length
+        ? row('Spanish voice', voiceSel)
+        : h('p', { class: 'muted' }, 'No Spanish voices found in this browser.'),
+      row('Speed', h('div', { class: 'range' }, rateIn, rateLabel)),
+      h('button', { class: 'btn ghost', onclick: () => say('Hola. Lámpara es a mis pies tu palabra.') }, icon('speaker'), ' Test voice'),
+      h('p', { class: 'hint' }, 'iPhone web apps can only use the standard voices, not Enhanced or Premium ones. Texts with recorded audio (made in TTS Studio) play that recording instead.'),
+      row('Say words when tapped', toggle(st.speakOnTap, v => { st.speakOnTap = v; save(); })),
+      row('Say words in review', toggle(st.autoplay, v => { st.autoplay = v; save(); }))),
+    h('section', { class: 'card sgroup' },
+      h('h3', {}, 'Reading'),
+      row('English translation', segmented(['off', 'tap', 'on'], st.en, ['Off', 'Tap', 'On'], v => { st.en = v; save(); }), 'Long-press any sentence to show its English, in any mode'),
+      row('Underline new words', toggle(st.highlightNew, v => { st.highlightNew = v; save(); })),
+      row('Text size', h('div', { class: 'range' }, sizeIn, sizeLabel)),
+      preview),
+    h('section', { class: 'card sgroup' },
+      h('h3', {}, 'Backup'),
+      h('p', { class: 'hint' }, 'Your progress is saved only on this device. Export a backup now and then, especially before clearing Safari data.'),
+      h('div', { class: 'btn-row' },
+        h('button', { class: 'btn ghost', onclick: exportBackup }, 'Export backup'),
+        h('button', { class: 'btn ghost', onclick: () => fileIn.click() }, 'Import backup'), fileIn),
+      h('button', { class: 'btn danger', onclick: () => {
+        if (confirm('Erase all words, reviews and streaks? Settings are kept.')) { store.resetAll(); toast('Progress erased'); updateBadge(); }
+      } }, 'Reset progress')),
+    h('section', { class: 'card sgroup about' },
+      h('h3', {}, 'About'),
+      h('p', {}, `Lucerna: Read While Listening · v${VERSION} · © ${new Date().getFullYear()} Jacob Cooper`),
+      h('p', { class: 'hint' }, 'Stories are new simplified retellings of public-domain works (Aesop; Edgar Allan Poe; Arthur Conan Doyle). Bible text: Reina-Valera 1909 and King James Version, both public domain (text from the scrollmapper bible_databases project). Free recordings: LibriVox volunteers (public domain). Review scheduling uses the open-source FSRS algorithm.'),
+      h('p', { class: 'hint' }, 'Lucerna is Latin for “lamp”: “Lucerna pedibus meis verbum tuum” — “Lámpara es a mis pies tu palabra” — “Thy word is a lamp unto my feet.” Psalm 119:105')));
+}
+
+function exportBackup() {
+  const blob = new Blob([store.exportData()], { type: 'application/json' });
+  const a = h('a', { href: URL.createObjectURL(blob), download: `lucerna-backup-${store.todayKey()}.json` });
+  document.body.append(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+/* ---------- start ---------- */
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(true); });
+speech.loadVoices();
+loadDict().catch(() => {});
+route();
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}

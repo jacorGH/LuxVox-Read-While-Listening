@@ -1,0 +1,159 @@
+{
+  "id": "carbunclo-azul",
+  "kind": "story",
+  "level": "A2",
+  "title": "El carbunclo azul",
+  "titleEn": "The Blue Carbuncle",
+  "source": "Retold in simple Spanish from Arthur Conan Doyle's \"The Adventure of the Blue Carbuncle\" (1892, public domain).",
+  "recordings": {
+    "note": "The complete original story, read by LibriVox volunteers. It is longer and harder than this retelling, which makes it good listening practice once you know the plot.",
+    "items": [
+      {
+        "lang": "es",
+        "label": "Español · El carbunclo azul",
+        "by": "Victor Villarraza",
+        "url": "https://archive.org/download/aventurasdesherlockholmes_2110_librivox/aventurasdesherlockholmes_07_doyle_64kb.mp3",
+        "page": "https://archive.org/details/aventurasdesherlockholmes_2110_librivox"
+      },
+      {
+        "lang": "en",
+        "label": "English · The Blue Carbuncle",
+        "by": "Mark F. Smith",
+        "url": "https://archive.org/download/adventures_sherlockholmes_1007_librivox/adventuresherlockholmes_07_doyle_64kb.mp3",
+        "page": "https://archive.org/details/adventures_sherlockholmes_1007_librivox"
+      }
+    ]
+  },
+  "paragraphs": [
+    [
+      {
+        "es": "Dos días después de Navidad, fui a visitar a Holmes.",
+        "en": "Two days after Christmas, I went to visit Holmes."
+      },
+      {
+        "es": "Él estaba mirando un sombrero viejo y sucio.",
+        "en": "He was looking at an old, dirty hat."
+      },
+      {
+        "es": "—Un policía, Peterson, encontró este sombrero y un ganso en la calle —me explicó—.",
+        "en": "\"A police officer, Peterson, found this hat and a goose in the street,\" he explained to me."
+      },
+      {
+        "es": "Un hombre los perdió cuando corría de unos chicos malos.",
+        "en": "\"A man lost them while he was running from some rough boys.\""
+      }
+    ],
+    [
+      {
+        "es": "Holmes estudió el sombrero.",
+        "en": "Holmes studied the hat."
+      },
+      {
+        "es": "—El dueño es inteligente, pero ahora es pobre, y su esposa ya no lo quiere —dijo.",
+        "en": "\"The owner is intelligent, but now he is poor, and his wife no longer loves him,\" he said."
+      },
+      {
+        "es": "—¿Cómo puede saber todo eso por un sombrero? —pregunté.",
+        "en": "\"How can you know all that from a hat?\" I asked."
+      },
+      {
+        "es": "Holmes sonrió, pero no contestó.",
+        "en": "Holmes smiled, but did not answer."
+      }
+    ],
+    [
+      {
+        "es": "De repente, Peterson entró corriendo.",
+        "en": "Suddenly, Peterson came running in."
+      },
+      {
+        "es": "—¡Señor Holmes! ¡Mire lo que mi esposa encontró dentro del ganso!",
+        "en": "\"Mr. Holmes! Look what my wife found inside the goose!\""
+      },
+      {
+        "es": "En su mano había una piedra azul que brillaba como una estrella.",
+        "en": "In his hand there was a blue stone that shone like a star."
+      },
+      {
+        "es": "Era el carbunclo azul de la condesa de Morcar, una joya muy famosa.",
+        "en": "It was the Countess of Morcar's blue carbuncle, a very famous jewel."
+      },
+      {
+        "es": "Alguien la robó hace cinco días, y la policía arrestó a un pobre fontanero.",
+        "en": "Someone stole it five days ago, and the police arrested a poor plumber."
+      }
+    ],
+    [
+      {
+        "es": "Holmes puso un anuncio en los periódicos para encontrar al dueño del sombrero.",
+        "en": "Holmes put an ad in the newspapers to find the owner of the hat."
+      },
+      {
+        "es": "El hombre, el señor Baker, vino esa tarde, pero no sabía nada de la joya.",
+        "en": "The man, Mr. Baker, came that afternoon, but he knew nothing about the jewel.",
+        "gloss": {
+          "baker": [
+            "Henry Baker",
+            "Baker (a man's name)",
+            "name",
+            "Here: Mr. Henry Baker, owner of the hat. Not Baker Street!"
+          ]
+        }
+      },
+      {
+        "es": "Solo compró el ganso en una taberna.",
+        "en": "He had only bought the goose at a tavern."
+      }
+    ],
+    [
+      {
+        "es": "Holmes y yo seguimos el camino del ganso por todo Londres, de la taberna al mercado.",
+        "en": "Holmes and I followed the goose's trail all over London, from the tavern to the market."
+      },
+      {
+        "es": "En el mercado, un hombre pequeño y nervioso también preguntaba por los gansos.",
+        "en": "At the market, a small, nervous man was also asking about the geese."
+      },
+      {
+        "es": "Se llamaba James Ryder, y trabajaba en el hotel de la condesa.",
+        "en": "His name was James Ryder, and he worked at the countess's hotel."
+      }
+    ],
+    [
+      {
+        "es": "En Baker Street, Ryder lo confesó todo, llorando.",
+        "en": "At Baker Street, Ryder confessed everything, crying."
+      },
+      {
+        "es": "Él robó la joya y la escondió dentro de un ganso, en la casa de su hermana.",
+        "en": "He stole the jewel and hid it inside a goose, at his sister's house."
+      },
+      {
+        "es": "Pero después se llevó el ganso equivocado.",
+        "en": "But then he took the wrong goose."
+      }
+    ],
+    [
+      {
+        "es": "Holmes abrió la puerta. —¡Fuera! —dijo.",
+        "en": "Holmes opened the door. \"Get out!\" he said."
+      },
+      {
+        "es": "Ryder corrió escaleras abajo y desapareció en la noche.",
+        "en": "Ryder ran down the stairs and disappeared into the night."
+      },
+      {
+        "es": "—Watson, es Navidad, la época del perdón —me dijo Holmes—.",
+        "en": "\"Watson, it is Christmas, the season of forgiveness,\" Holmes said to me."
+      },
+      {
+        "es": "Sin Ryder, no hay caso contra el fontanero, y él quedará libre.",
+        "en": "\"Without Ryder, there is no case against the plumber, and he will go free.\""
+      },
+      {
+        "es": "Y ahora, vamos a cenar. Hay otro pájaro esperándonos.",
+        "en": "\"And now, let's have dinner. There is another bird waiting for us.\""
+      }
+    ]
+  ]
+}

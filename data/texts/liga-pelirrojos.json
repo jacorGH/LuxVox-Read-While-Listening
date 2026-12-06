@@ -1,0 +1,62 @@
+{
+  "id": "liga-pelirrojos",
+  "kind": "story",
+  "level": "A2",
+  "title": "La liga de los pelirrojos",
+  "titleEn": "The Red-Headed League",
+  "source": "Retold in simple Spanish from Arthur Conan Doyle's \"The Red-Headed League\" (1891, public domain).",
+  "recordings": {
+    "note": "The complete original story, read by LibriVox volunteers. It is longer and harder than this retelling, which makes it good listening practice once you know the plot.",
+    "items": [
+      { "lang": "es", "label": "Español · La liga de los pelirrojos", "by": "Victor Villarraza", "url": "https://archive.org/download/aventurasdesherlockholmes_2110_librivox/aventurasdesherlockholmes_02_doyle_64kb.mp3", "page": "https://archive.org/details/aventurasdesherlockholmes_2110_librivox" },
+      { "lang": "en", "label": "English · Part 1 of 3", "by": "Phil Chenevert", "url": "https://archive.org/download/theredheadedleague_1310_librivox/the_red_headed_league_01_doyle_64kb.mp3", "page": "https://archive.org/details/theredheadedleague_1310_librivox" },
+      { "lang": "en", "label": "English · Part 2 of 3", "by": "Phil Chenevert", "url": "https://archive.org/download/theredheadedleague_1310_librivox/the_red_headed_league_02_doyle_64kb.mp3", "page": "https://archive.org/details/theredheadedleague_1310_librivox" },
+      { "lang": "en", "label": "English · Part 3 of 3", "by": "Phil Chenevert", "url": "https://archive.org/download/theredheadedleague_1310_librivox/the_red_headed_league_03_doyle_64kb.mp3", "page": "https://archive.org/details/theredheadedleague_1310_librivox" }
+    ]
+  },
+  "paragraphs": [
+    [
+      { "es": "Un día de otoño, visité a mi amigo Sherlock Holmes en su casa de Baker Street.", "en": "One autumn day, I visited my friend Sherlock Holmes at his home on Baker Street." },
+      { "es": "Estaba hablando con un señor gordo y viejo que tenía el pelo muy rojo, rojo como el fuego.", "en": "He was talking with a fat old gentleman who had very red hair, red as fire." },
+      { "es": "—Watson, llega en buen momento —dijo Holmes—. Este es el señor Jabez Wilson.", "en": "\"Watson, you've come at a good moment,\" said Holmes. \"This is Mr. Jabez Wilson.\"" }
+    ],
+    [
+      { "es": "El señor Wilson tenía una pequeña tienda en Londres.", "en": "Mr. Wilson had a small shop in London." },
+      { "es": "Su ayudante, un joven llamado Vincent Spaulding, trabajaba por muy poco dinero.", "en": "His assistant, a young man named Vincent Spaulding, worked for very little money." },
+      { "es": "Un día, Spaulding le mostró un anuncio en el periódico.", "en": "One day, Spaulding showed him an advertisement in the newspaper." },
+      { "es": "El anuncio decía: «La Liga de los Pelirrojos busca a un hombre con el pelo rojo. Trabajo fácil. Buen sueldo».", "en": "The ad said: \"The Red-Headed League is looking for a man with red hair. Easy work. Good pay.\"" }
+    ],
+    [
+      { "es": "Wilson fue a la oficina de la Liga y le dieron el trabajo.", "en": "Wilson went to the League's office and they gave him the job." },
+      { "es": "El trabajo era muy extraño.", "en": "The job was very strange." },
+      { "es": "Cada día, de diez a dos, tenía que copiar una enciclopedia a mano.", "en": "Every day, from ten to two, he had to copy an encyclopedia by hand." },
+      { "es": "No podía salir de la oficina por ninguna razón.", "en": "He could not leave the office for any reason." },
+      { "es": "Durante ocho semanas, copió y copió, y cada sábado recibió su dinero.", "en": "For eight weeks he copied and copied, and every Saturday he received his money." }
+    ],
+    [
+      { "es": "Pero esta mañana, la puerta de la oficina estaba cerrada.", "en": "But this morning, the office door was locked." },
+      { "es": "En la puerta había un papel: «La Liga de los Pelirrojos ya no existe».", "en": "On the door there was a note: \"The Red-Headed League no longer exists.\"" },
+      { "es": "Holmes se rió, pero después se quedó muy serio.", "en": "Holmes laughed, but then he became very serious." },
+      { "es": "—Su ayudante, ¿tiene una mancha blanca en la frente? —preguntó.", "en": "\"Your assistant — does he have a white mark on his forehead?\" he asked." },
+      { "es": "—¡Sí! ¿Cómo lo sabe?", "en": "\"Yes! How do you know?\"" }
+    ],
+    [
+      { "es": "Esa tarde, Holmes y yo fuimos a la tienda de Wilson.", "en": "That afternoon, Holmes and I went to Wilson's shop." },
+      { "es": "Holmes golpeó el suelo de la calle con su bastón.", "en": "Holmes tapped the pavement of the street with his cane." },
+      { "es": "Después miró las rodillas del ayudante: estaban sucias de tierra.", "en": "Then he looked at the assistant's knees: they were dirty with soil." },
+      { "es": "Detrás de la tienda había un banco muy grande.", "en": "Behind the shop there was a very large bank." }
+    ],
+    [
+      { "es": "Esa noche, esperamos en la oscuridad, dentro del sótano del banco, con dos policías.", "en": "That night, we waited in the darkness, inside the bank's cellar, with two police officers." },
+      { "es": "Allí guardaban mucho oro.", "en": "A great deal of gold was kept there." },
+      { "es": "A medianoche, una piedra del suelo se movió.", "en": "At midnight, a stone in the floor moved." },
+      { "es": "Una mano apareció, y después una cara: ¡era el ayudante de Wilson!", "en": "A hand appeared, and then a face: it was Wilson's assistant!" },
+      { "es": "Su verdadero nombre era John Clay, un ladrón famoso.", "en": "His real name was John Clay, a famous thief." }
+    ],
+    [
+      { "es": "—Muy simple, Watson —me explicó Holmes más tarde—.", "en": "\"Very simple, Watson,\" Holmes explained to me later." },
+      { "es": "La Liga no existía. Era un truco para sacar a Wilson de su tienda cada día.", "en": "\"The League did not exist. It was a trick to get Wilson out of his shop every day.\"" },
+      { "es": "Mientras él copiaba, Clay hacía un túnel desde el sótano de la tienda hasta el banco.", "en": "\"While he copied, Clay was digging a tunnel from the shop's cellar to the bank.\"" }
+    ]
+  ]
+}

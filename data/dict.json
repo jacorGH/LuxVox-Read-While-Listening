@@ -1,0 +1,5175 @@
+{
+"a": [
+"a",
+"to; at",
+"prep",
+"Also marks a person as the object: \"ayudar a un león\"."
+],
+"abajo": [
+"abajo",
+"down; below",
+"adv",
+"\"escaleras abajo\" = down the stairs."
+],
+"abierto": [
+"abrir",
+"open; opened",
+"adj",
+"Irregular past participle of abrir."
+],
+"abre": [
+"abrir",
+"opens",
+"verb",
+"Present tense: he/she/it opens."
+],
+"abrirse": [
+"abrirse",
+"open (itself)",
+"verb",
+"abrir + se. \"vió abrirse los cielos\" = he saw the heavens open."
+],
+"abrió": [
+"abrir",
+"opened",
+"verb",
+"Preterite."
+],
+"abría": [
+"abrir",
+"I opened / used to open",
+"verb",
+"Imperfect: a repeated or ongoing past action."
+],
+"acontecieron": [
+"acontecer",
+"happened; took place",
+"verb"
+],
+"aconteció": [
+"acontecer",
+"it happened; it came to pass",
+"verb",
+"Preterite of acontecer."
+],
+"acostada": [
+"acostar",
+"lying down; in bed",
+"adj"
+],
+"adelante": [
+"adelante",
+"ahead; farther on",
+"adv"
+],
+"aderezaban": [
+"aderezar",
+"were mending; were preparing",
+"verb",
+"Old word. Modern Spanish: remendaban (were mending)."
+],
+"adler": [
+"Irene Adler",
+"Adler",
+"name"
+],
+"admiraban": [
+"admirarse",
+"were amazed",
+"verb",
+"\"se admiraban de\" = were astonished at."
+],
+"agua": [
+"agua",
+"water",
+"noun",
+"Feminine, but takes \"el\": el agua."
+],
+"agujero": [
+"agujero",
+"hole",
+"noun"
+],
+"ah": [
+"ah",
+"ah!",
+"interj"
+],
+"ahora": [
+"ahora",
+"now",
+"adv"
+],
+"ahí": [
+"ahí",
+"there",
+"adv",
+"Near the listener. Compare allí (over there)."
+],
+"al": [
+"a + el",
+"to the; at the",
+"contr",
+"a + el always joins into al."
+],
+"algo": [
+"algo",
+"something; anything",
+"pron"
+],
+"algodón": [
+"algodón",
+"cotton",
+"noun"
+],
+"alguien": [
+"alguien",
+"someone; somebody",
+"pron"
+],
+"allí": [
+"allí",
+"there (over there)",
+"adv"
+],
+"alrededor": [
+"alrededor",
+"around",
+"adv",
+"alrededor de = around."
+],
+"alto": [
+"alto",
+"tall; high",
+"adj"
+],
+"alumbra": [
+"alumbrar",
+"gives light to; enlightens",
+"verb"
+],
+"amable": [
+"amable",
+"kind",
+"adj"
+],
+"amado": [
+"amar",
+"beloved; loved",
+"adj",
+"Past participle of amar (to love)."
+],
+"amarilla": [
+"amarillo",
+"yellow",
+"adj"
+],
+"amigo": [
+"amigo",
+"friend",
+"noun"
+],
+"amigos": [
+"amigo",
+"friends",
+"noun"
+],
+"amé": [
+"amar",
+"I loved",
+"verb",
+"Preterite."
+],
+"andaba": [
+"andar",
+"went about; was (dressed)",
+"verb",
+"Imperfect of andar (to walk, to go about). \"andaba vestido\" = was clothed."
+],
+"andrés": [
+"Andrés",
+"Andrew",
+"name"
+],
+"anoche": [
+"anoche",
+"last night",
+"adv"
+],
+"antes": [
+"antes",
+"before",
+"adv",
+"antes de = before; antes que = before (+ clause)."
+],
+"anuncio": [
+"anuncio",
+"advertisement; ad",
+"noun"
+],
+"apareció": [
+"aparecer",
+"appeared",
+"verb",
+"Preterite."
+],
+"aparejad": [
+"aparejar",
+"prepare (all of you)!",
+"verb",
+"Old command form (vosotros). Modern: preparad."
+],
+"apareje": [
+"aparejar",
+"may prepare; shall prepare",
+"verb",
+"Subjunctive. Old word for preparar."
+],
+"apercibió": [
+"apercibir",
+"warned strictly",
+"verb",
+"Old word. Modern: advirtió."
+],
+"aquel": [
+"aquel",
+"that",
+"adj"
+],
+"aquellos": [
+"aquel",
+"those",
+"adj"
+],
+"aquél": [
+"aquel",
+"that one; him",
+"pron",
+"Old spelling with accent. Today: aquel."
+],
+"aquí": [
+"aquí",
+"here",
+"adv"
+],
+"arrepentimiento": [
+"arrepentimiento",
+"repentance",
+"noun"
+],
+"arrepentíos": [
+"arrepentirse",
+"repent (all of you)!",
+"verb",
+"vosotros command + os. From arrepentirse."
+],
+"arrestó": [
+"arrestar",
+"arrested",
+"verb",
+"Preterite."
+],
+"así": [
+"así",
+"so; thus; like this",
+"adv",
+"\"así que\" = as soon as (here)."
+],
+"atención": [
+"atención",
+"attention",
+"noun",
+"\"con atención\" = closely, carefully."
+],
+"aun": [
+"aun",
+"even",
+"adv",
+"Without an accent: even. With one (aún): still/yet."
+],
+"ayudante": [
+"ayudante",
+"assistant; helper",
+"noun",
+"From ayudar (to help)."
+],
+"ayudar": [
+"ayudar",
+"to help",
+"verb"
+],
+"ayudarlo": [
+"ayudar + lo",
+"to help him",
+"verb"
+],
+"azul": [
+"azul",
+"blue",
+"adj"
+],
+"años": [
+"año",
+"years",
+"noun",
+"\"hace años\" = years ago."
+],
+"bajo": [
+"bajo",
+"low; quiet",
+"adj",
+"Also means short (height) or under."
+],
+"baker": [
+"Baker Street",
+"Baker (Street)",
+"name",
+"Holmes lives at 221B Baker Street, London."
+],
+"banco": [
+"banco",
+"bank",
+"noun",
+"Also: bench."
+],
+"banda": [
+"banda",
+"band; strip",
+"noun"
+],
+"barco": [
+"barco",
+"boat; ship",
+"noun"
+],
+"basta": [
+"bastar",
+"enough!",
+"interj",
+"¡Basta! = Enough! Stop!"
+],
+"bastón": [
+"bastón",
+"cane; walking stick",
+"noun"
+],
+"bautismo": [
+"bautismo",
+"baptism",
+"noun"
+],
+"bautiza": [
+"bautizar",
+"baptizes",
+"verb"
+],
+"bautizaba": [
+"bautizar",
+"was baptizing; baptized",
+"verb",
+"Imperfect: ongoing past action."
+],
+"bautizado": [
+"bautizar",
+"baptized",
+"verb",
+"Past participle. \"he bautizado\" = I have baptized; \"fué bautizado\" = was baptized."
+],
+"bautizados": [
+"bautizar",
+"baptized (plural)",
+"verb"
+],
+"bautizando": [
+"bautizar",
+"baptizing",
+"verb",
+"Gerund."
+],
+"bautizar": [
+"bautizar",
+"to baptize",
+"verb"
+],
+"bautizará": [
+"bautizar",
+"will baptize",
+"verb",
+"Future tense."
+],
+"bautizas": [
+"bautizar",
+"you baptize",
+"verb"
+],
+"bautizo": [
+"bautizar",
+"I baptize",
+"verb"
+],
+"bethsaida": [
+"Betsaida",
+"Bethsaida",
+"name"
+],
+"betábara": [
+"Betábara",
+"Bethabara",
+"name"
+],
+"blanca": [
+"blanco",
+"white",
+"adj"
+],
+"boda": [
+"boda",
+"wedding",
+"noun"
+],
+"bodas": [
+"boda",
+"weddings",
+"noun"
+],
+"bohemia": [
+"Bohemia",
+"Bohemia",
+"name",
+"Old kingdom, today part of the Czech Republic."
+],
+"bosque": [
+"bosque",
+"forest; woods",
+"noun"
+],
+"brillaba": [
+"brillar",
+"shone",
+"verb",
+"Imperfect."
+],
+"buen": [
+"bueno",
+"good",
+"adj",
+"bueno shortens to buen before a masculine noun: un buen hombre."
+],
+"buenas": [
+"bueno",
+"good",
+"adj",
+"\"Buenas noches\" = Good night / Good evening."
+],
+"bueno": [
+"bueno",
+"good",
+"adj"
+],
+"buenos": [
+"bueno",
+"good (plural)",
+"adj"
+],
+"buitre": [
+"buitre",
+"vulture",
+"noun"
+],
+"bum": [
+"bum",
+"thump; boom",
+"interj",
+"Sound word."
+],
+"busca": [
+"buscar",
+"is looking for",
+"verb",
+"buscar = to look for (no \"for\" needed: busca a un hombre)."
+],
+"buscan": [
+"buscar",
+"they are looking for",
+"verb"
+],
+"buscáis": [
+"buscar",
+"you (all) are looking for",
+"verb",
+"vosotros form."
+],
+"cabeza": [
+"cabeza",
+"head",
+"noun"
+],
+"cada": [
+"cada",
+"each; every",
+"adj",
+"cada vez más = more and more."
+],
+"cae": [
+"caer",
+"falls",
+"verb"
+],
+"caja": [
+"caja",
+"box",
+"noun",
+"\"caja fuerte\" = safe (strong box)."
+],
+"calentura": [
+"calentura",
+"fever",
+"noun",
+"Today usually: fiebre."
+],
+"calle": [
+"calle",
+"street",
+"noun"
+],
+"cama": [
+"cama",
+"bed",
+"noun"
+],
+"camello": [
+"camello",
+"camel",
+"noun"
+],
+"camino": [
+"camino",
+"path; road; way",
+"noun"
+],
+"campana": [
+"campana",
+"bell",
+"noun"
+],
+"campo": [
+"campo",
+"countryside; field",
+"noun",
+"\"en el campo\" = in the country."
+],
+"cantante": [
+"cantante",
+"singer",
+"noun"
+],
+"capernaum": [
+"Capernaum",
+"Capernaum",
+"name",
+"Town on the Sea of Galilee. Modern Spanish: Cafarnaúm."
+],
+"cara": [
+"cara",
+"face",
+"noun"
+],
+"carbunclo": [
+"carbunclo",
+"carbuncle (a red or blue gem)",
+"noun"
+],
+"carne": [
+"carne",
+"flesh; meat",
+"noun"
+],
+"carta": [
+"carta",
+"letter",
+"noun"
+],
+"casa": [
+"casa",
+"house; home",
+"noun"
+],
+"casarme": [
+"casarse + me",
+"to marry; to get married",
+"verb",
+"\"Voy a casarme con…\" = I'm going to marry…"
+],
+"casarse": [
+"casarse",
+"to get married",
+"verb"
+],
+"caso": [
+"caso",
+"case",
+"noun"
+],
+"cazadores": [
+"cazador",
+"hunters",
+"noun"
+],
+"cenar": [
+"cenar",
+"to have dinner",
+"verb",
+"cena = dinner."
+],
+"cephas": [
+"Cefas",
+"Cephas",
+"name",
+"Aramaic for \"rock\"."
+],
+"cerca": [
+"cerca",
+"near; at hand",
+"adv"
+],
+"cerrada": [
+"cerrar",
+"closed; locked",
+"adj",
+"Feminine form of cerrado."
+],
+"cerrado": [
+"cerrar",
+"closed",
+"adj"
+],
+"cerrar": [
+"cerrar",
+"to close",
+"verb"
+],
+"chicos": [
+"chico",
+"boys; kids",
+"noun"
+],
+"cielo": [
+"cielo",
+"heaven; sky",
+"noun"
+],
+"cielos": [
+"cielo",
+"heavens; skies",
+"noun"
+],
+"cierto": [
+"cierto",
+"truly; certain",
+"adj",
+"\"De cierto\" = Truly / Verily."
+],
+"cinco": [
+"cinco",
+"five",
+"num"
+],
+"cinto": [
+"cinto",
+"belt",
+"noun",
+"Old word. Modern: cinturón."
+],
+"ciudad": [
+"ciudad",
+"city; town",
+"noun"
+],
+"clama": [
+"clamar",
+"cries out",
+"verb"
+],
+"clamando": [
+"clamar",
+"crying out",
+"verb",
+"Gerund."
+],
+"clamó": [
+"clamar",
+"cried out",
+"verb",
+"Preterite."
+],
+"clara": [
+"claro",
+"clear",
+"adj"
+],
+"clay": [
+"John Clay",
+"Clay",
+"name"
+],
+"cohete": [
+"cohete",
+"rocket",
+"noun",
+"\"cohete de humo\" = smoke rocket."
+],
+"comas": [
+"comer",
+"eat",
+"verb",
+"\"no me comas\" = don't eat me. Negative commands use the subjunctive."
+],
+"comenzó": [
+"comenzar",
+"began",
+"verb",
+"Preterite."
+],
+"comer": [
+"comer",
+"to eat",
+"verb"
+],
+"como": [
+"como",
+"like; as",
+"conj",
+"Without an accent: like/as. With one (cómo): how?"
+],
+"comprendieron": [
+"comprender",
+"understood; overcame",
+"verb",
+"Preterite."
+],
+"compró": [
+"comprar",
+"bought",
+"verb",
+"Preterite."
+],
+"comía": [
+"comer",
+"ate; used to eat",
+"verb",
+"Imperfect."
+],
+"con": [
+"con",
+"with",
+"prep"
+],
+"condesa": [
+"condesa",
+"countess",
+"noun"
+],
+"conectada": [
+"conectar",
+"connected",
+"adj"
+],
+"confesando": [
+"confesar",
+"confessing",
+"verb",
+"Gerund (-ando/-iendo = -ing)."
+],
+"confesó": [
+"confesar",
+"confessed",
+"verb",
+"Preterite."
+],
+"confieso": [
+"confesar",
+"I confess",
+"verb",
+"Stem change e → ie: confesar → confieso."
+],
+"conoces": [
+"conocer",
+"you know",
+"verb"
+],
+"conoció": [
+"conocer",
+"knew; recognized",
+"verb",
+"Preterite."
+],
+"conocéis": [
+"conocer",
+"you (all) know",
+"verb",
+"vosotros form."
+],
+"conocía": [
+"conocer",
+"knew",
+"verb",
+"Imperfect."
+],
+"conocían": [
+"conocer",
+"they knew",
+"verb",
+"conocer = to know a person; saber = to know a fact."
+],
+"contentamiento": [
+"contentamiento",
+"contentment; pleasure",
+"noun",
+"\"en ti tomo contentamiento\" = in you I am well pleased."
+],
+"contestó": [
+"contestar",
+"answered",
+"verb",
+"Preterite."
+],
+"contra": [
+"contra",
+"against",
+"prep"
+],
+"copiaba": [
+"copiar",
+"was copying",
+"verb",
+"Imperfect."
+],
+"copiar": [
+"copiar",
+"to copy",
+"verb"
+],
+"copió": [
+"copiar",
+"copied",
+"verb",
+"Preterite."
+],
+"corazón": [
+"corazón",
+"heart",
+"noun"
+],
+"cordero": [
+"cordero",
+"lamb",
+"noun"
+],
+"corre": [
+"correr",
+"runs",
+"verb"
+],
+"correa": [
+"correa",
+"strap; lace",
+"noun"
+],
+"corriendo": [
+"correr",
+"running",
+"verb",
+"Gerund. \"entró corriendo\" = came running in."
+],
+"corrimos": [
+"correr",
+"we ran",
+"verb",
+"Preterite."
+],
+"corrió": [
+"correr",
+"ran",
+"verb",
+"Preterite."
+],
+"corrí": [
+"correr",
+"I ran",
+"verb",
+"Preterite."
+],
+"corría": [
+"correr",
+"was running",
+"verb",
+"Imperfect."
+],
+"corta": [
+"cortar",
+"cuts",
+"verb"
+],
+"cosas": [
+"cosa",
+"things",
+"noun"
+],
+"cree": [
+"creer",
+"believes; thinks",
+"verb"
+],
+"creed": [
+"creer",
+"believe (all of you)!",
+"verb",
+"vosotros command."
+],
+"creen": [
+"creer",
+"they believe",
+"verb"
+],
+"crees": [
+"creer",
+"you believe",
+"verb"
+],
+"creyesen": [
+"creer",
+"(that) they might believe",
+"verb",
+"Imperfect subjunctive."
+],
+"cristo": [
+"Cristo",
+"Christ",
+"name"
+],
+"cual": [
+"cual",
+"which; whom",
+"pron",
+"\"al cual\" = to whom / of whom."
+],
+"cuales": [
+"cual",
+"who; which",
+"pron",
+"\"Los cuales\" = who (plural)."
+],
+"cuando": [
+"cuando",
+"when",
+"conj"
+],
+"cuarenta": [
+"cuarenta",
+"forty",
+"num"
+],
+"cuatro": [
+"cuatro",
+"four",
+"num"
+],
+"cuerda": [
+"cuerda",
+"rope; cord",
+"noun"
+],
+"cuero": [
+"cuero",
+"leather",
+"noun"
+],
+"cumplido": [
+"cumplir",
+"fulfilled",
+"verb",
+"Past participle of cumplir (to fulfill)."
+],
+"cómo": [
+"cómo",
+"how?",
+"adv",
+"With an accent: how? Without (como): like/as."
+],
+"dada": [
+"dar",
+"given",
+"verb",
+"Past participle (feminine)."
+],
+"dado": [
+"dar",
+"given",
+"verb",
+"\"he dado testimonio\" = I have borne witness."
+],
+"daño": [
+"daño",
+"harm",
+"noun",
+"hacer daño = to hurt."
+],
+"de": [
+"de",
+"of; from",
+"prep",
+"Also shows possession: el ojo de un buitre = a vulture's eye."
+],
+"debajo": [
+"debajo",
+"under; underneath",
+"adv",
+"debajo de = under."
+],
+"decidí": [
+"decidir",
+"I decided",
+"verb",
+"Preterite."
+],
+"decir": [
+"decir",
+"to say; to tell",
+"verb",
+"\"quiere decir\" = means."
+],
+"declarado": [
+"declarar",
+"interpreted; translated",
+"verb",
+"\"que declarado quiere decir\" = which being interpreted means."
+],
+"declaró": [
+"declarar",
+"declared; made known",
+"verb",
+"Preterite."
+],
+"decía": [
+"decir",
+"said; was saying",
+"verb",
+"Imperfect."
+],
+"dejaba": [
+"dejar",
+"let; allowed",
+"verb",
+"Imperfect. \"no dejaba decir\" = did not let (them) say."
+],
+"dejadas": [
+"dejar",
+"left (behind)",
+"verb",
+"\"dejadas sus redes\" = having left their nets."
+],
+"dejando": [
+"dejar",
+"leaving",
+"verb",
+"Gerund."
+],
+"dejó": [
+"dejar",
+"left",
+"verb",
+"Preterite. \"la dejó la calentura\" = the fever left her."
+],
+"del": [
+"de + el",
+"of the; from the",
+"contr",
+"de + el always joins into del."
+],
+"delante": [
+"delante",
+"before; in front",
+"adv",
+"delante de = in front of."
+],
+"demonios": [
+"demonio",
+"demons",
+"noun"
+],
+"demos": [
+"dar",
+"(that) we may give",
+"verb",
+"Subjunctive of dar."
+],
+"dentro": [
+"dentro",
+"inside",
+"adv",
+"dentro de = inside."
+],
+"desapareció": [
+"desaparecer",
+"disappeared",
+"verb",
+"Preterite."
+],
+"desatar": [
+"desatar",
+"to untie",
+"verb"
+],
+"descender": [
+"descender",
+"come down; descend",
+"verb"
+],
+"descendía": [
+"descender",
+"was descending; came down",
+"verb",
+"Imperfect."
+],
+"descienden": [
+"descender",
+"come down; descend",
+"verb"
+],
+"desde": [
+"desde",
+"from; since",
+"prep",
+"desde… hasta = from… to."
+],
+"desierto": [
+"desierto",
+"desert; wilderness",
+"noun"
+],
+"desiertos": [
+"desierto",
+"deserted; desert",
+"adj"
+],
+"despacio": [
+"despacio",
+"slowly",
+"adv"
+],
+"despertó": [
+"despertar",
+"woke up",
+"verb",
+"Preterite."
+],
+"despidióle": [
+"despedir + le",
+"sent him away",
+"verb",
+"Old style: pronoun attached to the verb (despidió + le)."
+],
+"después": [
+"después",
+"after; later",
+"adv",
+"\"unos días después\" = a few days later."
+],
+"destruirnos": [
+"destruir + nos",
+"to destroy us",
+"verb"
+],
+"detrás": [
+"detrás",
+"behind",
+"adv",
+"detrás de = behind."
+],
+"dice": [
+"decir",
+"says",
+"verb",
+"Irregular: digo, dices, dice…"
+],
+"dicen": [
+"decir",
+"they say",
+"verb"
+],
+"dices": [
+"decir",
+"you say",
+"verb"
+],
+"diciendo": [
+"decir",
+"saying",
+"verb",
+"Gerund of decir."
+],
+"dientes": [
+"diente",
+"teeth",
+"noun"
+],
+"dieron": [
+"dar",
+"they gave",
+"verb",
+"Irregular preterite of dar."
+],
+"diese": [
+"dar",
+"(that) he might give",
+"verb",
+"Imperfect subjunctive of dar."
+],
+"diez": [
+"diez",
+"ten",
+"num"
+],
+"digas": [
+"decir",
+"say; tell",
+"verb",
+"\"no digas\" = don't tell (negative command, subjunctive)."
+],
+"digno": [
+"digno",
+"worthy",
+"adj"
+],
+"digo": [
+"decir",
+"I say; I tell",
+"verb"
+],
+"dije": [
+"decir",
+"I said",
+"verb",
+"Irregular preterite."
+],
+"dijeron": [
+"decir",
+"they said",
+"verb",
+"Irregular preterite."
+],
+"dijo": [
+"decir",
+"said",
+"verb",
+"Irregular preterite: he/she said."
+],
+"dijéronle": [
+"decir + le",
+"they said to him",
+"verb",
+"Old style: dijeron + le."
+],
+"dinero": [
+"dinero",
+"money",
+"noun"
+],
+"dios": [
+"Dios",
+"God",
+"noun"
+],
+"discípulos": [
+"discípulo",
+"disciples",
+"noun"
+],
+"diversas": [
+"diverso",
+"various; different",
+"adj"
+],
+"divulgar": [
+"divulgar",
+"to spread (news)",
+"verb"
+],
+"dió": [
+"dar",
+"gave",
+"verb",
+"1909 spelling of dio. \"dió voces\" = cried out."
+],
+"dióles": [
+"dar + les",
+"he gave them",
+"verb",
+"Old style: dió + les."
+],
+"doctor": [
+"doctor",
+"doctor",
+"noun"
+],
+"doctrina": [
+"doctrina",
+"teaching; doctrine",
+"noun"
+],
+"donde": [
+"donde",
+"where",
+"adv",
+"Without an accent: where (relative). ¿Dónde? = where?"
+],
+"dormir": [
+"dormir",
+"to sleep",
+"verb"
+],
+"dos": [
+"dos",
+"two",
+"num"
+],
+"duerme": [
+"dormir",
+"sleeps",
+"verb",
+"Stem change o → ue: dormir → duerme."
+],
+"dueño": [
+"dueño",
+"owner; master",
+"noun"
+],
+"durante": [
+"durante",
+"during; for",
+"prep"
+],
+"día": [
+"día",
+"day",
+"noun",
+"Masculine even though it ends in -a: el día."
+],
+"días": [
+"día",
+"days",
+"noun"
+],
+"dícele": [
+"decir + le",
+"says to him",
+"verb",
+"Old style: le dice."
+],
+"díceles": [
+"decir + les",
+"he says to them",
+"verb",
+"Old style: dice + les."
+],
+"díjole": [
+"decir + le",
+"he said to him",
+"verb",
+"Old style: le dijo."
+],
+"dónde": [
+"dónde",
+"where?",
+"adv"
+],
+"echaba": [
+"echar",
+"cast; was casting",
+"verb",
+"Imperfect."
+],
+"echaban": [
+"echar",
+"were casting; were throwing",
+"verb",
+"Imperfect."
+],
+"echó": [
+"echar",
+"threw; cast",
+"verb",
+"\"echó fuera\" = cast out."
+],
+"el": [
+"el",
+"the",
+"art",
+"Without an accent: the. With one (él): he/him."
+],
+"ella": [
+"ella",
+"she; her",
+"pron"
+],
+"ellos": [
+"ellos",
+"they",
+"pron"
+],
+"elías": [
+"Elías",
+"Elijah",
+"name"
+],
+"en": [
+"en",
+"in; on; at",
+"prep"
+],
+"encarcelado": [
+"encarcelar",
+"imprisoned",
+"verb",
+"cárcel = jail."
+],
+"encendió": [
+"encender",
+"lit; turned on",
+"verb",
+"Preterite."
+],
+"enciclopedia": [
+"enciclopedia",
+"encyclopedia",
+"noun"
+],
+"encima": [
+"encima",
+"above; on top",
+"adv",
+"encima de = above."
+],
+"encontrar": [
+"encontrar",
+"to find",
+"verb"
+],
+"encontró": [
+"encontrar",
+"found",
+"verb",
+"Preterite."
+],
+"encorvado": [
+"encorvar",
+"bent down; stooping",
+"adj"
+],
+"encuentre": [
+"encontrar",
+"find (please)",
+"verb",
+"usted command: encuentre = find."
+],
+"endemoniados": [
+"endemoniado",
+"possessed by demons",
+"adj"
+],
+"enderezad": [
+"enderezar",
+"make straight (all of you)!",
+"verb",
+"vosotros command."
+],
+"enfermedades": [
+"enfermedad",
+"diseases; illnesses",
+"noun"
+],
+"enfermos": [
+"enfermo",
+"sick; ill",
+"adj"
+],
+"engaño": [
+"engaño",
+"deceit; guile",
+"noun"
+],
+"engendrados": [
+"engendrar",
+"born; begotten",
+"verb"
+],
+"enmudece": [
+"enmudecer",
+"be quiet!; be silent!",
+"verb",
+"tú command. mudo = mute."
+],
+"enseñaba": [
+"enseñar",
+"taught; was teaching",
+"verb",
+"Imperfect."
+],
+"entonces": [
+"entonces",
+"then",
+"adv"
+],
+"entrando": [
+"entrar",
+"entering",
+"verb",
+"Gerund."
+],
+"entrar": [
+"entrar",
+"to enter; to come in",
+"verb"
+],
+"entraron": [
+"entrar",
+"they entered; went into",
+"verb",
+"Preterite."
+],
+"entre": [
+"entre",
+"among; between",
+"prep"
+],
+"entró": [
+"entrar",
+"came in; went in",
+"verb",
+"Preterite."
+],
+"enviado": [
+"enviar",
+"sent",
+"verb",
+"Past participle."
+],
+"enviados": [
+"enviar",
+"sent",
+"verb"
+],
+"enviaron": [
+"enviar",
+"sent",
+"verb",
+"Preterite."
+],
+"envió": [
+"enviar",
+"sent",
+"verb",
+"Preterite."
+],
+"envuelto": [
+"envolver",
+"wrapped",
+"adj",
+"Irregular past participle of envolver."
+],
+"envío": [
+"enviar",
+"I send",
+"verb"
+],
+"equivocado": [
+"equivocado",
+"wrong; mistaken",
+"adj"
+],
+"era": [
+"ser",
+"was",
+"verb",
+"Imperfect of ser (to be)."
+],
+"eran": [
+"ser",
+"were",
+"verb",
+"Imperfect of ser."
+],
+"eres": [
+"ser",
+"you are",
+"verb"
+],
+"es": [
+"ser",
+"is",
+"verb"
+],
+"esa": [
+"ese",
+"that",
+"adj"
+],
+"escaleras": [
+"escalera",
+"stairs",
+"noun"
+],
+"escondió": [
+"esconder",
+"hid",
+"verb",
+"Preterite."
+],
+"escondí": [
+"esconder",
+"I hid",
+"verb",
+"Preterite."
+],
+"escribas": [
+"escriba",
+"scribes",
+"noun"
+],
+"escribió": [
+"escribir",
+"wrote",
+"verb",
+"Preterite."
+],
+"escrito": [
+"escribir",
+"written",
+"verb",
+"Irregular past participle of escribir."
+],
+"escucha": [
+"escuchar",
+"listen!",
+"verb",
+"tú command. Also: he/she listens."
+],
+"ese": [
+"ese",
+"that",
+"adj"
+],
+"eso": [
+"eso",
+"that",
+"pron",
+"por eso = that's why."
+],
+"esperamos": [
+"esperar",
+"we waited",
+"verb",
+"Same form for present (we wait) and preterite (we waited)."
+],
+"esperándonos": [
+"esperar + nos",
+"waiting for us",
+"verb",
+"Gerund + nos."
+],
+"esposa": [
+"esposa",
+"wife",
+"noun"
+],
+"esposo": [
+"esposo",
+"husband",
+"noun"
+],
+"espíritu": [
+"espíritu",
+"spirit",
+"noun",
+"Espíritu Santo = Holy Spirit."
+],
+"espíritus": [
+"espíritu",
+"spirits",
+"noun"
+],
+"esta": [
+"este",
+"this",
+"adj",
+"esta mañana = this morning."
+],
+"estaba": [
+"estar",
+"was",
+"verb",
+"Imperfect of estar."
+],
+"estaban": [
+"estar",
+"were",
+"verb",
+"Imperfect of estar."
+],
+"estabas": [
+"estar",
+"you were",
+"verb",
+"Imperfect."
+],
+"estado": [
+"estar",
+"been",
+"verb",
+"Past participle of estar."
+],
+"estar": [
+"estar",
+"to be",
+"verb",
+"\"fingió estar herido\" = pretended to be hurt."
+],
+"estas": [
+"este",
+"these",
+"adj"
+],
+"este": [
+"este",
+"this",
+"pron",
+"Este es… = This is…"
+],
+"esto": [
+"esto",
+"this",
+"pron"
+],
+"estoy": [
+"estar",
+"I am",
+"verb",
+"estar: for states and feelings (estoy nervioso)."
+],
+"estrella": [
+"estrella",
+"star",
+"noun"
+],
+"estudió": [
+"estudiar",
+"studied",
+"verb",
+"Preterite."
+],
+"estuvo": [
+"estar",
+"was; stayed",
+"verb",
+"Preterite of estar."
+],
+"está": [
+"estar",
+"is",
+"verb",
+"estar: for location and states."
+],
+"evangelio": [
+"evangelio",
+"gospel",
+"noun"
+],
+"excepto": [
+"excepto",
+"except",
+"prep"
+],
+"existe": [
+"existir",
+"exists",
+"verb"
+],
+"existía": [
+"existir",
+"existed",
+"verb",
+"Imperfect."
+],
+"explicó": [
+"explicar",
+"explained",
+"verb",
+"Preterite."
+],
+"extendió": [
+"extender",
+"stretched out",
+"verb",
+"Preterite."
+],
+"extraña": [
+"extraño",
+"strange",
+"adj"
+],
+"extrañas": [
+"extraño",
+"strange",
+"adj"
+],
+"extraño": [
+"extraño",
+"strange",
+"adj"
+],
+"fama": [
+"fama",
+"fame; report",
+"noun"
+],
+"familia": [
+"familia",
+"family",
+"noun"
+],
+"famosa": [
+"famoso",
+"famous",
+"adj"
+],
+"famoso": [
+"famoso",
+"famous",
+"adj"
+],
+"fariseos": [
+"fariseo",
+"Pharisees",
+"noun"
+],
+"favor": [
+"favor",
+"favor",
+"noun",
+"por favor = please."
+],
+"faz": [
+"faz",
+"face",
+"noun",
+"Old/poetic word. Modern: cara."
+],
+"felipe": [
+"Felipe",
+"Philip",
+"name"
+],
+"fieras": [
+"fiera",
+"wild beasts",
+"noun"
+],
+"fija": [
+"fijo",
+"fixed",
+"adj"
+],
+"fin": [
+"fin",
+"end",
+"noun",
+"por fin = at last."
+],
+"fingió": [
+"fingir",
+"pretended",
+"verb",
+"Preterite."
+],
+"fontanero": [
+"fontanero",
+"plumber",
+"noun"
+],
+"foto": [
+"foto",
+"photo",
+"noun",
+"Short for fotografía. Feminine: la foto."
+],
+"fotografía": [
+"fotografía",
+"photograph",
+"noun"
+],
+"frente": [
+"frente",
+"forehead",
+"noun",
+"Also: front (en frente = in front)."
+],
+"fue": [
+"ir",
+"went; was",
+"verb",
+"Preterite of ir (went) and of ser (was). Context tells you which."
+],
+"fuego": [
+"fuego",
+"fire",
+"noun"
+],
+"fuera": [
+"fuera",
+"out; outside; get out!",
+"adv",
+"echar fuera = to cast out. ¡Fuera! = Get out!"
+],
+"fueron": [
+"ir",
+"went; were",
+"verb",
+"Preterite of ir (also of ser: they were)."
+],
+"fuerte": [
+"fuerte",
+"strong; loud",
+"adj"
+],
+"fuese": [
+"ser",
+"(that) he might be",
+"verb",
+"Imperfect subjunctive of ser."
+],
+"fui": [
+"ir",
+"I went",
+"verb",
+"Preterite of ir (also of ser: I was). \"me fui\" = I left."
+],
+"fuimos": [
+"ir",
+"we went",
+"verb",
+"Preterite of ir (also of ser: we were)."
+],
+"fué": [
+"ser",
+"was",
+"verb",
+"1909 spelling. Today: fue."
+],
+"fácil": [
+"fácil",
+"easy",
+"adj"
+],
+"galilea": [
+"Galilea",
+"Galilee",
+"name"
+],
+"ganso": [
+"ganso",
+"goose",
+"noun"
+],
+"gansos": [
+"ganso",
+"geese",
+"noun"
+],
+"gato": [
+"gato",
+"cat",
+"noun"
+],
+"gloria": [
+"gloria",
+"glory",
+"noun"
+],
+"golpeó": [
+"golpear",
+"hit; tapped",
+"verb",
+"Preterite."
+],
+"gordo": [
+"gordo",
+"fat",
+"adj"
+],
+"gracia": [
+"gracia",
+"grace",
+"noun",
+"Also: humor, charm. gracias = thanks."
+],
+"gracias": [
+"gracias",
+"thank you",
+"interj"
+],
+"gran": [
+"grande",
+"great; loud",
+"adj",
+"grande shortens to gran before a noun."
+],
+"grande": [
+"grande",
+"big; great",
+"adj"
+],
+"grita": [
+"gritar",
+"shouts",
+"verb"
+],
+"gritar": [
+"gritar",
+"to scream; to shout",
+"verb"
+],
+"gritaron": [
+"gritar",
+"shouted",
+"verb",
+"Preterite."
+],
+"grito": [
+"grito",
+"scream; shout",
+"noun"
+],
+"grité": [
+"gritar",
+"I screamed",
+"verb",
+"Preterite."
+],
+"gritó": [
+"gritar",
+"he shouted",
+"verb",
+"Preterite."
+],
+"guardaban": [
+"guardar",
+"they kept; stored",
+"verb",
+"Imperfect. Here: impersonal \"they kept\" = was kept."
+],
+"guardo": [
+"guardar",
+"I keep",
+"verb"
+],
+"ha": [
+"haber",
+"has",
+"verb",
+"\"ha estado\" = has been."
+],
+"haber": [
+"haber",
+"be (there)",
+"verb",
+"\"¿puede haber algo de bueno?\" = can there be anything good?"
+],
+"habitación": [
+"habitación",
+"room; bedroom",
+"noun"
+],
+"habitó": [
+"habitar",
+"dwelt; lived",
+"verb",
+"Preterite."
+],
+"hablaban": [
+"hablar",
+"were talking",
+"verb",
+"Imperfect."
+],
+"hablado": [
+"hablar",
+"spoken",
+"verb",
+"Past participle. \"hubo hablado\" = had spoken."
+],
+"hablando": [
+"hablar",
+"talking",
+"verb",
+"Gerund. estaba hablando = was talking."
+],
+"hablar": [
+"hablar",
+"to speak; speaking",
+"verb"
+],
+"hablaron": [
+"hablar",
+"they spoke",
+"verb",
+"Preterite."
+],
+"habrá": [
+"haber",
+"there will be",
+"verb",
+"Future of hay."
+],
+"había": [
+"haber",
+"had",
+"verb",
+"\"había oído\" = had heard (past perfect)."
+],
+"habían": [
+"haber",
+"had",
+"verb",
+"\"habían sido enviados\" = had been sent."
+],
+"hace": [
+"hacer",
+"ago (with time); makes",
+"verb",
+"hace + time = ago: \"hace dos años\" = two years ago."
+],
+"hacer": [
+"hacer",
+"to do; to make",
+"verb"
+],
+"hacerlo": [
+"hacer + lo",
+"to do it",
+"verb",
+"Pronouns can attach to the end of an infinitive."
+],
+"hacia": [
+"hacia",
+"toward",
+"prep"
+],
+"haciéndole": [
+"hacer + le",
+"making him; tearing him",
+"verb",
+"\"haciéndole pedazos\" = tearing him to pieces."
+],
+"hacía": [
+"hacer",
+"was making; was doing",
+"verb",
+"Imperfect of hacer."
+],
+"halla": [
+"hallar",
+"finds",
+"verb"
+],
+"hallado": [
+"hallar",
+"found",
+"verb"
+],
+"hallándole": [
+"hallar + le",
+"finding him",
+"verb",
+"hallar = to find (formal). Everyday: encontrar."
+],
+"halló": [
+"hallar",
+"found",
+"verb",
+"Preterite. Everyday: encontró."
+],
+"haré": [
+"hacer",
+"I will make; I will do",
+"verb",
+"Irregular future of hacer."
+],
+"has": [
+"haber",
+"you have",
+"verb",
+"\"¿Has venido…?\" = Have you come…?"
+],
+"hasta": [
+"hasta",
+"until; up to; as far as",
+"prep"
+],
+"hay": [
+"haber",
+"there is; there are",
+"verb"
+],
+"he": [
+"haber",
+"I have",
+"verb",
+"\"he bautizado\" = I have baptized. \"He aquí\" = Behold."
+],
+"hecha": [
+"hacer",
+"made; came",
+"verb",
+"Past participle (feminine)."
+],
+"hechas": [
+"hacer",
+"made",
+"verb",
+"Past participle (feminine plural)."
+],
+"hecho": [
+"hecho",
+"matter; deed; made",
+"noun",
+"Also past participle of hacer: made."
+],
+"hechos": [
+"hacer",
+"made",
+"verb",
+"Past participle (masculine plural). \"ser hechos\" = to be made / become."
+],
+"helaba": [
+"helar",
+"froze",
+"verb",
+"\"la sangre se me helaba\" = my blood ran cold."
+],
+"helen": [
+"Helen Stoner",
+"Helen",
+"name"
+],
+"hemos": [
+"haber",
+"we have",
+"verb",
+"\"Hemos hallado\" = We have found."
+],
+"herido": [
+"herir",
+"hurt; wounded",
+"adj"
+],
+"hermana": [
+"hermana",
+"sister",
+"noun"
+],
+"hermano": [
+"hermano",
+"brother",
+"noun"
+],
+"hice": [
+"hacer",
+"I did; I made",
+"verb",
+"Irregular preterite."
+],
+"hierba": [
+"hierba",
+"grass",
+"noun"
+],
+"higuera": [
+"higuera",
+"fig tree",
+"noun",
+"higo = fig."
+],
+"hijastras": [
+"hijastra",
+"stepdaughters",
+"noun"
+],
+"hijo": [
+"hijo",
+"son",
+"noun"
+],
+"hijos": [
+"hijo",
+"sons; children",
+"noun"
+],
+"hincada": [
+"hincar",
+"bent (the knee); kneeling",
+"adj",
+"\"hincada la rodilla\" = kneeling down."
+],
+"historia": [
+"historia",
+"story; history",
+"noun"
+],
+"hizo": [
+"hacer",
+"did; made",
+"verb",
+"Irregular preterite. \"me hizo daño\" = hurt me."
+],
+"holmes": [
+"Sherlock Holmes",
+"Holmes",
+"name"
+],
+"hombre": [
+"hombre",
+"man",
+"noun"
+],
+"hombres": [
+"hombre",
+"men",
+"noun"
+],
+"hora": [
+"hora",
+"hour",
+"noun"
+],
+"horas": [
+"hora",
+"hours",
+"noun"
+],
+"horrible": [
+"horrible",
+"horrible",
+"adj"
+],
+"hotel": [
+"hotel",
+"hotel",
+"noun",
+"The h is silent: o-TEL."
+],
+"hubo": [
+"haber",
+"there was; there came",
+"verb",
+"Preterite of hay."
+],
+"humo": [
+"humo",
+"smoke",
+"noun"
+],
+"iba": [
+"ir",
+"was going",
+"verb",
+"Imperfect of ir. \"iba a casarse\" = was going to get married."
+],
+"impele": [
+"impeler",
+"drives; pushes",
+"verb",
+"Old word. Modern: impulsa."
+],
+"inglaterra": [
+"Inglaterra",
+"England",
+"name"
+],
+"inmundo": [
+"inmundo",
+"unclean",
+"adj"
+],
+"inmundos": [
+"inmundo",
+"unclean",
+"adj"
+],
+"inquirían": [
+"inquirir",
+"were asking; questioned",
+"verb",
+"Old word. Modern: preguntaban."
+],
+"inteligencia": [
+"inteligencia",
+"intelligence; cleverness",
+"noun"
+],
+"inteligente": [
+"inteligente",
+"intelligent; clever",
+"adj"
+],
+"invité": [
+"invitar",
+"I invited",
+"verb",
+"Preterite."
+],
+"invitó": [
+"invitar",
+"invited",
+"verb",
+"Preterite."
+],
+"ir": [
+"ir",
+"to go",
+"verb"
+],
+"irene": [
+"Irene Adler",
+"Irene",
+"name"
+],
+"isaías": [
+"Isaías",
+"Isaiah",
+"name"
+],
+"israel": [
+"Israel",
+"Israel",
+"name"
+],
+"israelita": [
+"israelita",
+"Israelite",
+"noun"
+],
+"jabez": [
+"Jabez Wilson",
+"Jabez",
+"name"
+],
+"jacobo": [
+"Jacobo",
+"James",
+"name",
+"Jacobo (or Santiago) is Spanish for James."
+],
+"james": [
+"James Ryder",
+"James",
+"name"
+],
+"jamás": [
+"jamás",
+"ever; never",
+"adv",
+"\"nadie le vió jamás\" = no one has ever seen him."
+],
+"jerusalem": [
+"Jerusalén",
+"Jerusalem",
+"name",
+"1909 spelling. Today: Jerusalén."
+],
+"jesucristo": [
+"Jesucristo",
+"Jesus Christ",
+"name"
+],
+"jesús": [
+"Jesús",
+"Jesus",
+"name"
+],
+"john": [
+"John Clay",
+"John",
+"name"
+],
+"jonás": [
+"Jonás",
+"Jonah; Jona",
+"name"
+],
+"jordán": [
+"Jordán",
+"Jordan",
+"name"
+],
+"jornaleros": [
+"jornalero",
+"hired workers; day laborers",
+"noun",
+"jornada = a day's work."
+],
+"josé": [
+"José",
+"Joseph",
+"name"
+],
+"joven": [
+"joven",
+"young man; young",
+"noun"
+],
+"joya": [
+"joya",
+"jewel",
+"noun"
+],
+"juan": [
+"Juan",
+"John",
+"name"
+],
+"judea": [
+"Judea",
+"Judea",
+"name"
+],
+"judíos": [
+"judío",
+"Jews",
+"noun"
+],
+"julia": [
+"Julia",
+"Julia",
+"name",
+"Helen's twin sister."
+],
+"junto": [
+"junto",
+"beside; by",
+"adv",
+"junto a = beside."
+],
+"juntos": [
+"junto",
+"together",
+"adj"
+],
+"juntó": [
+"juntarse",
+"gathered",
+"verb",
+"\"se juntó\" = gathered together."
+],
+"justo": [
+"justo",
+"right; exactly",
+"adv",
+"Also: just, fair."
+],
+"la": [
+"la",
+"the; her; it",
+"art"
+],
+"lado": [
+"lado",
+"side",
+"noun",
+"\"al lado de\" = next to; \"a nuestro lado\" = beside us."
+],
+"ladrón": [
+"ladrón",
+"thief",
+"noun"
+],
+"langostas": [
+"langosta",
+"locusts",
+"noun",
+"Also means lobsters!"
+],
+"las": [
+"las",
+"the",
+"art"
+],
+"latido": [
+"latido",
+"beat; heartbeat",
+"noun"
+],
+"latía": [
+"latir",
+"was beating",
+"verb",
+"Imperfect of latir (to beat)."
+],
+"le": [
+"le",
+"him; to him",
+"pron"
+],
+"leche": [
+"leche",
+"milk",
+"noun"
+],
+"lepra": [
+"lepra",
+"leprosy",
+"noun"
+],
+"leproso": [
+"leproso",
+"leper; man with leprosy",
+"noun"
+],
+"les": [
+"les",
+"to them",
+"pron"
+],
+"levantándose": [
+"levantarse",
+"getting up; rising",
+"verb",
+"Gerund + se."
+],
+"levantó": [
+"levantar",
+"lifted up; raised",
+"verb",
+"Preterite."
+],
+"levitas": [
+"levita",
+"Levites",
+"noun"
+],
+"ley": [
+"ley",
+"law",
+"noun"
+],
+"león": [
+"león",
+"lion",
+"noun"
+],
+"libre": [
+"libre",
+"free",
+"adj"
+],
+"liga": [
+"liga",
+"league",
+"noun"
+],
+"limpiarme": [
+"limpiar + me",
+"to make me clean",
+"verb"
+],
+"limpieza": [
+"limpieza",
+"cleansing; cleanness",
+"noun"
+],
+"limpio": [
+"limpio",
+"clean",
+"adj",
+"\"sé limpio\" = be clean."
+],
+"llamaba": [
+"llamarse",
+"was called (named)",
+"verb",
+"\"se llamaba Juan\" = his name was John."
+],
+"llamado": [
+"llamar",
+"named; called",
+"adj",
+"Past participle of llamar."
+],
+"llamar": [
+"llamar",
+"to call; (a bell) to ring",
+"verb",
+"\"cuerda para llamar\" = bell-rope."
+],
+"llamara": [
+"llamar",
+"called",
+"verb",
+"Imperfect subjunctive, after \"antes que\"."
+],
+"llamaron": [
+"llamar",
+"knocked; called",
+"verb",
+"llamar a la puerta = to knock at the door."
+],
+"llamo": [
+"llamarse",
+"my name is",
+"verb",
+"\"Me llamo Helen\" = My name is Helen."
+],
+"llamó": [
+"llamar",
+"called",
+"verb",
+"Preterite."
+],
+"llega": [
+"llegar",
+"you arrive (formal); arrives",
+"verb",
+"usted form. \"llega en buen momento\" = you've come at a good time."
+],
+"llegan": [
+"llegar",
+"arrive",
+"verb"
+],
+"llegando": [
+"llegar",
+"arriving; coming",
+"verb",
+"Gerund."
+],
+"lleno": [
+"lleno",
+"full",
+"adj"
+],
+"llevaba": [
+"llevar",
+"was wearing; carried",
+"verb",
+"Imperfect. llevar = to wear / carry / take."
+],
+"llevó": [
+"llevar",
+"took (away)",
+"verb",
+"\"se llevó\" = took (with him)."
+],
+"llorando": [
+"llorar",
+"crying",
+"verb",
+"Gerund."
+],
+"lo": [
+"lo",
+"it; him",
+"pron",
+"\"lo que\" = what / the thing that."
+],
+"loco": [
+"loco",
+"crazy",
+"adj"
+],
+"lomos": [
+"lomo",
+"loins; lower back",
+"noun"
+],
+"londres": [
+"Londres",
+"London",
+"name"
+],
+"los": [
+"los",
+"the; them",
+"art"
+],
+"luego": [
+"luego",
+"immediately; then",
+"adv",
+"In the 1909 Bible: straightway. Today usually: later, then."
+],
+"lugar": [
+"lugar",
+"place",
+"noun"
+],
+"lugares": [
+"lugar",
+"places",
+"noun"
+],
+"lunares": [
+"lunar",
+"spots; polka dots",
+"noun",
+"\"de lunares\" = spotted, speckled."
+],
+"luz": [
+"luz",
+"light",
+"noun"
+],
+"maestro": [
+"maestro",
+"teacher; master",
+"noun"
+],
+"mal": [
+"mal",
+"illness; evil; badly",
+"noun"
+],
+"malos": [
+"malo",
+"bad; rough",
+"adj"
+],
+"mancha": [
+"mancha",
+"mark; stain; spot",
+"noun"
+],
+"manchas": [
+"mancha",
+"spots; marks",
+"noun"
+],
+"manda": [
+"mandar",
+"commands; orders",
+"verb"
+],
+"mandaba": [
+"mandar",
+"sent",
+"verb",
+"Imperfect."
+],
+"mandó": [
+"mandar",
+"commanded",
+"verb",
+"Preterite."
+],
+"manera": [
+"manera",
+"way; manner",
+"noun",
+"de manera que = so that."
+],
+"manifestado": [
+"manifestar",
+"revealed; made manifest",
+"verb"
+],
+"manifiestamente": [
+"manifiestamente",
+"openly",
+"adv"
+],
+"mano": [
+"mano",
+"hand",
+"noun",
+"Feminine even though it ends in -o: la mano. a mano = by hand."
+],
+"mar": [
+"mar",
+"sea",
+"noun",
+"Can be el mar or la mar."
+],
+"maravillaron": [
+"maravillarse",
+"were amazed",
+"verb",
+"\"se maravillaron\" = they marveled."
+],
+"mas": [
+"mas",
+"but",
+"conj",
+"Without an accent (old/literary): but. With one (más): more."
+],
+"mayores": [
+"mayor",
+"greater",
+"adj"
+],
+"mañana": [
+"mañana",
+"morning",
+"noun",
+"Also: tomorrow."
+],
+"me": [
+"me",
+"me; to me",
+"pron"
+],
+"medianoche": [
+"medianoche",
+"midnight",
+"noun"
+],
+"medio": [
+"medio",
+"middle; midst",
+"noun",
+"en medio de = in the midst of."
+],
+"mensajero": [
+"mensajero",
+"messenger",
+"noun"
+],
+"mente": [
+"mente",
+"mind",
+"noun"
+],
+"mercado": [
+"mercado",
+"market",
+"noun"
+],
+"mesías": [
+"Mesías",
+"Messiah",
+"name"
+],
+"metal": [
+"metal",
+"metal",
+"noun"
+],
+"mi": [
+"mi",
+"my",
+"adj",
+"Without an accent: my. With one (mí): me."
+],
+"miedo": [
+"miedo",
+"fear",
+"noun",
+"tener miedo = to be afraid."
+],
+"miel": [
+"miel",
+"honey",
+"noun"
+],
+"mientras": [
+"mientras",
+"while",
+"conj"
+],
+"mira": [
+"mirar",
+"look!; see",
+"verb",
+"tú command. \"Mira\" = See to it / Look."
+],
+"miraba": [
+"mirar",
+"looked at",
+"verb",
+"Imperfect."
+],
+"mirando": [
+"mirar",
+"looking at",
+"verb",
+"Gerund."
+],
+"mire": [
+"mirar",
+"look!",
+"verb",
+"usted command."
+],
+"mirándole": [
+"mirar + le",
+"looking at him",
+"verb"
+],
+"miró": [
+"mirar",
+"looked at",
+"verb",
+"Preterite."
+],
+"misericordia": [
+"misericordia",
+"mercy; compassion",
+"noun"
+],
+"mismo": [
+"mismo",
+"self; same",
+"adj",
+"\"ti mismo\" = yourself."
+],
+"moisés": [
+"Moisés",
+"Moses",
+"name"
+],
+"momento": [
+"momento",
+"moment",
+"noun"
+],
+"moraba": [
+"morar",
+"he lived; he was staying",
+"verb"
+],
+"moras": [
+"morar",
+"you live; you dwell",
+"verb",
+"Old word. Modern: vives."
+],
+"morcar": [
+"Morcar",
+"Morcar",
+"name"
+],
+"mostró": [
+"mostrar",
+"showed",
+"verb",
+"Preterite. Stem change in present: muestra."
+],
+"movió": [
+"mover",
+"moved",
+"verb",
+"\"se movió\" = moved (by itself)."
+],
+"mucho": [
+"mucho",
+"a lot of; much",
+"adj"
+],
+"muchos": [
+"mucho",
+"many",
+"pron"
+],
+"muerto": [
+"muerto",
+"dead",
+"adj"
+],
+"mujer": [
+"mujer",
+"woman; wife",
+"noun"
+],
+"mujeres": [
+"mujer",
+"women",
+"noun"
+],
+"mundo": [
+"mundo",
+"world",
+"noun"
+],
+"murió": [
+"morir",
+"died",
+"verb",
+"Preterite (o → u)."
+],
+"muy": [
+"muy",
+"very",
+"adv"
+],
+"muéstrate": [
+"mostrarse",
+"show yourself!",
+"verb",
+"tú command + te."
+],
+"más": [
+"más",
+"more",
+"adv",
+"no pude más = I couldn't take any more."
+],
+"máscara": [
+"máscara",
+"mask",
+"noun"
+],
+"mí": [
+"mí",
+"me",
+"pron",
+"Used after prepositions: tras mí, de mí."
+],
+"nada": [
+"nada",
+"nothing",
+"pron",
+"\"no dije nada\" = I said nothing (double negatives are normal)."
+],
+"nadie": [
+"nadie",
+"nobody",
+"pron"
+],
+"nariz": [
+"nariz",
+"nose",
+"noun"
+],
+"natanael": [
+"Natanael",
+"Nathanael",
+"name"
+],
+"navidad": [
+"Navidad",
+"Christmas",
+"noun"
+],
+"navío": [
+"navío",
+"ship",
+"noun"
+],
+"nazareno": [
+"nazareno",
+"of Nazareth; Nazarene",
+"adj"
+],
+"nazaret": [
+"Nazaret",
+"Nazareth",
+"name"
+],
+"negra": [
+"negro",
+"black",
+"adj"
+],
+"negro": [
+"negro",
+"black",
+"adj"
+],
+"negó": [
+"negar",
+"denied",
+"verb",
+"Preterite."
+],
+"nervioso": [
+"nervioso",
+"nervous",
+"adj"
+],
+"ni": [
+"ni",
+"nor; not even",
+"conj",
+"ni… ni = neither… nor."
+],
+"ninguna": [
+"ninguno",
+"no; not any",
+"adj",
+"\"por ninguna razón\" = for no reason at all."
+],
+"no": [
+"no",
+"no; not",
+"adv"
+],
+"noche": [
+"noche",
+"night",
+"noun"
+],
+"noches": [
+"noche",
+"nights",
+"noun"
+],
+"nombre": [
+"nombre",
+"name",
+"noun"
+],
+"nos": [
+"nos",
+"us; ourselves",
+"pron",
+"\"nos sentamos\" = we sat down."
+],
+"nosotros": [
+"nosotros",
+"we; us",
+"pron"
+],
+"nuestra": [
+"nuestro",
+"our",
+"adj"
+],
+"nuestro": [
+"nuestro",
+"our",
+"adj"
+],
+"nueva": [
+"nuevo",
+"new",
+"adj"
+],
+"nunca": [
+"nunca",
+"never",
+"adv"
+],
+"obedecen": [
+"obedecer",
+"they obey",
+"verb"
+],
+"ocho": [
+"ocho",
+"eight",
+"num"
+],
+"octava": [
+"octavo",
+"eighth",
+"adj"
+],
+"oficina": [
+"oficina",
+"office",
+"noun"
+],
+"ofrece": [
+"ofrecer",
+"offer!",
+"verb",
+"tú command. Also: he/she offers."
+],
+"ojo": [
+"ojo",
+"eye",
+"noun"
+],
+"ojos": [
+"ojo",
+"eyes",
+"noun"
+],
+"oraba": [
+"orar",
+"prayed; was praying",
+"verb",
+"Imperfect."
+],
+"oro": [
+"oro",
+"gold",
+"noun"
+],
+"os": [
+"os",
+"you (all)",
+"pron",
+"vosotros form, used in Spain and the Bible."
+],
+"oscuras": [
+"oscuro",
+"dark",
+"adj"
+],
+"oscuridad": [
+"oscuridad",
+"darkness",
+"noun"
+],
+"otoño": [
+"otoño",
+"autumn; fall",
+"noun"
+],
+"otra": [
+"otro",
+"another; other",
+"adj",
+"otra vez = again."
+],
+"otro": [
+"otro",
+"another; other",
+"adj"
+],
+"oye": [
+"oír",
+"hears",
+"verb"
+],
+"oyeran": [
+"oír",
+"would hear",
+"verb",
+"Imperfect subjunctive, used after \"miedo de que\"."
+],
+"oyéronle": [
+"oír + le",
+"they heard him",
+"verb",
+"Old style: oyeron + le."
+],
+"oyó": [
+"oír",
+"heard",
+"verb",
+"Preterite."
+],
+"oí": [
+"oír",
+"I heard",
+"verb",
+"Preterite."
+],
+"oían": [
+"oír",
+"they heard; were hearing",
+"verb",
+"Imperfect."
+],
+"oído": [
+"oír",
+"heard",
+"verb",
+"Past participle. Also a noun: ear."
+],
+"oímos": [
+"oír",
+"we heard",
+"verb",
+"Preterite."
+],
+"padrastro": [
+"padrastro",
+"stepfather",
+"noun"
+],
+"padre": [
+"padre",
+"father",
+"noun"
+],
+"palabras": [
+"palabra",
+"words",
+"noun"
+],
+"paloma": [
+"paloma",
+"dove",
+"noun"
+],
+"panel": [
+"panel",
+"panel",
+"noun"
+],
+"papel": [
+"papel",
+"paper; note",
+"noun"
+],
+"para": [
+"para",
+"for; to; in order to",
+"prep"
+],
+"pared": [
+"pared",
+"wall",
+"noun"
+],
+"parte": [
+"parte",
+"side; part",
+"noun",
+"\"de la otra parte del Jordán\" = beyond the Jordan."
+],
+"partes": [
+"parte",
+"parts; places",
+"noun",
+"\"de todas partes\" = from everywhere."
+],
+"pasando": [
+"pasar",
+"passing; walking by",
+"verb",
+"Gerund."
+],
+"pasaron": [
+"pasar",
+"went by; passed",
+"verb",
+"Preterite."
+],
+"pasó": [
+"pasar",
+"passed; went by",
+"verb",
+"Preterite."
+],
+"pata": [
+"pata",
+"paw; leg (of an animal)",
+"noun"
+],
+"pecado": [
+"pecado",
+"sin",
+"noun"
+],
+"pecados": [
+"pecado",
+"sins",
+"noun"
+],
+"pedazos": [
+"pedazo",
+"pieces",
+"noun"
+],
+"pedro": [
+"Pedro",
+"Peter",
+"name"
+],
+"pelirrojos": [
+"pelirrojo",
+"red-haired (people)",
+"noun",
+"pelo (hair) + rojo (red)."
+],
+"pelo": [
+"pelo",
+"hair",
+"noun"
+],
+"pelos": [
+"pelo",
+"hair",
+"noun"
+],
+"pensando": [
+"pensar",
+"thinking",
+"verb",
+"Gerund."
+],
+"pequeña": [
+"pequeño",
+"small; little",
+"adj"
+],
+"pequeño": [
+"pequeño",
+"small; little",
+"adj"
+],
+"pequeños": [
+"pequeño",
+"small (plural)",
+"adj"
+],
+"perdió": [
+"perder",
+"lost",
+"verb",
+"Preterite."
+],
+"perdón": [
+"perdón",
+"forgiveness; sorry",
+"noun",
+"Also: Perdón = Excuse me / Sorry."
+],
+"periódico": [
+"periódico",
+"newspaper",
+"noun"
+],
+"periódicos": [
+"periódico",
+"newspapers",
+"noun"
+],
+"pero": [
+"pero",
+"but",
+"conj"
+],
+"persona": [
+"persona",
+"person",
+"noun",
+"Always feminine: la persona (even for a man)."
+],
+"pescadores": [
+"pescador",
+"fishermen",
+"noun",
+"pescar = to fish. pez = a living fish."
+],
+"peterson": [
+"Peterson",
+"Peterson",
+"name"
+],
+"piedra": [
+"piedra",
+"stone",
+"noun"
+],
+"platito": [
+"plato",
+"little plate; saucer",
+"noun",
+"-ito makes things small: plato → platito."
+],
+"plenitud": [
+"plenitud",
+"fullness",
+"noun"
+],
+"pobre": [
+"pobre",
+"poor",
+"adj",
+"Before a noun it can mean \"unfortunate\": un pobre fontanero."
+],
+"poco": [
+"poco",
+"a little",
+"adv"
+],
+"poderoso": [
+"poderoso",
+"powerful; mighty",
+"adj"
+],
+"podía": [
+"poder",
+"could",
+"verb",
+"Imperfect of poder."
+],
+"policía": [
+"policía",
+"police officer; the police",
+"noun"
+],
+"policías": [
+"policía",
+"police officers",
+"noun"
+],
+"ponen": [
+"poner",
+"put; set",
+"verb",
+"They put."
+],
+"por": [
+"por",
+"for; through; by",
+"prep",
+"por favor = please; por fin = at last; por eso = that's why."
+],
+"porque": [
+"porque",
+"because",
+"conj",
+"porque = because. ¿por qué? = why?"
+],
+"pos": [
+"pos",
+"after; behind",
+"noun",
+"Only in \"en pos de\" = after, following."
+],
+"potestad": [
+"potestad",
+"authority; power",
+"noun",
+"Old/formal word. Modern: autoridad."
+],
+"predicaba": [
+"predicar",
+"preached; was preaching",
+"verb",
+"Imperfect."
+],
+"predicando": [
+"predicar",
+"preaching",
+"verb",
+"Gerund."
+],
+"predique": [
+"predicar",
+"(that) I may preach",
+"verb",
+"Subjunctive after \"para que\"."
+],
+"preguntaba": [
+"preguntar",
+"was asking",
+"verb",
+"Imperfect."
+],
+"preguntaron": [
+"preguntar",
+"they asked",
+"verb",
+"Preterite."
+],
+"preguntasen": [
+"preguntar",
+"(that) they might ask",
+"verb",
+"Imperfect subjunctive."
+],
+"preguntáronle": [
+"preguntar + le",
+"they asked him",
+"verb"
+],
+"pregunté": [
+"preguntar",
+"I asked",
+"verb",
+"Preterite."
+],
+"preguntó": [
+"preguntar",
+"asked",
+"verb",
+"Preterite."
+],
+"primero": [
+"primero",
+"first; before",
+"adj"
+],
+"princesa": [
+"princesa",
+"princess",
+"noun"
+],
+"principio": [
+"principio",
+"beginning",
+"noun"
+],
+"profeta": [
+"profeta",
+"prophet",
+"noun",
+"Masculine even though it ends in -a."
+],
+"profetas": [
+"profeta",
+"prophets",
+"noun"
+],
+"pronto": [
+"pronto",
+"soon",
+"adv"
+],
+"protegerme": [
+"proteger + me",
+"to protect myself",
+"verb"
+],
+"provincia": [
+"provincia",
+"province; region",
+"noun"
+],
+"publicarlo": [
+"publicar + lo",
+"to proclaim it",
+"verb"
+],
+"pude": [
+"poder",
+"I could; I managed",
+"verb",
+"Irregular preterite."
+],
+"puede": [
+"poder",
+"can",
+"verb",
+"Stem change o → ue."
+],
+"puedes": [
+"poder",
+"you can",
+"verb"
+],
+"puerta": [
+"puerta",
+"door",
+"noun"
+],
+"pues": [
+"pues",
+"then; so; well",
+"conj"
+],
+"puso": [
+"poner",
+"set (of the sun)",
+"verb",
+"Irregular preterite. \"el sol se puso\" = the sun set."
+],
+"pájaro": [
+"pájaro",
+"bird",
+"noun"
+],
+"pálido": [
+"pálido",
+"pale",
+"adj"
+],
+"que": [
+"que",
+"that; who; which",
+"conj",
+"Without an accent: that/who. With one (qué): what?"
+],
+"quedará": [
+"quedar",
+"will remain; will be",
+"verb",
+"Future. \"quedará libre\" = will go free."
+],
+"quedáronse": [
+"quedarse",
+"they stayed",
+"verb",
+"Old style: se quedaron."
+],
+"quedó": [
+"quedarse",
+"became; stayed",
+"verb",
+"\"se quedó muy serio\" = became very serious."
+],
+"quería": [
+"querer",
+"wanted",
+"verb",
+"Imperfect of querer."
+],
+"quien": [
+"quien",
+"who; someone who",
+"pron",
+"\"como quien tiene potestad\" = as one who has authority."
+],
+"quiere": [
+"querer",
+"wants; loves; (quiere decir) means",
+"verb",
+"querer = to want, or to love a person. querer decir = to mean."
+],
+"quieres": [
+"querer",
+"you want; you are willing",
+"verb"
+],
+"quiero": [
+"querer",
+"I want; I am willing",
+"verb"
+],
+"quiso": [
+"querer",
+"wanted; decided",
+"verb",
+"Irregular preterite of querer."
+],
+"quita": [
+"quitar",
+"takes away",
+"verb"
+],
+"quitó": [
+"quitarse",
+"took off",
+"verb",
+"\"se quitó la máscara\" = took off his mask."
+],
+"quién": [
+"quién",
+"who?",
+"pron"
+],
+"qué": [
+"qué",
+"what?; why?",
+"pron",
+"¿por qué? = why?"
+],
+"rabbí": [
+"Rabí",
+"Rabbi",
+"noun"
+],
+"ratón": [
+"ratón",
+"mouse",
+"noun"
+],
+"razón": [
+"razón",
+"reason",
+"noun",
+"tener razón = to be right."
+],
+"recibieron": [
+"recibir",
+"received",
+"verb",
+"Preterite."
+],
+"recibió": [
+"recibir",
+"received",
+"verb",
+"Preterite."
+],
+"red": [
+"red",
+"net",
+"noun",
+"Also: network (la red = the internet)."
+],
+"redes": [
+"red",
+"nets",
+"noun"
+],
+"reino": [
+"reino",
+"kingdom",
+"noun"
+],
+"reloj": [
+"reloj",
+"clock; watch",
+"noun"
+],
+"remisión": [
+"remisión",
+"remission; forgiveness",
+"noun"
+],
+"repente": [
+"repente",
+"sudden",
+"noun",
+"\"de repente\" = suddenly."
+],
+"reposa": [
+"reposar",
+"rests; remains",
+"verb"
+],
+"reposó": [
+"reposar",
+"rested; remained",
+"verb"
+],
+"resplandece": [
+"resplandecer",
+"shines",
+"verb"
+],
+"respondió": [
+"responder",
+"answered",
+"verb",
+"Preterite."
+],
+"respuesta": [
+"respuesta",
+"answer",
+"noun"
+],
+"rey": [
+"rey",
+"king",
+"noun"
+],
+"reían": [
+"reír",
+"were laughing",
+"verb",
+"\"se reían de mí\" = they were laughing at me."
+],
+"rica": [
+"rico",
+"rich; expensive",
+"adj",
+"Also: delicious (food)."
+],
+"riñó": [
+"reñir",
+"rebuked; scolded",
+"verb",
+"Preterite of reñir."
+],
+"rió": [
+"reír",
+"laughed",
+"verb",
+"\"se rió\" = laughed. (Newer spelling: rio.)"
+],
+"robó": [
+"robar",
+"stole",
+"verb",
+"Preterite."
+],
+"rodilla": [
+"rodilla",
+"knee",
+"noun"
+],
+"rodillas": [
+"rodilla",
+"knees",
+"noun"
+],
+"rogándole": [
+"rogar + le",
+"begging him",
+"verb",
+"rogar = to beg, plead."
+],
+"rojo": [
+"rojo",
+"red",
+"adj"
+],
+"ropa": [
+"ropa",
+"clothes",
+"noun"
+],
+"roylott": [
+"Roylott",
+"Roylott",
+"name"
+],
+"ryder": [
+"James Ryder",
+"Ryder",
+"name"
+],
+"ríe": [
+"reír",
+"laughs",
+"verb"
+],
+"río": [
+"río",
+"river",
+"noun"
+],
+"sabe": [
+"saber",
+"you know (formal); knows",
+"verb",
+"usted form: ¿Cómo lo sabe? = How do you know?"
+],
+"saber": [
+"saber",
+"to know",
+"verb"
+],
+"sabía": [
+"saber",
+"knew",
+"verb",
+"Imperfect."
+],
+"sabían": [
+"saber",
+"they knew",
+"verb",
+"Imperfect."
+],
+"sacar": [
+"sacar",
+"to take out; to get out",
+"verb"
+],
+"sacerdote": [
+"sacerdote",
+"priest",
+"noun"
+],
+"sacerdotes": [
+"sacerdote",
+"priests",
+"noun"
+],
+"sal": [
+"salir",
+"come out!; get out!",
+"verb",
+"tú command of salir. (Also a noun: salt.)"
+],
+"salido": [
+"salir",
+"having gone out",
+"verb",
+"Past participle. \"él salido\" = when he had gone out."
+],
+"saliendo": [
+"salir",
+"going out; leaving",
+"verb",
+"Gerund."
+],
+"salir": [
+"salir",
+"to get out; to leave",
+"verb"
+],
+"salió": [
+"salir",
+"came out; went out",
+"verb",
+"Preterite."
+],
+"salvar": [
+"salvar",
+"to save",
+"verb"
+],
+"salía": [
+"salir",
+"went out",
+"verb",
+"Imperfect."
+],
+"sangre": [
+"sangre",
+"blood",
+"noun"
+],
+"santo": [
+"santo",
+"holy",
+"adj"
+],
+"sanó": [
+"sanar",
+"healed",
+"verb",
+"Preterite."
+],
+"satanás": [
+"Satanás",
+"Satan",
+"name"
+],
+"se": [
+"se",
+"himself; itself; (reflexive)",
+"pron",
+"\"se va\" = goes away; \"se me helaba\" = (it) froze on me."
+],
+"secreto": [
+"secreto",
+"secret",
+"adj"
+],
+"seguido": [
+"seguir",
+"followed",
+"verb",
+"Past participle."
+],
+"seguimos": [
+"seguir",
+"we followed",
+"verb",
+"Same form for present and preterite."
+],
+"seguir": [
+"seguir",
+"to follow; following",
+"verb"
+],
+"semanas": [
+"semana",
+"weeks",
+"noun"
+],
+"seno": [
+"seno",
+"bosom",
+"noun"
+],
+"sentamos": [
+"sentarse",
+"we sat (down)",
+"verb",
+"Preterite of sentarse (nos sentamos)."
+],
+"ser": [
+"ser",
+"to be; to become",
+"verb"
+],
+"serio": [
+"serio",
+"serious",
+"adj"
+],
+"serpiente": [
+"serpiente",
+"snake",
+"noun"
+],
+"servía": [
+"servir",
+"served; was serving",
+"verb",
+"Imperfect."
+],
+"servían": [
+"servir",
+"served; ministered to",
+"verb",
+"Imperfect."
+],
+"serás": [
+"ser",
+"you will be",
+"verb",
+"Future."
+],
+"seáis": [
+"ser",
+"(that) you be; become",
+"verb",
+"Subjunctive, vosotros. \"haré que seáis\" = I will make you be."
+],
+"señor": [
+"señor",
+"Lord; sir; mister",
+"noun"
+],
+"sherlock": [
+"Sherlock Holmes",
+"Sherlock",
+"name"
+],
+"si": [
+"si",
+"if",
+"conj",
+"Without an accent: if. With one (sí): yes."
+],
+"sido": [
+"ser",
+"been",
+"verb",
+"Past participle of ser."
+],
+"siempre": [
+"siempre",
+"always",
+"adv",
+"para siempre = forever."
+],
+"siete": [
+"siete",
+"seven",
+"num"
+],
+"siguiente": [
+"siguiente",
+"next; following",
+"adj"
+],
+"siguieron": [
+"seguir",
+"followed",
+"verb",
+"Preterite of seguir."
+],
+"siguió": [
+"seguir",
+"followed",
+"verb",
+"Preterite."
+],
+"silbido": [
+"silbido",
+"whistle (sound)",
+"noun"
+],
+"silla": [
+"silla",
+"chair",
+"noun"
+],
+"silvestre": [
+"silvestre",
+"wild",
+"adj"
+],
+"simple": [
+"simple",
+"simple",
+"adj"
+],
+"simón": [
+"Simón",
+"Simon",
+"name"
+],
+"sin": [
+"sin",
+"without",
+"prep"
+],
+"sinagoga": [
+"sinagoga",
+"synagogue",
+"noun"
+],
+"sinagogas": [
+"sinagoga",
+"synagogues",
+"noun"
+],
+"sino": [
+"sino",
+"but (rather)",
+"conj",
+"Used after a negative: no X sino Y = not X but Y."
+],
+"sobre": [
+"sobre",
+"on; over; upon",
+"prep"
+],
+"sol": [
+"sol",
+"sun",
+"noun",
+"\"un día de sol\" = a sunny day."
+],
+"solo": [
+"solo",
+"only; just",
+"adv",
+"Also: alone."
+],
+"sombrero": [
+"sombrero",
+"hat",
+"noun"
+],
+"son": [
+"ser",
+"are",
+"verb",
+"They are."
+],
+"sonido": [
+"sonido",
+"sound",
+"noun"
+],
+"sonreí": [
+"sonreír",
+"I smiled",
+"verb",
+"Preterite."
+],
+"sonreían": [
+"sonreír",
+"were smiling",
+"verb",
+"Imperfect."
+],
+"sonrió": [
+"sonreír",
+"smiled",
+"verb",
+"Preterite."
+],
+"soy": [
+"ser",
+"I am",
+"verb",
+"ser: for identity and traits (soy pequeño)."
+],
+"spaulding": [
+"Vincent Spaulding",
+"Spaulding",
+"name"
+],
+"stoner": [
+"Helen Stoner",
+"Stoner",
+"name"
+],
+"street": [
+"Baker Street",
+"Street",
+"name",
+"English word, part of the address."
+],
+"su": [
+"su",
+"his; her; its; their",
+"adj"
+],
+"suave": [
+"suave",
+"soft; gentle",
+"adj"
+],
+"suben": [
+"subir",
+"go up; ascend",
+"verb"
+],
+"subiendo": [
+"subir",
+"going up; coming up",
+"verb",
+"Gerund."
+],
+"sucias": [
+"sucio",
+"dirty",
+"adj"
+],
+"sucio": [
+"sucio",
+"dirty",
+"adj"
+],
+"suegra": [
+"suegra",
+"mother-in-law",
+"noun"
+],
+"sueldo": [
+"sueldo",
+"pay; salary",
+"noun"
+],
+"suelo": [
+"suelo",
+"floor; ground",
+"noun"
+],
+"sus": [
+"su",
+"his; her; their (plural)",
+"adj"
+],
+"suyo": [
+"suyo",
+"his own",
+"pron",
+"\"A lo suyo vino\" = He came to his own."
+],
+"suyos": [
+"suyo",
+"his own (people)",
+"pron"
+],
+"sábado": [
+"sábado",
+"Saturday",
+"noun"
+],
+"sábados": [
+"sábado",
+"Sabbaths; Saturdays",
+"noun",
+"\"los sábados\" = on the Sabbath days."
+],
+"sé": [
+"saber",
+"I know",
+"verb",
+"With an accent: I know (or: be!). Without (se): himself/itself."
+],
+"sí": [
+"sí",
+"yes",
+"adv",
+"With an accent: yes. Without (si): if."
+],
+"sígueme": [
+"seguir + me",
+"follow me!",
+"verb",
+"tú command + me."
+],
+"sótano": [
+"sótano",
+"basement; cellar",
+"noun"
+],
+"taberna": [
+"taberna",
+"tavern; pub",
+"noun"
+],
+"tal": [
+"tal",
+"such",
+"adj",
+"de tal manera que = so much that."
+],
+"también": [
+"también",
+"also; too",
+"adv"
+],
+"tarde": [
+"tarde",
+"afternoon; late",
+"noun",
+"esa tarde = that afternoon; más tarde = later."
+],
+"te": [
+"te",
+"you",
+"pron",
+"Object pronoun: \"te voy a comer\" = I'm going to eat you."
+],
+"temblaba": [
+"temblar",
+"was trembling",
+"verb",
+"Imperfect."
+],
+"temer": [
+"temer",
+"to fear",
+"verb"
+],
+"temprano": [
+"temprano",
+"early",
+"adv"
+],
+"tengo": [
+"tener",
+"I have",
+"verb",
+"Irregular: tengo, tienes, tiene…"
+],
+"teniendo": [
+"tener",
+"having",
+"verb",
+"Gerund. \"teniendo misericordia\" = moved with compassion."
+],
+"tentado": [
+"tentar",
+"tempted",
+"verb"
+],
+"tenía": [
+"tener",
+"had",
+"verb",
+"Imperfect. \"tenía miedo\" = I was afraid."
+],
+"tenían": [
+"tener",
+"they had",
+"verb",
+"Imperfect. \"tenían mal\" = were sick."
+],
+"terrible": [
+"terrible",
+"terrible",
+"adj"
+],
+"testimonio": [
+"testimonio",
+"testimony; witness",
+"noun",
+"dar testimonio = to bear witness."
+],
+"ti": [
+"ti",
+"you",
+"pron",
+"Used after prepositions: en ti, delante de ti."
+],
+"tiempo": [
+"tiempo",
+"time",
+"noun",
+"Also: weather."
+],
+"tienda": [
+"tienda",
+"shop; store",
+"noun"
+],
+"tiene": [
+"tener",
+"has; you have (formal)",
+"verb"
+],
+"tienes": [
+"tener",
+"you have",
+"verb",
+"\"¿qué tienes con nosotros?\" = what have you to do with us?"
+],
+"tierra": [
+"tierra",
+"earth; dirt; land",
+"noun"
+],
+"tinieblas": [
+"tinieblas",
+"darkness",
+"noun"
+],
+"tiré": [
+"tirar",
+"I threw",
+"verb",
+"Preterite."
+],
+"tocó": [
+"tocar",
+"touched",
+"verb",
+"Preterite."
+],
+"toda": [
+"todo",
+"all; the whole",
+"adj"
+],
+"todas": [
+"todo",
+"all; every",
+"adj"
+],
+"todo": [
+"todo",
+"every; all",
+"adj"
+],
+"todos": [
+"todo",
+"all; everyone",
+"pron"
+],
+"toma": [
+"tomar",
+"takes; grabs",
+"verb"
+],
+"tomamos": [
+"tomar",
+"we took; we received",
+"verb"
+],
+"tomo": [
+"tomar",
+"I take",
+"verb",
+"\"tomo contentamiento\" = I take pleasure."
+],
+"tomó": [
+"tomar",
+"took",
+"verb",
+"Preterite."
+],
+"trabajaba": [
+"trabajar",
+"worked",
+"verb",
+"Imperfect."
+],
+"trabajo": [
+"trabajo",
+"job; work",
+"noun",
+"Also: I work (trabajar)."
+],
+"trajo": [
+"traer",
+"brought",
+"verb",
+"Irregular preterite of traer."
+],
+"tras": [
+"tras",
+"after; behind",
+"prep"
+],
+"traían": [
+"traer",
+"they brought",
+"verb",
+"Imperfect."
+],
+"tres": [
+"tres",
+"three",
+"num"
+],
+"truco": [
+"truco",
+"trick",
+"noun"
+],
+"tu": [
+"tu",
+"your",
+"adj",
+"Without an accent: your. With one (tú): you."
+],
+"tú": [
+"tú",
+"you",
+"pron"
+],
+"túnel": [
+"túnel",
+"tunnel",
+"noun"
+],
+"un": [
+"un",
+"a; an; one",
+"art"
+],
+"una": [
+"un",
+"a; an; one",
+"art"
+],
+"unigénito": [
+"unigénito",
+"only begotten",
+"adj"
+],
+"uno": [
+"uno",
+"one",
+"num"
+],
+"unos": [
+"un",
+"some; a few",
+"art"
+],
+"usar": [
+"usar",
+"to use",
+"verb"
+],
+"usted": [
+"usted",
+"you (formal)",
+"pron",
+"Polite \"you\". Uses he/she verb forms: usted es."
+],
+"va": [
+"ir",
+"goes",
+"verb",
+"\"se va\" = goes away, leaves."
+],
+"vacía": [
+"vacío",
+"empty",
+"adj"
+],
+"vamos": [
+"ir",
+"let's go; we go",
+"verb"
+],
+"varón": [
+"varón",
+"man; male",
+"noun",
+"Formal/old. Everyday: hombre."
+],
+"vas": [
+"ir",
+"you go; you are going",
+"verb",
+"\"vas a ver\" = you are going to see."
+],
+"ve": [
+"ver / ir",
+"sees; go!",
+"verb",
+"Two verbs share this form: \"ve\" = he sees (ver), or \"go!\" (command of ir)."
+],
+"vecino": [
+"vecino",
+"neighbor",
+"noun"
+],
+"vecinos": [
+"vecino",
+"neighbors",
+"noun"
+],
+"ved": [
+"ver",
+"see (all of you)!",
+"verb",
+"vosotros command."
+],
+"ven": [
+"venir",
+"come!",
+"verb",
+"tú command."
+],
+"venció": [
+"vencer",
+"beat; defeated",
+"verb",
+"Preterite."
+],
+"venenosa": [
+"venenoso",
+"poisonous",
+"adj",
+"veneno = poison."
+],
+"venid": [
+"venir",
+"come (all of you)!",
+"verb",
+"vosotros command."
+],
+"venido": [
+"venir",
+"come",
+"verb",
+"Past participle."
+],
+"venir": [
+"venir",
+"to come",
+"verb",
+"\"ha de venir\" = is to come."
+],
+"ventana": [
+"ventana",
+"window",
+"noun"
+],
+"venía": [
+"venir",
+"was coming",
+"verb",
+"Imperfect."
+],
+"venían": [
+"venir",
+"they came; kept coming",
+"verb",
+"Imperfect."
+],
+"ver": [
+"ver",
+"to see",
+"verb"
+],
+"verbo": [
+"Verbo",
+"the Word",
+"noun",
+"In John 1 \"el Verbo\" = the Word (Greek logos). Also means: verb."
+],
+"verdad": [
+"verdad",
+"truth; true",
+"noun",
+"\"á la verdad\" = indeed."
+],
+"verdadera": [
+"verdadero",
+"true; real",
+"adj"
+],
+"verdadero": [
+"verdadero",
+"real; true",
+"adj"
+],
+"veredas": [
+"vereda",
+"paths",
+"noun"
+],
+"vernos": [
+"ver + nos",
+"to see us",
+"verb"
+],
+"verás": [
+"ver",
+"you will see",
+"verb",
+"Future."
+],
+"veréis": [
+"ver",
+"you (all) will see",
+"verb",
+"Future, vosotros."
+],
+"ves": [
+"ver",
+"you see",
+"verb",
+"¿Ves? = See?"
+],
+"vestida": [
+"vestir",
+"dressed",
+"adj"
+],
+"vestido": [
+"vestir",
+"dressed; clothed",
+"adj",
+"Also a noun: dress."
+],
+"vez": [
+"vez",
+"time (occasion)",
+"noun",
+"otra vez = again; cada vez más = more and more."
+],
+"vi": [
+"ver",
+"I saw",
+"verb",
+"Preterite."
+],
+"vida": [
+"vida",
+"life",
+"noun"
+],
+"vieja": [
+"viejo",
+"old",
+"adj"
+],
+"viejo": [
+"viejo",
+"old; old man",
+"adj"
+],
+"viene": [
+"venir",
+"comes",
+"verb",
+"Stem change e → ie."
+],
+"vieres": [
+"ver",
+"you see; you shall see",
+"verb",
+"Old future subjunctive. Modern: veas."
+],
+"vieron": [
+"ver",
+"they saw",
+"verb",
+"Preterite."
+],
+"vimos": [
+"ver",
+"we saw",
+"verb",
+"Preterite."
+],
+"vincent": [
+"Vincent Spaulding",
+"Vincent",
+"name"
+],
+"vine": [
+"venir",
+"I came",
+"verb",
+"Irregular preterite."
+],
+"vinieron": [
+"venir",
+"they came",
+"verb",
+"Irregular preterite."
+],
+"vino": [
+"venir",
+"came",
+"verb",
+"Irregular preterite of venir. (Also a noun: wine!)"
+],
+"visitar": [
+"visitar",
+"to visit",
+"verb"
+],
+"visité": [
+"visitar",
+"I visited",
+"verb",
+"Preterite."
+],
+"vistió": [
+"vestirse",
+"dressed (up)",
+"verb",
+"\"se vistió de\" = dressed up as."
+],
+"vivo": [
+"vivir",
+"I live",
+"verb",
+"Also an adjective: alive."
+],
+"vivía": [
+"vivir",
+"lived",
+"verb",
+"Imperfect."
+],
+"viéndolos": [
+"ver + los",
+"seeing them",
+"verb"
+],
+"vió": [
+"ver",
+"saw",
+"verb",
+"1909 spelling. Today: vio."
+],
+"voces": [
+"voz",
+"voices; shouts",
+"noun",
+"dar voces = to shout, cry out."
+],
+"voluntad": [
+"voluntad",
+"will",
+"noun"
+],
+"volviéndose": [
+"volverse",
+"turning around",
+"verb",
+"Gerund + se."
+],
+"volvió": [
+"volverse",
+"turned",
+"verb",
+"\"se volvió contra\" = turned against."
+],
+"volvíamos": [
+"volver",
+"we were returning",
+"verb",
+"Imperfect."
+],
+"vosotros": [
+"vosotros",
+"you (all)",
+"pron",
+"Plural \"you\" used in Spain and the Bible."
+],
+"voy": [
+"ir",
+"I go; I'm going",
+"verb",
+"ir a + infinitive = going to: \"voy a comer\" = I'm going to eat."
+],
+"voz": [
+"voz",
+"voice",
+"noun"
+],
+"watson": [
+"Watson",
+"Watson",
+"name",
+"Dr. Watson, Holmes's friend, tells the story."
+],
+"wilson": [
+"Jabez Wilson",
+"Wilson",
+"name"
+],
+"y": [
+"y",
+"and",
+"conj"
+],
+"ya": [
+"ya",
+"already; now",
+"adv",
+"ya no = no longer."
+],
+"yo": [
+"yo",
+"I",
+"pron"
+],
+"zapato": [
+"zapato",
+"shoe",
+"noun"
+],
+"zapatos": [
+"zapato",
+"shoes",
+"noun"
+],
+"zebedeo": [
+"Zebedeo",
+"Zebedee",
+"name"
+],
+"á": [
+"a",
+"to; at",
+"prep",
+"1909 spelling of a. Modern Spanish writes it without the accent."
+],
+"ángeles": [
+"ángel",
+"angels",
+"noun"
+],
+"árbol": [
+"árbol",
+"tree",
+"noun"
+],
+"é": [
+"y",
+"and",
+"conj",
+"1909 spelling. Today: e (\"y\" becomes \"e\" before words starting with i/hi)."
+],
+"él": [
+"él",
+"he; him",
+"pron",
+"With an accent: he/him. Without (el): the."
+],
+"época": [
+"época",
+"season; time; era",
+"noun"
+],
+"ésta": [
+"este",
+"this (one)",
+"pron",
+"Old spelling with accent for the pronoun. Today: esta."
+],
+"éstas": [
+"este",
+"these",
+"pron",
+"Old spelling with accent. Today: estas."
+],
+"éste": [
+"este",
+"this (one)",
+"pron",
+"Old spelling with accent for the pronoun. Today: este."
+],
+"últimas": [
+"último",
+"last",
+"adj"
+],
+"única": [
+"único",
+"only",
+"adj",
+"\"la única persona\" = the only person."
+]
+}
