@@ -1,0 +1,68 @@
+{
+ "language": "es",
+ "project": "luxvox",
+ "note": "Made by tools/make-dub.mjs. Load this in TTS Studio (Whole project), record, export and unzip into the LuxVox folder: recordings go in audio/es/.",
+ "cast": "voices.json",
+ "batches": [
+  {
+   "file": "leon-raton.json",
+   "title": "El león y el ratón · The Lion and the Mouse",
+   "lines": 23
+  },
+  {
+   "file": "liebre-tortuga.json",
+   "title": "La liebre y la tortuga · The Tortoise and the Hare",
+   "lines": 17
+  },
+  {
+   "file": "pastorcito-mentiroso.json",
+   "title": "El pastorcito mentiroso · The Boy Who Cried Wolf",
+   "lines": 16
+  },
+  {
+   "file": "zapatero-duendes.json",
+   "title": "El zapatero y los duendes · The Elves and the Shoemaker",
+   "lines": 19
+  },
+  {
+   "file": "corazon-delator.json",
+   "title": "El corazón delator · The Tell-Tale Heart",
+   "lines": 32
+  },
+  {
+   "file": "liga-pelirrojos.json",
+   "title": "La liga de los pelirrojos · The Red-Headed League",
+   "lines": 29
+  },
+  {
+   "file": "escandalo-bohemia.json",
+   "title": "Un escándalo en Bohemia · A Scandal in Bohemia",
+   "lines": 28
+  },
+  {
+   "file": "carbunclo-azul.json",
+   "title": "El carbunclo azul · The Blue Carbuncle",
+   "lines": 27
+  },
+  {
+   "file": "banda-lunares.json",
+   "title": "La banda de lunares · The Speckled Band",
+   "lines": 31
+  },
+  {
+   "file": "marcos-1.json",
+   "title": "Marcos 1 · Mark 1",
+   "lines": 45
+  },
+  {
+   "file": "juan-1.json",
+   "title": "Juan 1 · John 1",
+   "lines": 51
+  },
+  {
+   "file": "practice-es.json",
+   "title": "Práctica · Practice words and phrases",
+   "lines": 258
+  }
+ ]
+}

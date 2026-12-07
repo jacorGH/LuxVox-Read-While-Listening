@@ -425,3 +425,7 @@ body[data-lang="it"] { --accent: #17734a; --accent-ink: #fff; --play-bg: rgba(23
 .plan-row.done .bar i { background: var(--know); }
 .found { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .found .bar i { background: var(--gold); }
+
+/* recorded voice (TTS Studio) */
+.rec-chip{font-size:15px;line-height:1;padding:6px 8px;border-radius:999px;background:color-mix(in srgb,var(--gold) 22%,transparent)}
+.rec-chip[hidden]{display:none}

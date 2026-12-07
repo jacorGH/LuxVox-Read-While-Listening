@@ -9,7 +9,7 @@ import { viewPractice } from './practice.js';
 import { LANGS, plan, foundation, tip, mainLang, secondLang } from './langs.js';
 import { loadDict, loadLibrary, loadText, sentencesOf, tokenize, formsOf, lookup } from './data.js';
 
-const VERSION = '0.11.0';
+const VERSION = '0.12.0';
 
 /* ---------- tiny DOM helpers ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -484,11 +484,19 @@ async function viewRead(id) {
   /* listening */
   const playBtn = h('button', { class: 'play-btn', 'aria-label': 'Listen', onclick: () => (player.playing ? player.pause() : player.play()) }, icon('play'), h('span', {}, 'Listen'));
   const speedBtn = h('button', { class: 'chip', onclick: cycleSpeed }, st.rate.toFixed(2).replace(/0$/, '') + '×');
+  const recChip = h('span', { class: 'rec-chip', hidden: true, title: 'This text has recorded voice from TTS Studio' }, '🎙️');
   const listenBar = h('div', { class: 'listenbar' },
     h('button', { class: 'icon-btn', 'aria-label': 'Previous sentence', onclick: () => player.step(-1) }, icon('prev')),
     playBtn,
     h('button', { class: 'icon-btn', 'aria-label': 'Next sentence', onclick: () => player.step(1) }, icon('next')),
-    speedBtn);
+    speedBtn, recChip);
+  // recordings made in TTS Studio, if the site has them for this text's sentences
+  speech.probe(text.lang || 'es', units.map(u => u.s.es)).then(found => {
+    if (!found) return;
+    recChip.hidden = false;
+    const n = units.filter(u => speech.hasRecording(text.lang || 'es', u.s.es)).length;
+    recChip.title = n === units.length ? 'Recorded voice' : `Recorded voice for ${n} of ${units.length} sentences`;
+  });
 
   function cycleSpeed() {
     const steps = [0.6, 0.75, 0.85, 1, 1.15];
@@ -560,7 +568,7 @@ async function viewRead(id) {
         a.play().catch(() => this.pause());
       } else {
         speech.speak(u.s.es, {
-          rate: settings().rate, voice: settings().voice,
+          rate: settings().rate, voice: settings().voice, lang: text.lang || 'es',
           onboundary: ci => {
             if (run !== this.run) return;
             let best = null;
@@ -919,7 +927,9 @@ async function viewSettings() {
         : h('p', { class: 'muted' }, 'No Spanish voices found in this browser.'),
       row('Speed', h('div', { class: 'range' }, rateIn, rateLabel)),
       h('button', { class: 'btn ghost', onclick: () => say('Hola. Lámpara es a mis pies tu palabra.') }, icon('speaker'), ' Test voice'),
-      h('p', { class: 'hint' }, 'iPhone web apps can only use the standard voices, not Enhanced or Premium ones. Texts with recorded audio (made in TTS Studio) play that recording instead.'),
+      h('p', { class: 'hint' }, 'iPhone web apps can only use the standard voices, not Enhanced or Premium ones.'),
+      row('Recorded voice 🎙️', toggle(st.recorded !== false, v => { st.recorded = v; save(); speech.useRecordings(v); }),
+        'Sentences, words and phrases recorded in TTS Studio play that recording; anything not recorded uses the voice above.'),
       row('Say words when tapped', toggle(st.speakOnTap, v => { st.speakOnTap = v; save(); })),
       row('Say words in review', toggle(st.autoplay, v => { st.autoplay = v; save(); })),
       row('Sound effects', toggle(st.sounds, v => { st.sounds = v; save(); if (v) sfx('know'); }))),
@@ -955,6 +965,7 @@ function exportBackup() {
 /* ---------- start ---------- */
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(true); });
 speech.loadVoices();
+speech.useRecordings(settings().recorded !== false);
 loadDict().catch(() => {});
 checkBadges(toast); // award anything already earned before the first screen draws
 route();

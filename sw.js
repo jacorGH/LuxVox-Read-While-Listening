@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION whenever you push changes so phones pick them up.
-const VERSION = 'luxvox-v0.11.0';
+const VERSION = 'luxvox-v0.12.0';
 const CORE = [
   './',
   'index.html',
@@ -8,6 +8,7 @@ const CORE = [
   'js/app.js',
   'js/store.js',
   'js/speech.js',
+  'js/voiceid.js',
   'js/fsrs.js',
   'js/syllables.js',
   'js/data.js',
@@ -49,7 +50,10 @@ self.addEventListener('activate', e => {
 // Network first (so GitHub updates show up right away), cache as the offline fallback.
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  // Recordings (audio/) stream straight from the site: Safari asks for them in pieces, which a cache can't store.
+  if (url.pathname.includes('/audio/')) return;
   e.respondWith(
     fetch(req)
       .then(res => {

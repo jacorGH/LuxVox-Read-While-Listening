@@ -56,20 +56,25 @@ Words with no entry still work: the popup offers SpanishDict and WordReference l
 
 Add the new text's file to the `CORE` list in `sw.js` so it works offline.
 
-### Recorded audio (TTS Studio)
+### Recorded voice (TTS Studio)
 
 iPhone web apps can only use the standard system voices; Enhanced and Premium voices aren't available to them.
-For natural narration, give any sentence or verse its own audio file. The reader plays it instead of the phone voice:
+For natural narration, record the texts in TTS Studio:
 
-```json
-{ "es": "…", "en": "…", "audio": "audio/marcos-1/v01.mp3" }
-```
+1. After adding or changing a text (or Practice items), run `node tools/make-dub.mjs`. It rewrites the batches in
+   `dub/es/` and `dub/it/` (one per text, plus the Practice words and phrases). `voices.json` in each folder holds the
+   voices and directions and is edited by hand; it asks for Google's Chirp 3 HD engine, which is free for the first
+   1 million characters a month (the whole library is about 24,000).
+2. In TTS Studio, load `https://YOU.github.io/luxvox/dub/es/index.json` (Italian loads with it), record, export,
+   unzip into this folder and push. Recordings land in `audio/es/` and `audio/it/`.
 
-Word highlighting works without any extra data. The app estimates when each word is spoken from the clip's length and the word lengths.
-For exact timing, add `"times"`: the start time in seconds of each Spanish word, e.g. `[0.0, 0.42, 0.9]`.
-Whisper transcription with word timestamps can produce these times.
+Each recording is named after the exact text it says (`lv-` plus a fingerprint, from `js/voiceid.js`), so the app finds
+it by the text alone: reading, Listen, Practice, review and tapped words all use a recording when there is one, and the
+phone's voice for anything not recorded. Change a sentence and its old recording is no longer used until you record it
+again. The 🎙️ next to Listen shows that a text has recordings. **Settings → Recorded voice** turns them off.
 
-Tapping a single word still uses the phone voice.
+Word highlighting is estimated from each clip's length. A sentence can still carry its own `"audio"` and exact
+`"times"` (word start times in seconds) if you ever want hand-made timing.
 
 ## Files
 
@@ -80,7 +85,11 @@ js/app.js               views: library, reader, review, words, settings
 js/data.js              loading texts, tokenizing, glossary lookup
 js/store.js             progress in localStorage, backup/restore
 js/fsrs.js              spaced-repetition scheduler (FSRS-4.5)
-js/speech.js            Spanish text-to-speech
+js/speech.js            speech: TTS Studio recordings, else the phone's voice
+js/voiceid.js           recording names (shared with tools/make-dub.mjs)
+js/practice.js          Practice tab
+dub/                    batches for TTS Studio (made by tools/make-dub.mjs)
+audio/                  recordings exported from TTS Studio
 js/syllables.js         syllable + stress display
 data/                   library, glossary, texts
 sw.js                   offline cache

@@ -4,6 +4,7 @@ import * as store from './store.js';
 import { lookup, loadDict } from './data.js';
 import { newCard } from './fsrs.js';
 import { pronounce } from './syllables.js';
+import * as speech from './speech.js';
 import { confetti, sfx, checkBadges } from './fun.js';
 
 let practiceData = null;
@@ -97,7 +98,14 @@ export async function viewPractice(view, ui, deckId, modeId) {
   const decks = [...mainDecks, yourWordsDeck(), ...secondDecks, ...compare, ...(compare.length ? [mixupsDeck(compare[0])] : [])];
   const deck = decks.find(d => d.id === deckId);
   const mode = MODES.find(m => m.id === modeId);
-  if (deck && mode) return runRound(view, ui, deck, mode);
+  if (deck && mode) {
+    // look for TTS Studio recordings of this deck (waits a moment at most; the rest arrive while you play)
+    const probes = [speech.probe(deck.lang, deck.items.flatMap(it => [it.es, it.ex]))];
+    if (deck.answerLang) probes.push(speech.probe(deck.answerLang, deck.items.map(it => it.en)));
+    await Promise.race([Promise.all(probes), new Promise(r => setTimeout(r, 1200))]);
+    if (!location.hash.startsWith('#/practice/' + deckId + '/')) return;
+    return runRound(view, ui, deck, mode);
+  }
   return practiceHome(view, ui, decks);
 }
 

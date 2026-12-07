@@ -1,0 +1,104 @@
+[
+ {
+  "id": "lv-af1e790f",
+  "voice": "N",
+  "text": "La liebre es muy rápida. Corre todo el día.",
+  "kind": "story"
+ },
+ {
+  "id": "lv-71d25ace",
+  "voice": "N",
+  "text": "La tortuga es muy lenta. Camina despacio.",
+  "kind": "story"
+ },
+ {
+  "id": "lv-225b2feb",
+  "voice": "N",
+  "text": "—¡Qué lenta eres! —dice la liebre, y se ríe.",
+  "kind": "story"
+ },
+ {
+  "id": "lv-e9daa579",
+  "voice": "N",
+  "text": "—Vamos a hacer una carrera —dice la tortuga.",
+  "kind": "story"
+ },
+ {
+  "id": "lv-90ee53e8",
+  "voice": "N",
+  "text": "La liebre se ríe otra vez. —¿Una carrera? ¿Tú y yo? ¡Muy bien!",
+  "kind": "story"
+ },
+ {
+  "id": "lv-22622962",
+  "voice": "N",
+  "text": "Todos los animales vienen a ver la carrera.",
+  "kind": "story"
+ },
+ {
+  "id": "lv-fd97f183",
+  "voice": "N",
+  "text": "El zorro dice: —¡Uno, dos, tres! ¡Ya!",
+  "kind": "story"
+ },
+ {
+  "id": "lv-e53f34cb",
+  "voice": "N",
+  "text": "La liebre corre muy rápido. En un momento, ya no ve a la tortuga.",
+  "kind": "story"
+ },
+ {
+  "id": "lv-bf4e59cc",
+  "voice": "N",
+  "text": "—Tengo mucho tiempo —piensa—. Voy a dormir un poco.",
+  "kind": "story"
+ },
+ {
+  "id": "lv-85495af7",
+  "voice": "N",
+  "text": "Se acuesta debajo de un árbol y duerme.",
+  "kind": "story"
+ },
+ {
+  "id": "lv-9b1c1649",
+  "voice": "N",
+  "text": "La tortuga camina y camina. No para nunca.",
+  "kind": "story"
+ },
+ {
+  "id": "lv-a2f8b0d3",
+  "voice": "N",
+  "text": "Pasa al lado de la liebre, que duerme.",
+  "kind": "story"
+ },
+ {
+  "id": "lv-e0de924d",
+  "voice": "N",
+  "text": "Por fin, la liebre abre los ojos. ¡Ay, no!",
+  "kind": "story"
+ },
+ {
+  "id": "lv-256fc458",
+  "voice": "N",
+  "text": "Corre muy rápido, pero es tarde.",
+  "kind": "story"
+ },
+ {
+  "id": "lv-f3e05194",
+  "voice": "N",
+  "text": "La tortuga ya está en la meta. ¡Gana la carrera!",
+  "kind": "story"
+ },
+ {
+  "id": "lv-35cf6e70",
+  "voice": "N",
+  "text": "Los animales gritan: —¡Bravo, tortuga!",
+  "kind": "story"
+ },
+ {
+  "id": "lv-f29a0ea8",
+  "voice": "N",
+  "text": "Despacio y sin parar, se llega lejos.",
+  "kind": "story"
+ }
+]

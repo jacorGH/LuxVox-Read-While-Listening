@@ -24,7 +24,7 @@ const DEFAULTS = {
     newPerDay: 15,
     fontSize: 21,
     autoplay: true,    // speak the word when a review card appears
-    speakOnTap: true,  // speak a word when you tap it while reading
+    speakOnTap: true, recorded: true,  // speak a word when you tap it while reading
     sounds: true,      // little sound effects
     main: 'es',        // main language (gets most of the time, comes first each day)
     second: '',        // optional second language, e.g. 'it'

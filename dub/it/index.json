@@ -1,0 +1,13 @@
+{
+ "language": "it",
+ "project": "luxvox",
+ "note": "Made by tools/make-dub.mjs. Load this in TTS Studio (Whole project), record, export and unzip into the LuxVox folder: recordings go in audio/it/.",
+ "cast": "voices.json",
+ "batches": [
+  {
+   "file": "practice-it.json",
+   "title": "Pratica · Practice words and phrases",
+   "lines": 93
+  }
+ ]
+}
