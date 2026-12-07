@@ -61,6 +61,17 @@ function recordedId(lang, text) {
 }
 export const hasRecording = (lang, text) => !!recordedId(lang, text);
 export const anyRecorded = lang => !!rec.any[lang];
+// For Settings: does the site have recordings at all? Checks a few lines that are always recorded first.
+export async function recordingStatus(samples) {
+  const out = {};
+  for (const [lang, texts] of Object.entries(samples)) {
+    const ids = texts.map(t => recId(t));
+    const ask = async id => { try { const r = await fetch(urlOf(lang, id), { method: 'HEAD', cache: 'no-cache' }); return r.ok && !/text\/html/i.test(r.headers.get('content-type') || ''); } catch { return false; } };
+    const [plain, w, m] = await Promise.all([ids, ids.map(i => i + '-w'), ids.map(i => i + '-m')].map(async l => (await Promise.all(l.map(ask))).some(Boolean)));
+    out[lang] = { plain, w, m };
+  }
+  return out;
+}
 
 // Ask the site which of these recordings it has (HEAD requests, six at a time). Each voice is asked about
 // separately, and if its first two are missing it stops there: that voice isn't recorded for this screen yet.
@@ -123,9 +134,10 @@ function playRecording(lang, id, text, opts) {
   try { a.preservesPitch = true; a.webkitPreservesPitch = true; } catch { /* older Safari */ }
   let ended = false;
   const finish = () => { if (ended || run !== rec.run) return; ended = true; onend && onend(); };
-  const fallBack = () => {
+  const fallBack = (blocked) => {
     if (ended || run !== rec.run) return;
     ended = true;
+    if (blocked) { speakDevice(opts.original || text, opts); return; }   // iPhone wanted a tap first: the file is fine
     rec.known.set(lang + '|' + id, false);
     speak(opts.original || text, opts);         // the other voice's recording, or the phone's voice
   };
@@ -143,8 +155,8 @@ function playRecording(lang, id, text, opts) {
     };
   }
   a.onended = finish;
-  a.onerror = fallBack;
-  a.play().catch(err => { if (err && err.name === 'AbortError') return; fallBack(); });
+  a.onerror = () => fallBack(false);
+  a.play().catch(err => { if (err && err.name === 'AbortError') return; fallBack(err && err.name === 'NotAllowedError'); });
   return { recording: true };
 }
 

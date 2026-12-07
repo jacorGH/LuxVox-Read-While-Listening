@@ -9,7 +9,7 @@ import { viewPractice } from './practice.js';
 import { LANGS, plan, foundation, tip, mainLang, secondLang } from './langs.js';
 import { loadDict, loadLibrary, loadText, sentencesOf, tokenize, formsOf, lookup } from './data.js';
 
-const VERSION = '0.12.1';
+const VERSION = '0.12.2';
 
 /* ---------- tiny DOM helpers ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -884,6 +884,15 @@ function toggle(on, onchange) {
 
 async function viewSettings() {
   const st = settings();
+  // Whether the site has TTS Studio recordings yet, so it's clear why you might hear the phone's voice
+  const recStatus = h('p', { class: 'hint' }, '🎙️ Checking the site for recordings…');
+  speech.recordingStatus({ es: ['Hola.', 'Buenos días.', 'Es un día de sol.'], it: ['Ciao.', 'Buongiorno.'] }).then(r => {
+    const es = r.es, it = r.it, any = es.plain || es.w || es.m;
+    const voices = [es.plain && 'first set', es.w && 'woman’s reading', es.m && 'man’s practice'].filter(Boolean).join(', ');
+    recStatus.textContent = !any
+      ? '🎙️ No recordings found on the site yet, so the phone’s voice is used. In TTS Studio tap Export, then push the ZIP so the files land in audio/es/ and audio/it/.'
+      : `🎙️ Recordings found: Spanish (${voices})${it.plain || it.m ? ', Italian' : ''}.`;
+  });
   const voices = await speech.loadVoices();
   const voiceSel = h('select', { class: 'select', onchange: () => { st.voice = voiceSel.value; save(); } },
     h('option', { value: '' }, 'Best available'),
@@ -932,6 +941,7 @@ async function viewSettings() {
         'Sentences, words and phrases recorded in TTS Studio play that recording; anything not recorded uses the voice above.'),
       row('Recorded voice is a…', segmented(['w', 'm'], st.voiceGender || 'w', ['Woman', 'Man'], v => { st.voiceGender = v; save(); speech.preferVoice(v); }),
         'Anything not yet recorded in that voice plays in the other one.'),
+      recStatus,
       row('Say words when tapped', toggle(st.speakOnTap, v => { st.speakOnTap = v; save(); })),
       row('Say words in review', toggle(st.autoplay, v => { st.autoplay = v; save(); })),
       row('Sound effects', toggle(st.sounds, v => { st.sounds = v; save(); if (v) sfx('know'); }))),

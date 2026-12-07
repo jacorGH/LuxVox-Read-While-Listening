@@ -185,6 +185,11 @@ function runRound(view, ui, deck, mode) {
   let i = 0, right = 0, combo = 0, best = 0;
   const cleanups = [];
   ui.setCleanup?.(() => cleanups.forEach(f => f()));
+  // Timers belonging to the card on screen (a replay, the auto-advance). Moving on cancels them and stops any
+  // speech, so the last phrase can never play over the start of the next one.
+  let itemTimers = [];
+  const later = (fn, ms) => { const t = setTimeout(fn, ms); itemTimers.push(t); return t; };
+  cleanups.push(() => { itemTimers.forEach(clearTimeout); itemTimers = []; });
   const wrap = h('div', { class: 'practice' });
   view.append(
     h('div', { class: 'topbar' },
@@ -225,6 +230,8 @@ function runRound(view, ui, deck, mode) {
   }
 
   function next() {
+    itemTimers.forEach(clearTimeout); itemTimers = [];
+    speech.stop();
     wrap.replaceChildren();
     if (i >= round.length) return finish();
     const item = round[i];
@@ -301,14 +308,12 @@ function runRound(view, ui, deck, mode) {
       if (deck.answerLang) sayAnswer(item.en);
       if (ok) {
         // Listen gets a longer look at the words (and hears them again); Next skips the wait
-        if (listen) setTimeout(() => say(item.es, true), 500);
+        if (listen) later(() => say(item.es, true), 500);
         const wait = listen ? 4000 : deck.answerLang ? 2500 : 1500;
         nextBtn.hidden = false;
         nextBtn.classList.add('countdown');
         nextBtn.style.setProperty('--wait', wait + 'ms');
-        const t = setTimeout(advance, wait);
-        nextBtn.onclick = () => { clearTimeout(t); advance(); };
-        cleanups.push(() => clearTimeout(t));
+        later(advance, wait);                     // Next already advances (and cancels this timer)
       } else { nextBtn.hidden = false; const add = addToReview(item); if (add) wrap.append(h('div', { class: 'center', style: 'text-align:center' }, add)); }
     }
   }
