@@ -11,6 +11,16 @@
    },
    "style": "Clear and natural, like a good dictionary recording for a learner.",
    "instructions": "Voice Affect: A friendly Italian teacher recording flashcards.\nTone: Clear, warm and natural.\nPacing: Unhurried, every syllable distinct, but never robotic or exaggerated.\nEmotion: Light and encouraging.\nDelivery: Standard Italian. Say the text once, exactly as written, with the natural intonation of its punctuation."
+  },
+  "WM": {
+   "voice": "ash",
+   "speed": 0.9,
+   "voices": {
+    "gemini": "Achird",
+    "google": "Achird"
+   },
+   "style": "Clear and natural, like a good dictionary recording for a learner.",
+   "instructions": "Voice Affect: A friendly Italian teacher recording flashcards.\nTone: Clear, warm and natural.\nPacing: Unhurried, every syllable distinct, but never robotic or exaggerated.\nEmotion: Light and encouraging.\nDelivery: Standard Italian. Say the text once, exactly as written, with the natural intonation of its punctuation."
   }
  },
  "kinds": {

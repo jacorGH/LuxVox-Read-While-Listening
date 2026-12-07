@@ -8,6 +8,11 @@
    "file": "practice-it.json",
    "title": "Pratica · Practice words and phrases",
    "lines": 93
+  },
+  {
+   "file": "practice-it-man.json",
+   "title": "Pratica · Practice words and phrases · man’s voice",
+   "lines": 93
   }
  ]
 }

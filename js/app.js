@@ -9,7 +9,7 @@ import { viewPractice } from './practice.js';
 import { LANGS, plan, foundation, tip, mainLang, secondLang } from './langs.js';
 import { loadDict, loadLibrary, loadText, sentencesOf, tokenize, formsOf, lookup } from './data.js';
 
-const VERSION = '0.12.0';
+const VERSION = '0.12.1';
 
 /* ---------- tiny DOM helpers ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -930,6 +930,8 @@ async function viewSettings() {
       h('p', { class: 'hint' }, 'iPhone web apps can only use the standard voices, not Enhanced or Premium ones.'),
       row('Recorded voice 🎙️', toggle(st.recorded !== false, v => { st.recorded = v; save(); speech.useRecordings(v); }),
         'Sentences, words and phrases recorded in TTS Studio play that recording; anything not recorded uses the voice above.'),
+      row('Recorded voice is a…', segmented(['w', 'm'], st.voiceGender || 'w', ['Woman', 'Man'], v => { st.voiceGender = v; save(); speech.preferVoice(v); }),
+        'Anything not yet recorded in that voice plays in the other one.'),
       row('Say words when tapped', toggle(st.speakOnTap, v => { st.speakOnTap = v; save(); })),
       row('Say words in review', toggle(st.autoplay, v => { st.autoplay = v; save(); })),
       row('Sound effects', toggle(st.sounds, v => { st.sounds = v; save(); if (v) sfx('know'); }))),
@@ -966,6 +968,7 @@ function exportBackup() {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(true); });
 speech.loadVoices();
 speech.useRecordings(settings().recorded !== false);
+speech.preferVoice(settings().voiceGender || 'w');
 loadDict().catch(() => {});
 checkBadges(toast); // award anything already earned before the first screen draws
 route();

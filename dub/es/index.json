@@ -63,6 +63,66 @@
    "file": "practice-es.json",
    "title": "Práctica · Practice words and phrases",
    "lines": 258
+  },
+  {
+   "file": "leon-raton-woman.json",
+   "title": "El león y el ratón · The Lion and the Mouse · woman’s voice",
+   "lines": 23
+  },
+  {
+   "file": "liebre-tortuga-woman.json",
+   "title": "La liebre y la tortuga · The Tortoise and the Hare · woman’s voice",
+   "lines": 17
+  },
+  {
+   "file": "pastorcito-mentiroso-woman.json",
+   "title": "El pastorcito mentiroso · The Boy Who Cried Wolf · woman’s voice",
+   "lines": 16
+  },
+  {
+   "file": "zapatero-duendes-woman.json",
+   "title": "El zapatero y los duendes · The Elves and the Shoemaker · woman’s voice",
+   "lines": 19
+  },
+  {
+   "file": "corazon-delator-woman.json",
+   "title": "El corazón delator · The Tell-Tale Heart · woman’s voice",
+   "lines": 32
+  },
+  {
+   "file": "liga-pelirrojos-woman.json",
+   "title": "La liga de los pelirrojos · The Red-Headed League · woman’s voice",
+   "lines": 29
+  },
+  {
+   "file": "escandalo-bohemia-woman.json",
+   "title": "Un escándalo en Bohemia · A Scandal in Bohemia · woman’s voice",
+   "lines": 28
+  },
+  {
+   "file": "carbunclo-azul-woman.json",
+   "title": "El carbunclo azul · The Blue Carbuncle · woman’s voice",
+   "lines": 27
+  },
+  {
+   "file": "banda-lunares-woman.json",
+   "title": "La banda de lunares · The Speckled Band · woman’s voice",
+   "lines": 31
+  },
+  {
+   "file": "marcos-1-woman.json",
+   "title": "Marcos 1 · Mark 1 · woman’s voice",
+   "lines": 45
+  },
+  {
+   "file": "juan-1-woman.json",
+   "title": "Juan 1 · John 1 · woman’s voice",
+   "lines": 51
+  },
+  {
+   "file": "practice-es-man.json",
+   "title": "Práctica · Practice words and phrases · man’s voice",
+   "lines": 258
   }
  ]
 }

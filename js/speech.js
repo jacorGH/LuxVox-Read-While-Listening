@@ -41,45 +41,51 @@ function pickVoice(name, lang = 'es') {
 }
 
 /* ---------- recordings from TTS Studio ---------- */
-const rec = { on: true, known: new Map(), any: {}, audio: null, run: 0, unlocked: false };
-const recKey = (lang, text) => lang + '|' + recId(text);
-export const recUrl = (lang, text) => `audio/${lang}/${recId(text)}.mp3`;
+// Each text can be recorded in two voices: a man's and a woman's. The first set recorded has plain names
+// (lv-xxxxxxxx.mp3); the other voice adds -w (woman) or -m (man). Settings → Voice picks which one to prefer;
+// a line not recorded in that voice plays in the other one.
+const rec = { on: true, pref: 'w', known: new Map(), any: {}, audio: null, run: 0, unlocked: false };
+const urlOf = (lang, id) => `audio/${lang}/${id}.mp3`;
+export const recUrl = (lang, text) => urlOf(lang, recId(text));
 export function useRecordings(on) { rec.on = !!on; if (!on) stopRecording(); }
 export const recordingsOn = () => rec.on;
-// Has the site said it has a recording of exactly this text? (Single words also match in lower case.)
-function recordedText(lang, text) {
+export function preferVoice(g) { rec.pref = g === 'm' ? 'm' : 'w'; }
+const idsFor = text => { const id = recId(text); return [id + '-' + rec.pref, id]; };
+// The recording to play for this text, if the site has one. (Single words also match in lower case.)
+function recordedId(lang, text) {
   if (!rec.on || !text) return '';
-  const t = String(text).trim();
-  if (rec.known.get(recKey(lang, t))) return t;
-  const low = t.toLowerCase();
-  if (!/\s/.test(t) && low !== t && rec.known.get(recKey(lang, low))) return low;
+  const t = String(text).trim(), low = t.toLowerCase();
+  const tries = [t]; if (!/\s/.test(t) && low !== t) tries.push(low);
+  for (const x of tries) for (const id of idsFor(x)) if (rec.known.get(lang + '|' + id)) return id;
   return '';
 }
-export const hasRecording = (lang, text) => !!recordedText(lang, text);
+export const hasRecording = (lang, text) => !!recordedId(lang, text);
 export const anyRecorded = lang => !!rec.any[lang];
 
-// Ask the site which of these texts have recordings (HEAD requests, six at a time). If the first two are missing
-// it stops there: nothing has been recorded for this screen yet, so there is no point asking about the rest.
-export async function probe(lang, texts) {
-  if (!rec.on || !/^https?:$/.test(location.protocol)) return false;
-  const list = [...new Set((texts || []).map(t => String(t || '').trim()).filter(Boolean))];
-  const todo = list.filter(t => !rec.known.has(recKey(lang, t)));
-  const head = async t => {
+// Ask the site which of these recordings it has (HEAD requests, six at a time). Each voice is asked about
+// separately, and if its first two are missing it stops there: that voice isn't recorded for this screen yet.
+async function probeIds(lang, ids) {
+  const todo = ids.filter(id => !rec.known.has(lang + '|' + id));
+  const head = async id => {
     let ok = false;
-    try { const r = await fetch(recUrl(lang, t), { method: 'HEAD', cache: 'no-cache' }); ok = r.ok && !/text\/html/i.test(r.headers.get('content-type') || ''); } catch { ok = false; }
-    rec.known.set(recKey(lang, t), ok);
+    try { const r = await fetch(urlOf(lang, id), { method: 'HEAD', cache: 'no-cache' }); ok = r.ok && !/text\/html/i.test(r.headers.get('content-type') || ''); } catch { ok = false; }
+    rec.known.set(lang + '|' + id, ok);
     if (ok) rec.any[lang] = true;
     return ok;
   };
-  if (todo.length) {
-    const first = await Promise.all(todo.slice(0, 2).map(head));
-    if (first.some(Boolean)) {
-      let i = 2;
-      const worker = async () => { while (i < todo.length) await head(todo[i++]); };
-      await Promise.all(Array.from({ length: 6 }, worker));
-    }
-  }
-  return list.some(t => rec.known.get(recKey(lang, t)));
+  if (!todo.length) return;
+  const first = await Promise.all(todo.slice(0, 2).map(head));
+  if (!first.some(Boolean)) return;
+  let i = 2;
+  const worker = async () => { while (i < todo.length) await head(todo[i++]); };
+  await Promise.all(Array.from({ length: 6 }, worker));
+}
+export async function probe(lang, texts) {
+  if (!rec.on || !/^https?:$/.test(location.protocol)) return false;
+  const list = [...new Set((texts || []).map(t => String(t || '').trim()).filter(Boolean))];
+  const plain = list.map(t => recId(t));
+  await Promise.all([probeIds(lang, plain.map(id => id + '-' + rec.pref)), probeIds(lang, plain)]);
+  return list.some(t => hasRecording(lang, t));
 }
 
 function audioEl() {
@@ -106,12 +112,12 @@ function stopRecording() {
   if (rec.audio) { rec.audio.onended = rec.audio.onerror = rec.audio.ontimeupdate = null; rec.audio.pause(); }
 }
 
-function playRecording(lang, text, opts) {
+function playRecording(lang, id, text, opts) {
   const { rate = 0.85, onboundary, onend } = opts;
   if (supported()) speechSynthesis.cancel();
   stopRecording();
   const run = rec.run, a = audioEl();
-  a.src = recUrl(lang, text);
+  a.src = urlOf(lang, id);
   // the speed setting 0.85× (the default) is the recording's own speed
   a.playbackRate = Math.min(1.3, Math.max(0.7, rate + 0.15));
   try { a.preservesPitch = true; a.webkitPreservesPitch = true; } catch { /* older Safari */ }
@@ -120,8 +126,8 @@ function playRecording(lang, text, opts) {
   const fallBack = () => {
     if (ended || run !== rec.run) return;
     ended = true;
-    rec.known.set(recKey(lang, text), false);
-    speakDevice(opts.original || text, opts);
+    rec.known.set(lang + '|' + id, false);
+    speak(opts.original || text, opts);         // the other voice's recording, or the phone's voice
   };
   if (onboundary) {
     // No word timings in the file: spread the clip's length over the text, leaving a little silence at each end.
@@ -164,8 +170,8 @@ function speakDevice(text, { rate = 0.85, voice = '', lang = 'es', onboundary, o
 // Speak text. lang: 'es' (default), 'it', … Callbacks: onboundary(charIndex), onend().
 export function speak(text, opts = {}) {
   const lang = opts.lang || 'es';
-  const r = recordedText(lang, text);
-  if (r) return playRecording(lang, r, { ...opts, lang, original: text });
+  const id = recordedId(lang, text);
+  if (id) return playRecording(lang, id, String(text).trim(), { ...opts, lang, original: text });
   stopRecording();
   return speakDevice(text, opts);
 }

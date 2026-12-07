@@ -15,13 +15,13 @@ const practice = read('data/practice.json');
 
 const out = {};            // lang -> [{ file, title, lines }]
 const seen = {};           // lang -> Set of ids already in an earlier batch
-function batch(lang, file, title, list) {
+function batch(lang, file, title, list, suffix = '') {
   seen[lang] = seen[lang] || new Set();
   const lines = [];
   for (const l of list) {
     const text = String(l.text || '').trim();
     if (!text) continue;
-    const id = recId(text);
+    const id = recId(text) + suffix;
     if (seen[lang].has(id)) continue;
     seen[lang].add(id);
     lines.push(Object.assign({ id, voice: l.voice, text, kind: l.kind }, l.speaker ? { speaker: l.speaker } : {}));
@@ -30,14 +30,19 @@ function batch(lang, file, title, list) {
   (out[lang] = out[lang] || []).push({ file, title, lines });
 }
 
+// Two voices. The first set has plain ids: a man reads (N stories, S Scripture) and a woman teaches Practice (W).
+// The second set adds a suffix: -w for a woman reading (NW, SW), -m for a man teaching Practice (WM).
+// LuxVox plays the voice chosen in its Settings and falls back to the other one.
 // Reading: every sentence (stories) or verse (Bible), in order
+const reading = [];
 for (const sec of library.sections) for (const item of sec.items) {
   const t = read(`data/texts/${item.id}.json`);
   const lang = t.lang || 'es';
   const bible = t.kind === 'bible' || !!t.verses;
   const sentences = t.verses ? t.verses.map(v => v.es) : t.paragraphs.flat().map(s => s.es);
-  batch(lang, `${item.id}.json`, item.title + (item.titleEn ? ` · ${item.titleEn}` : ''),
-    sentences.map(text => ({ text, voice: bible ? 'S' : 'N', kind: bible ? 'scripture' : 'story' })));
+  const title = item.title + (item.titleEn ? ` · ${item.titleEn}` : '');
+  batch(lang, `${item.id}.json`, title, sentences.map(text => ({ text, voice: bible ? 'S' : 'N', kind: bible ? 'scripture' : 'story' })));
+  reading.push([lang, `${item.id}-woman.json`, title + ' · woman’s voice', sentences.map(text => ({ text, voice: bible ? 'SW' : 'NW', kind: bible ? 'scripture' : 'story' }))]);
 }
 
 // Practice: words, their examples, phrases, and both sides of the compare deck
@@ -53,6 +58,9 @@ for (const d of practice.decks) {
 }
 const PRACTICE_TITLE = { es: 'Práctica · Practice words and phrases', it: 'Pratica · Practice words and phrases' };
 for (const lang of Object.keys(pr)) batch(lang, `practice-${lang}.json`, PRACTICE_TITLE[lang] || 'Practice', pr[lang]);
+// the second voice
+for (const [lang, file, title, list] of reading) batch(lang, file, title, list, '-w');
+for (const lang of Object.keys(pr)) batch(lang, `practice-${lang}-man.json`, (PRACTICE_TITLE[lang] || 'Practice') + ' · man’s voice', pr[lang].map(l => ({ ...l, voice: 'WM' })), '-m');
 
 // Write dub/<lang>/index.json and the batch files
 let total = 0;
