@@ -1,0 +1,147 @@
+{
+ "id": "leone-topo",
+ "lang": "it",
+ "kind": "story",
+ "level": "A1",
+ "title": "Il leone e il topo",
+ "titleEn": "The Lion and the Mouse",
+ "source": "Retold in simple Italian from Aesop's Fables (public domain). The same story as El león y el ratón.",
+ "paragraphs": [
+  [
+   {
+    "it": "È una giornata di sole.",
+    "en": "It is a sunny day."
+   },
+   {
+    "it": "Un grande leone dorme sotto un albero.",
+    "en": "A big lion is sleeping under a tree."
+   },
+   {
+    "it": "Un piccolo topo corre nell'erba.",
+    "en": "A little mouse runs through the grass."
+   },
+   {
+    "it": "Il topo non vede il leone.",
+    "en": "The mouse doesn't see the lion."
+   },
+   {
+    "it": "Corre sul naso del leone!",
+    "en": "It runs over the lion's nose!"
+   }
+  ],
+  [
+   {
+    "it": "Il leone apre gli occhi.",
+    "en": "The lion opens its eyes."
+   },
+   {
+    "it": "Con la zampa, prende il topo.",
+    "en": "With its paw, it catches the mouse."
+   },
+   {
+    "it": "— Adesso ti mangio! — dice il leone.",
+    "en": "\"Now I'm going to eat you!\" says the lion."
+   },
+   {
+    "it": "— Per favore, non mangiarmi! — dice il topo. — Sono molto piccolo.",
+    "en": "\"Please, don't eat me!\" says the mouse. \"I'm very small.\""
+   },
+   {
+    "it": "Un giorno io ti aiuterò.",
+    "en": "One day I will help you."
+   }
+  ],
+  [
+   {
+    "it": "Il leone ride.",
+    "en": "The lion laughs."
+   },
+   {
+    "it": "— Tu? Aiutare un leone?",
+    "en": "\"You? Help a lion?\""
+   },
+   {
+    "it": "Ma il leone apre la zampa, e il topo va via.",
+    "en": "But the lion opens its paw, and the mouse goes away."
+   }
+  ],
+  [
+   {
+    "it": "Qualche giorno dopo, arrivano dei cacciatori nel bosco.",
+    "en": "A few days later, some hunters come to the forest."
+   },
+   {
+    "it": "Mettono una rete sul sentiero.",
+    "en": "They put a net on the path."
+   },
+   {
+    "it": "Il leone cade nella rete e non può uscire.",
+    "en": "The lion falls into the net and can't get out."
+   },
+   {
+    "it": "Grida e grida, ma non viene nessuno.",
+    "en": "It roars and roars, but nobody comes."
+   },
+   {
+    "it": "Nessuno, tranne il topo.",
+    "en": "Nobody, except the mouse."
+   }
+  ],
+  [
+   {
+    "it": "Il topo sente il leone e corre da lui.",
+    "en": "The mouse hears the lion and runs to him."
+   },
+   {
+    "it": "Con i suoi piccoli denti, taglia la rete.",
+    "en": "With its little teeth, it cuts the net."
+   },
+   {
+    "it": "Taglia e taglia, e alla fine il leone è libero.",
+    "en": "It cuts and cuts, and at last the lion is free."
+   }
+  ],
+  [
+   {
+    "it": "— Grazie, amico — dice il leone.",
+    "en": "\"Thank you, friend,\" says the lion."
+   },
+   {
+    "it": "— Vedi? — dice il topo. — Anche gli amici piccoli sono buoni amici.",
+    "en": "\"You see?\" says the mouse. \"Little friends are good friends too.\""
+   }
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "Dove dorme il leone?",
+   "qEn": "Where does the lion sleep?",
+   "options": [
+    "Nell'acqua.",
+    "Sotto un albero.",
+    "In una casa."
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Che cosa vuole fare il leone con il topo?",
+   "qEn": "What does the lion want to do with the mouse?",
+   "options": [
+    "Mangiarlo.",
+    "Giocare con lui.",
+    "Aiutarlo."
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Come aiuta il topo il leone?",
+   "qEn": "How does the mouse help the lion?",
+   "options": [
+    "Chiama i cacciatori.",
+    "Gli porta da mangiare.",
+    "Taglia la rete con i denti."
+   ],
+   "answer": 2
+  }
+ ]
+}

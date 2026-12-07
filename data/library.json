@@ -1,116 +1,149 @@
 {
-  "sections": [
+ "sections": [
+  {
+   "title": "Stories",
+   "subtitle": "Fables and classic tales retold in simple Spanish",
+   "items": [
     {
-      "title": "Stories",
-      "subtitle": "Fables and classic tales retold in simple Spanish",
-      "items": [
-        {
-          "id": "leon-raton",
-          "title": "El león y el ratón",
-          "titleEn": "The Lion and the Mouse",
-          "level": "A1",
-          "kind": "story",
-          "by": "Aesop"
-        },
-        {
-          "id": "liebre-tortuga",
-          "title": "La liebre y la tortuga",
-          "titleEn": "The Tortoise and the Hare",
-          "level": "A1",
-          "kind": "story",
-          "by": "Aesop"
-        },
-        {
-          "id": "pastorcito-mentiroso",
-          "title": "El pastorcito mentiroso",
-          "titleEn": "The Boy Who Cried Wolf",
-          "level": "A1",
-          "kind": "story",
-          "by": "Aesop"
-        },
-        {
-          "id": "zapatero-duendes",
-          "title": "El zapatero y los duendes",
-          "titleEn": "The Elves and the Shoemaker",
-          "level": "A2",
-          "kind": "story",
-          "by": "Brothers Grimm"
-        },
-        {
-          "id": "corazon-delator",
-          "title": "El corazón delator",
-          "titleEn": "The Tell-Tale Heart",
-          "level": "A2",
-          "kind": "story",
-          "by": "Edgar Allan Poe"
-        }
-      ]
+     "id": "leon-raton",
+     "title": "El león y el ratón",
+     "titleEn": "The Lion and the Mouse",
+     "level": "A1",
+     "kind": "story",
+     "by": "Aesop"
     },
     {
-      "title": "Sherlock Holmes",
-      "subtitle": "Four cases retold in simple Spanish, with free audiobooks of the originals",
-      "items": [
-        {
-          "id": "liga-pelirrojos",
-          "title": "La liga de los pelirrojos",
-          "titleEn": "The Red-Headed League",
-          "level": "A2",
-          "kind": "story",
-          "by": "Arthur Conan Doyle",
-          "audio": true
-        },
-        {
-          "id": "escandalo-bohemia",
-          "title": "Un escándalo en Bohemia",
-          "titleEn": "A Scandal in Bohemia",
-          "level": "A2",
-          "kind": "story",
-          "by": "Arthur Conan Doyle",
-          "audio": true
-        },
-        {
-          "id": "carbunclo-azul",
-          "title": "El carbunclo azul",
-          "titleEn": "The Blue Carbuncle",
-          "level": "A2",
-          "kind": "story",
-          "by": "Arthur Conan Doyle",
-          "audio": true
-        },
-        {
-          "id": "banda-lunares",
-          "title": "La banda de lunares",
-          "titleEn": "The Speckled Band",
-          "level": "B1",
-          "kind": "story",
-          "by": "Arthur Conan Doyle",
-          "audio": true
-        }
-      ]
+     "id": "liebre-tortuga",
+     "title": "La liebre y la tortuga",
+     "titleEn": "The Tortoise and the Hare",
+     "level": "A1",
+     "kind": "story",
+     "by": "Aesop"
     },
     {
-      "title": "Bible",
-      "subtitle": "Reina-Valera 1909 with the King James Version",
-      "items": [
-        {
-          "id": "marcos-1",
-          "title": "Marcos 1",
-          "titleEn": "Mark 1",
-          "level": "B1",
-          "kind": "bible",
-          "by": "Reina-Valera 1909 · KJV",
-          "audio": true
-        },
-        {
-          "id": "juan-1",
-          "title": "Juan 1",
-          "titleEn": "John 1",
-          "level": "B1",
-          "kind": "bible",
-          "by": "Reina-Valera 1909 · KJV",
-          "audio": true
-        }
-      ]
+     "id": "pastorcito-mentiroso",
+     "title": "El pastorcito mentiroso",
+     "titleEn": "The Boy Who Cried Wolf",
+     "level": "A1",
+     "kind": "story",
+     "by": "Aesop"
+    },
+    {
+     "id": "zapatero-duendes",
+     "title": "El zapatero y los duendes",
+     "titleEn": "The Elves and the Shoemaker",
+     "level": "A2",
+     "kind": "story",
+     "by": "Brothers Grimm"
+    },
+    {
+     "id": "corazon-delator",
+     "title": "El corazón delator",
+     "titleEn": "The Tell-Tale Heart",
+     "level": "A2",
+     "kind": "story",
+     "by": "Edgar Allan Poe"
     }
-  ]
+   ]
+  },
+  {
+   "title": "Sherlock Holmes",
+   "subtitle": "Four cases retold in simple Spanish, with free audiobooks of the originals",
+   "items": [
+    {
+     "id": "liga-pelirrojos",
+     "title": "La liga de los pelirrojos",
+     "titleEn": "The Red-Headed League",
+     "level": "A2",
+     "kind": "story",
+     "by": "Arthur Conan Doyle",
+     "audio": true
+    },
+    {
+     "id": "escandalo-bohemia",
+     "title": "Un escándalo en Bohemia",
+     "titleEn": "A Scandal in Bohemia",
+     "level": "A2",
+     "kind": "story",
+     "by": "Arthur Conan Doyle",
+     "audio": true
+    },
+    {
+     "id": "carbunclo-azul",
+     "title": "El carbunclo azul",
+     "titleEn": "The Blue Carbuncle",
+     "level": "A2",
+     "kind": "story",
+     "by": "Arthur Conan Doyle",
+     "audio": true
+    },
+    {
+     "id": "banda-lunares",
+     "title": "La banda de lunares",
+     "titleEn": "The Speckled Band",
+     "level": "B1",
+     "kind": "story",
+     "by": "Arthur Conan Doyle",
+     "audio": true
+    }
+   ]
+  },
+  {
+   "title": "Bible",
+   "subtitle": "Reina-Valera 1909 with the King James Version",
+   "items": [
+    {
+     "id": "marcos-1",
+     "title": "Marcos 1",
+     "titleEn": "Mark 1",
+     "level": "B1",
+     "kind": "bible",
+     "by": "Reina-Valera 1909 · KJV",
+     "audio": true
+    },
+    {
+     "id": "juan-1",
+     "title": "Juan 1",
+     "titleEn": "John 1",
+     "level": "B1",
+     "kind": "bible",
+     "by": "Reina-Valera 1909 · KJV",
+     "audio": true
+    }
+   ]
+  },
+  {
+   "title": "Italiano",
+   "flag": "🇮🇹",
+   "lang": "it",
+   "subtitle": "Read Italian: two fables you know from Spanish, then Pinocchio in Collodi’s own words",
+   "items": [
+    {
+     "id": "leone-topo",
+     "title": "Il leone e il topo",
+     "titleEn": "The Lion and the Mouse",
+     "level": "A1",
+     "kind": "story",
+     "by": "Aesop"
+    },
+    {
+     "id": "lepre-tartaruga",
+     "title": "La lepre e la tartaruga",
+     "titleEn": "The Tortoise and the Hare",
+     "level": "A1",
+     "kind": "story",
+     "by": "Aesop"
+    },
+    {
+     "id": "pinocchio-1",
+     "title": "Pinocchio · Capitolo I",
+     "titleEn": "Pinocchio · Chapter 1",
+     "level": "B2",
+     "kind": "story",
+     "by": "Carlo Collodi",
+     "audio": true
+    }
+   ]
+  }
+ ]
 }

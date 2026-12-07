@@ -2,14 +2,18 @@
 import * as store from './store.js';
 import { S, settings, save } from './store.js';
 import * as speech from './speech.js';
+import { buildBook } from './audiobook.js';
+import * as offline from './offline.js';
+import { openShadow } from './shadow.js';
+import { recId } from './voiceid.js';
 import { rate, newCard, fmtInterval, DAY } from './fsrs.js';
 import { pronounce } from './syllables.js';
 import { confetti, sfx, BADGES, checkBadges, lastWeek } from './fun.js';
 import { viewPractice } from './practice.js';
 import { LANGS, plan, foundation, tip, mainLang, secondLang } from './langs.js';
-import { loadDict, loadLibrary, loadText, sentencesOf, tokenize, formsOf, lookup } from './data.js';
+import { loadDict, loadLibrary, loadText, sentencesOf, tokenize, formsOf, lookup, wordKey, splitKey } from './data.js';
 
-const VERSION = '0.12.2';
+const VERSION = '0.13.0';
 
 /* ---------- tiny DOM helpers ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -66,19 +70,21 @@ const say = (text, slow, lang = 'es') => {
 /* ---------- review queue ---------- */
 function endOfToday() { const d = new Date(); d.setHours(23, 59, 59, 999); return d.getTime(); }
 
+// Review cards are words (keyed by the word) and saved sentences (keyed "s:" + the sentence's id)
+const cardOf = k => k.startsWith('s:') ? S().sents?.[k.slice(2)] : S().words[k];
 function reviewQueue() {
   const words = S().words, end = endOfToday(), todayK = store.todayKey();
   const due = [], fresh = [];
   let introduced = 0;
-  for (const k in words) {
-    const w = words[k];
-    if (w.s !== 'learning' || !w.card) continue;
+  const add = (k, w) => {
     if (w.card.first && store.todayKey(new Date(w.card.first)) === todayK) introduced++;
     if (w.card.state === 'new') fresh.push(k);
     else if (w.card.due <= end) due.push(k);
-  }
-  due.sort((a, b) => words[a].card.due - words[b].card.due);
-  fresh.sort((a, b) => words[a].added - words[b].added);
+  };
+  for (const k in words) { const w = words[k]; if (w.s === 'learning' && w.card) add(k, w); }
+  for (const sid in S().sents || {}) { const w = S().sents[sid]; if (w.card) add('s:' + sid, w); }
+  due.sort((a, b) => cardOf(a).card.due - cardOf(b).card.due);
+  fresh.sort((a, b) => cardOf(a).added - cardOf(b).added);
   const room = Math.max(0, settings().newPerDay - introduced);
   return { due, fresh: fresh.slice(0, room), waiting: Math.max(0, fresh.length - room) };
 }
@@ -233,8 +239,10 @@ async function viewHome() {
   );
 
   for (const sec of lib.sections) {
+    // a shelf in another language shows once you're learning it (Settings → Languages)
+    if (sec.lang && ![mainLang(), secondLang()].includes(sec.lang)) continue;
     const shelf = h('div', { class: 'shelf' });
-    view.append(h('h2', { class: 'sec-title' }, sec.title), h('p', { class: 'sec-sub' }, sec.subtitle), shelf);
+    view.append(h('h2', { class: 'sec-title' }, sec.flag ? sec.flag + ' ' : '', sec.title), h('p', { class: 'sec-sub' }, sec.subtitle), shelf);
     for (const it of sec.items) {
       const fill = h('i');
       const pctLabel = h('span', { class: 'pct' }, ' ');
@@ -246,7 +254,7 @@ async function viewHome() {
       loadText(it.id).then(text => {
         const forms = formsOf(text);
         let k = 0;
-        for (const f of forms) if (store.wordStatus(f) === 'known') k++;
+        for (const f of forms) if (store.wordStatus(wordKey(f, text.lang || 'es')) === 'known') k++;
         const p = Math.round((k / forms.size) * 100);
         fill.style.width = p + '%';
         pctLabel.textContent = `${p}% known · ${forms.size} words`;
@@ -259,7 +267,7 @@ async function viewHome() {
   const allIds = lib.sections.flatMap(sec => sec.items.map(it => it.id));
   Promise.all([loadDict(), ...allIds.map(id => loadText(id))]).then(([, ...texts]) => {
     const where = new Map();
-    for (const text of texts) for (const sent of sentencesOf(text)) for (const tok of tokenize(sent.es)) {
+    for (const text of texts.filter(t => (t.lang || 'es') === 'es')) for (const sent of sentencesOf(text)) for (const tok of tokenize(sent.es)) {
       if (tok.w && !where.has(tok.k)) where.set(tok.k, { sent, text });
     }
     const ok = k => k.length >= 4 && lookup(k)?.pos && lookup(k).pos !== 'name' && store.wordStatus(k) !== 'known';
@@ -327,18 +335,21 @@ function openBadges() {
 
 /* ---------- Reader ---------- */
 async function viewRead(id) {
-  const [text] = await Promise.all([loadText(id), loadDict()]);
+  const text = await loadText(id);
+  await loadDict(text.lang || 'es');
   setLang(text.lang || 'es');
   const st = settings();
   S().lastRead = id; save();
 
   const sents = sentencesOf(text);
+  const lang = text.lang || 'es';
+  const SK = k => wordKey(k, lang);           // how this language's words are kept in your word list
   const wordEls = new Map();  // key -> [span]
   const units = [];           // per sentence: { el, en, s, words: [{ el, o }] }
   let enMode = st.en;
 
   const cls = k => {
-    const s = store.wordStatus(k);
+    const s = store.wordStatus(SK(k));
     return 'w' + (s === 'learning' ? ' w-learn' : s === 'known' ? ' w-known' : settings().highlightNew ? ' w-new' : '');
   };
   const refreshWord = k => (wordEls.get(k) || []).forEach(el => {
@@ -376,11 +387,33 @@ async function viewRead(id) {
     toast({ off: 'English hidden (long-press still works)', tap: 'Long-press a sentence to see its English', on: 'English shown under each line' }[enMode]);
   }
 
+  const offlineRow = h('div', { class: 'offline-row', hidden: true });
   article.append(h('header', { class: 'text-head' },
     h('span', { class: `lvl lvl-${text.level}` }, text.level),
     h('h1', {}, text.title),
     h('p', { class: 'text-en' }, text.titleEn),
-    h('p', { class: 'text-src' }, text.source)));
+    h('p', { class: 'text-src' }, text.source),
+    offlineRow));
+  // Save this text's recordings on the phone, for listening with no signal
+  function renderOffline(n) {
+    offlineRow.hidden = false;
+    const all = () => units.map(u => u.s.es);
+    if (S().offline?.[id]) {
+      offlineRow.replaceChildren(h('span', {}, '✓ Audio saved for offline'),
+        h('button', { class: 'linkish', onclick: async () => { await offline.removeTexts(lang, all()); delete S().offline[id]; save(); toast('Offline audio removed'); renderOffline(n); } }, 'Remove'));
+      return;
+    }
+    offlineRow.replaceChildren(h('button', { class: 'chip', onclick: async ev => {
+      const b = ev.currentTarget; b.disabled = true; b.textContent = 'Saving…';
+      try {
+        const r = await offline.saveTexts(lang, all(), f => { b.textContent = `Saving… ${Math.round(f * 100)}%`; });
+        if (!r.saved) { toast('Couldn’t save the audio. Check your connection.'); b.disabled = false; b.textContent = '⬇︎ Save audio for offline'; return; }
+        S().offline = S().offline || {}; S().offline[id] = Date.now(); save();
+        toast(`Saved ${r.saved} recordings for offline${r.bytes ? ' (' + offline.fmtMB(r.bytes) + ')' : ''}`);
+      } catch (e) { toast(e.message); }
+      renderOffline(n);
+    } }, '⬇︎ Save audio for offline'));
+  }
 
   /* free recordings (LibriVox etc.), streamed from archive.org */
   const audios = [];
@@ -421,7 +454,7 @@ async function viewRead(id) {
   /* finish block */
   const finish = h('section', { class: 'finish card' });
   function renderFinish() {
-    const fresh = [...formsOf(text)].filter(k => store.wordStatus(k) === 'new');
+    const fresh = [...formsOf(text)].filter(k => store.wordStatus(SK(k)) === 'new');
     finish.replaceChildren(
       h('h3', {}, '¡Terminado!'),
       h('p', {}, fresh.length
@@ -430,8 +463,8 @@ async function viewRead(id) {
       fresh.length
         ? h('button', { class: 'btn primary block', onclick: () => {
             // re-check now: words may have been marked since this button was drawn
-            const now = [...formsOf(text)].filter(k => store.wordStatus(k) === 'new');
-            now.forEach(k => { store.setKnown(k); refreshWord(k); });
+            const now = [...formsOf(text)].filter(k => store.wordStatus(SK(k)) === 'new');
+            now.forEach(k => { store.setKnown(SK(k)); refreshWord(k); });
             S().finished[id] = Date.now(); save();
             toast(`${now.length} words marked as known`);
             delete S().place[id]; save();
@@ -485,18 +518,91 @@ async function viewRead(id) {
   const playBtn = h('button', { class: 'play-btn', 'aria-label': 'Listen', onclick: () => (player.playing ? player.pause() : player.play()) }, icon('play'), h('span', {}, 'Listen'));
   const speedBtn = h('button', { class: 'chip', onclick: cycleSpeed }, st.rate.toFixed(2).replace(/0$/, '') + '×');
   const recChip = h('span', { class: 'rec-chip', hidden: true, title: 'This text has recorded voice from TTS Studio' }, '🎙️');
+  let shadow = null;
+  const shadowBtn = h('button', { class: 'chip', title: 'Shadowing: hear each sentence and say it back', onclick: () => {
+    if (player.playing) player.pause();
+    closePopover();
+    listenBar.hidden = true;
+    shadow = openShadow(units, lang, player.i, {
+      h, icon, toast,
+      onIndex: n => { player.i = n; markSentence(n, true); },
+      onSave: n => saveSentence(units[n].s, id, lang),
+      isSaved: n => sentenceSaved(units[n].s.es),
+      onClose: () => { shadow = null; listenBar.hidden = false; markSentence(-1); }
+    });
+  } }, '🗣️');
   const listenBar = h('div', { class: 'listenbar' },
     h('button', { class: 'icon-btn', 'aria-label': 'Previous sentence', onclick: () => player.step(-1) }, icon('prev')),
     playBtn,
     h('button', { class: 'icon-btn', 'aria-label': 'Next sentence', onclick: () => player.step(1) }, icon('next')),
-    speedBtn, recChip);
-  // recordings made in TTS Studio, if the site has them for this text's sentences
-  speech.probe(text.lang || 'es', units.map(u => u.s.es)).then(found => {
-    if (!found) return;
+    speedBtn, shadowBtn, recChip);
+  // recordings made in TTS Studio, if the site has them for this text's sentences. When (nearly) every sentence
+  // has one, they are joined into one track: the audiobook, which keeps playing with the screen locked.
+  let book = null, gone = false;
+  speech.probe(lang, units.map(u => u.s.es)).then(async found => {
+    if (!found || gone) return;
     recChip.hidden = false;
-    const n = units.filter(u => speech.hasRecording(text.lang || 'es', u.s.es)).length;
+    const n = units.filter(u => speech.hasRecording(lang, u.s.es)).length;
     recChip.title = n === units.length ? 'Recorded voice' : `Recorded voice for ${n} of ${units.length} sentences`;
+    renderOffline(n);
+    const b = await buildBook(lang, units.map(u => u.s.es)).catch(() => null);
+    if (!b || gone) { if (b) URL.revokeObjectURL(b.url); return; }
+    book = setupBook(b);
+    recChip.textContent = '🎧';
+    recChip.classList.add('book');
+    recChip.title = 'Audiobook: keeps playing with the screen locked, with controls on the lock screen';
   });
+
+  function setupBook(b) {
+    const a = new Audio();
+    a.preload = 'auto'; a.src = b.url;
+    try { a.preservesPitch = true; a.webkitPreservesPitch = true; } catch { /* older Safari */ }
+    const kOf = new Map(b.index.map((u, k) => [u, k]));
+    let cur = -1, lastPos = 0;
+    const partAt = t => { let k = 0; while (k + 1 < b.starts.length && b.starts[k + 1] <= t + 0.05) k++; return k; };
+    a.ontimeupdate = () => {
+      if (!player.playing) return;
+      const t = a.currentTime, k = partAt(t), u = b.index[k];
+      if (u !== cur) { cur = u; player.i = u; markSentence(u); S().place[id] = u; save(); }
+      // the word being said: the sentence's length shared out by letters, as for single clips
+      const unit = units[u], d = b.durs[k];
+      if (unit && d) {
+        const lens = unit.words.map(w => w.el.textContent.length + 1), total = lens.reduce((x, y) => x + y, 0) || 1;
+        const lead = Math.min(0.25, d * 0.05), span = d * 0.92 - lead, at = Math.max(0, t - b.starts[k] - lead) / span * total;
+        let acc = 0, j = 0; while (j < lens.length - 1 && acc + lens[j] <= at) acc += lens[j++];
+        setSpeaking(t - b.starts[k] > d ? null : unit.words[j]?.el);
+      }
+      if ('mediaSession' in navigator && navigator.mediaSession.setPositionState && Math.abs(t - lastPos) > 1 && isFinite(a.duration)) {
+        lastPos = t;
+        try { navigator.mediaSession.setPositionState({ duration: a.duration, playbackRate: a.playbackRate, position: Math.min(t, a.duration) }); } catch { /* ignore */ }
+      }
+    };
+    a.onended = () => { player.pause(); player.i = 0; setTimeout(() => markSentence(-1), 600); };
+    a.onpause = () => { if (player.playing && !a.ended) player.pause(true); };     // paused from the lock screen
+    a.onplay = () => { if (!player.playing) player.play(player.i, true); };
+    return {
+      a, b,
+      seek(u) {
+        let k = kOf.get(u);
+        if (k == null) { k = b.index.findIndex(x => x >= u); if (k < 0) k = b.index.length - 1; }
+        cur = -1;
+        const go = () => { a.currentTime = b.starts[k] + 0.001; };
+        if (a.readyState >= 1) go(); else a.addEventListener('loadedmetadata', go, { once: true });
+      },
+      free() { a.pause(); a.removeAttribute('src'); URL.revokeObjectURL(b.url); }
+    };
+  }
+  function mediaSession(on) {
+    if (!('mediaSession' in navigator)) return;
+    const ms = navigator.mediaSession, set = (k, f) => { try { ms.setActionHandler(k, f); } catch { /* not supported */ } };
+    if (!on) { ['play', 'pause', 'previoustrack', 'nexttrack', 'seekto'].forEach(k => set(k, null)); return; }
+    try { ms.metadata = new MediaMetadata({ title: text.title, artist: 'LuxVox', album: text.titleEn || '', artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }] }); } catch { /* ignore */ }
+    set('play', () => player.play());
+    set('pause', () => player.pause());
+    set('previoustrack', () => player.step(-1));
+    set('nexttrack', () => player.step(1));
+    set('seekto', d => { if (book && d.seekTime != null) book.a.currentTime = d.seekTime; });
+  }
 
   function cycleSpeed() {
     const steps = [0.6, 0.75, 0.85, 1, 1.15];
@@ -509,11 +615,15 @@ async function viewRead(id) {
   let speakingEl = null;
   const setSpeaking = el => { speakingEl?.classList.remove('speaking'); speakingEl = el || null; el?.classList.add('speaking'); };
   let playingSent = null;
-  function markSentence(n) {
+  function markSentence(n, nearTop = false) {
     playingSent?.classList.remove('playing');
     playingSent = units[n]?.el || null;
     playingSent?.classList.add('playing');
-    if (playingSent) {
+    if (playingSent && nearTop) {
+      // keep it in the top part of the screen, above the shadowing panel
+      const r = playingSent.getBoundingClientRect();
+      if (r.top < 70 || r.bottom > innerHeight * 0.45) scrollBy({ top: r.top - innerHeight * 0.18, behavior: 'smooth' });
+    } else if (playingSent) {
       const r = playingSent.getBoundingClientRect();
       if (r.top < 70 || r.bottom > innerHeight - 110) playingSent.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
@@ -521,15 +631,23 @@ async function viewRead(id) {
 
   const player = {
     i: 0, playing: false, run: 0, audio: null,
-    play(from = this.i) {
-      if (!speech.supported() && !units[from]?.s.audio) { toast('This browser has no speech voices'); return; }
+    play(from = this.i, already = false) {
+      if (!book && !speech.supported() && !units[from]?.s.audio) { toast('This browser has no speech voices'); return; }
       this.i = Math.max(0, Math.min(units.length - 1, from));
       this.playing = true; listening = true;
       playBtn.replaceChildren(icon('pause'), h('span', {}, 'Pause'));
       closePopover();
+      if (book) {
+        speech.stop(); mediaSession(true);
+        book.a.playbackRate = Math.min(1.3, Math.max(0.7, settings().rate + 0.15));
+        if (!already) { book.seek(this.i); book.a.play().catch(() => this.pause()); }
+        if (!S().bookTip) { S().bookTip = 1; save(); toast('🎧 Audiobook: it keeps playing with the screen locked'); }
+        return;
+      }
       this.speak();
     },
     speak() {
+      if (book) { book.a.playbackRate = Math.min(1.3, Math.max(0.7, settings().rate + 0.15)); book.seek(this.i); if (book.a.paused) book.a.play().catch(() => this.pause()); return; }
       const run = ++this.run;
       const u = units[this.i];
       markSentence(this.i); setSpeaking(null);
@@ -579,9 +697,10 @@ async function viewRead(id) {
         });
       }
     },
-    pause() {
+    pause(already = false) {
       this.playing = false; listening = false; this.run++;
       speech.stop(); this.audio?.pause();
+      if (book && !already) book.a.pause();
       setSpeaking(null);
       playBtn.replaceChildren(icon('play'), h('span', {}, 'Listen'));
     },
@@ -598,16 +717,16 @@ async function viewRead(id) {
     wEl.classList.add('sel');
     const k = wEl.dataset.k, si = +wEl.dataset.i, surface = wEl.textContent;
     player.i = si;
-    if (settings().speakOnTap) say(surface, true);
+    if (settings().speakOnTap) say(surface, true, lang);
     showPopover(wEl, () => wordCard(k, surface, units[si].s, si));
   }
 
   function wordCard(k, surface, s, si) {
     const e = lookup(k, text, s);
-    const status = store.wordStatus(k);
-    const custom = S().custom[k];
+    const status = store.wordStatus(SK(k));
+    const custom = S().custom[SK(k)];
     const done = msg => {
-      const st2 = store.wordStatus(k);
+      const st2 = store.wordStatus(SK(k));
       sfx(st2 === 'known' ? 'know' : st2 === 'learning' ? 'learn' : 'pop');
       refreshWord(k); renderFinish(); closePopover(); updateBadge(); if (msg) toast(msg);
       checkBadges(toast);
@@ -615,48 +734,54 @@ async function viewRead(id) {
 
     let meaning;
     if (e) meaning = h('div', { class: 'wc-en' }, e.en);
-    else if (custom) meaning = h('div', { class: 'wc-en' }, custom, ' ', h('button', { class: 'linkish', onclick: () => { delete S().custom[k]; save(); rerenderPopover(); } }, 'edit'));
+    else if (custom) meaning = h('div', { class: 'wc-en' }, custom, ' ', h('button', { class: 'linkish', onclick: () => { delete S().custom[SK(k)]; save(); rerenderPopover(); } }, 'edit'));
     else {
       const input = h('input', { class: 'wc-input', placeholder: 'Type your own meaning…', autocapitalize: 'off' });
       meaning = h('div', { class: 'wc-missing' },
         h('p', {}, 'No glossary entry yet.'),
         h('div', { class: 'wc-links' },
-          h('a', { href: `https://www.spanishdict.com/translate/${encodeURIComponent(k)}`, target: '_blank', rel: 'noopener' }, 'SpanishDict ↗'),
-          h('a', { href: `https://www.wordreference.com/es/en/translation.asp?spen=${encodeURIComponent(k)}`, target: '_blank', rel: 'noopener' }, 'WordReference ↗')),
-        h('form', { class: 'wc-form', onsubmit: ev => { ev.preventDefault(); if (input.value.trim()) { S().custom[k] = input.value.trim(); save(); rerenderPopover(); } } },
+          ...(lang === 'es' ? [
+            h('a', { href: `https://www.spanishdict.com/translate/${encodeURIComponent(k)}`, target: '_blank', rel: 'noopener' }, 'SpanishDict ↗'),
+            h('a', { href: `https://www.wordreference.com/es/en/translation.asp?spen=${encodeURIComponent(k)}`, target: '_blank', rel: 'noopener' }, 'WordReference ↗')] : [
+            h('a', { href: `https://www.wordreference.com/${lang}en/${encodeURIComponent(k.replace(/'$/, ''))}`, target: '_blank', rel: 'noopener' }, 'WordReference ↗'),
+            h('a', { href: `https://en.wiktionary.org/wiki/${encodeURIComponent(k.replace(/'$/, ''))}`, target: '_blank', rel: 'noopener' }, 'Wiktionary ↗')])),
+        h('form', { class: 'wc-form', onsubmit: ev => { ev.preventDefault(); if (input.value.trim()) { S().custom[SK(k)] = input.value.trim(); save(); rerenderPopover(); } } },
           input, h('button', { class: 'btn small' }, 'Save')));
     }
 
-    const showSentence = enMode === 'on' ? null : h('button', { class: 'linkish', onclick: ev => {
-      ev.currentTarget.replaceWith(h('div', { class: 'wc-sent' }, s.en));
-      placePopover();
-    } }, 'Translate sentence');
+    const showSentence = h('div', { class: 'wc-links2' },
+      enMode === 'on' ? null : h('button', { class: 'linkish', onclick: ev => {
+        ev.currentTarget.replaceWith(h('div', { class: 'wc-sent' }, s.en));
+        placePopover();
+      } }, 'Translate sentence'),
+      sentenceSaved(s.es) ? h('span', { class: 'muted', style: 'font-size:14px' }, '✓ Sentence saved')
+        : h('button', { class: 'linkish', onclick: ev => { if (saveSentence(s, id, lang)) ev.currentTarget.replaceWith(h('span', { class: 'muted', style: 'font-size:14px' }, '✓ Sentence saved')); } }, '＋ Save sentence'));
 
     let actions;
     if (status === 'new') {
       actions = h('div', { class: 'wc-actions' },
-        h('button', { class: 'btn know', onclick: () => { store.setKnown(k); done(); } }, 'I know it'),
-        h('button', { class: 'btn learn', onclick: () => { store.setLearning(k, newCard(), { es: s.es, en: s.en, text: id, form: surface, g: s.gloss?.[k] || text.gloss?.[k] }); done('Added to your review deck'); } }, 'Learn'));
+        h('button', { class: 'btn know', onclick: () => { store.setKnown(SK(k)); done(); } }, 'I know it'),
+        h('button', { class: 'btn learn', onclick: () => { store.setLearning(SK(k), newCard(), { es: s.es, en: s.en, text: id, form: surface, g: s.gloss?.[k] || text.gloss?.[k] }); done('Added to your review deck'); } }, 'Learn'));
     } else if (status === 'learning') {
-      const card = S().words[k].card;
+      const card = S().words[SK(k)].card;
       actions = h('div', {},
         h('p', { class: 'wc-status' }, 'In your review deck · ', dueLabel(card)),
         h('div', { class: 'wc-actions' },
-          h('button', { class: 'btn know', onclick: () => { store.setKnown(k); done('Moved to known words'); } }, 'Known now'),
-          h('button', { class: 'btn ghost', onclick: () => { store.setNew(k); done('Removed from review'); } }, 'Remove')));
+          h('button', { class: 'btn know', onclick: () => { store.setKnown(SK(k)); done('Moved to known words'); } }, 'Known now'),
+          h('button', { class: 'btn ghost', onclick: () => { store.setNew(SK(k)); done('Removed from review'); } }, 'Remove')));
     } else {
       actions = h('div', {},
         h('p', { class: 'wc-status' }, '✓ Known word'),
         h('div', { class: 'wc-actions' },
-          h('button', { class: 'btn ghost', onclick: () => { store.setNew(k); done(); } }, 'Mark as new'),
-          h('button', { class: 'btn learn', onclick: () => { store.setLearning(k, newCard(), { es: s.es, en: s.en, text: id, form: surface, g: s.gloss?.[k] || text.gloss?.[k] }); done('Added to your review deck'); } }, 'Learn')));
+          h('button', { class: 'btn ghost', onclick: () => { store.setNew(SK(k)); done(); } }, 'Mark as new'),
+          h('button', { class: 'btn learn', onclick: () => { store.setLearning(SK(k), newCard(), { es: s.es, en: s.en, text: id, form: surface, g: s.gloss?.[k] || text.gloss?.[k] }); done('Added to your review deck'); } }, 'Learn')));
     }
 
     return h('div', { class: 'wcard' },
       h('div', { class: 'wc-head' },
-        h('button', { class: 'icon-btn spk', 'aria-label': 'Play word', onclick: () => say(surface, true) }, icon('speaker')),
+        h('button', { class: 'icon-btn spk', 'aria-label': 'Play word', onclick: () => say(surface, true, lang) }, icon('speaker')),
         h('div', { class: 'wc-word' }, surface)),
-      h('div', { class: 'wc-pron' }, pronounce(surface)),
+      lang === 'es' ? h('div', { class: 'wc-pron' }, pronounce(surface)) : null,
       meaning,
       e ? h('div', { class: 'wc-meta' }, h('b', {}, e.lemma), ' · ', POS[e.pos] || e.pos) : null,
       e?.note ? h('div', { class: 'wc-note' }, e.note) : null,
@@ -730,8 +855,20 @@ async function viewRead(id) {
   };
   addEventListener('scroll', onScroll, { passive: true });
 
-  cleanup = () => { player.pause(); audios.forEach(a => a.pause()); removeEventListener('scroll', onScroll); clearTimeout(placeTimer); };
+  cleanup = () => { gone = true; shadow?.close(); player.pause(); book?.free(); mediaSession(false); audios.forEach(a => a.pause()); removeEventListener('scroll', onScroll); clearTimeout(placeTimer); };
 }
+
+/* ---------- Saved sentences ---------- */
+function saveSentence(s, textId, lang = 'es') {
+  const sid = recId(s.es).slice(3);
+  S().sents = S().sents || {};
+  if (S().sents[sid]) { toast('Already in your review deck'); return false; }
+  S().sents[sid] = { es: s.es, en: s.en || '', lang, text: textId, card: newCard(), added: Date.now() };
+  save(); updateBadge(); sfx('learn');
+  toast('Sentence saved to your review deck');
+  return true;
+}
+const sentenceSaved = es => !!S().sents?.[recId(es).slice(3)];
 
 /* ---------- Review ---------- */
 function highlightIn(sentence, k) {
@@ -781,12 +918,16 @@ function viewReview() {
       updateBadge();
       return;
     }
-    const k = queue[0], w = words[k];
+    const k = queue[0];
+    if (k.startsWith('s:')) return showSentence(k);
+    if (splitKey(k).lang !== 'es' && !show.loaded) { show.loaded = true; loadDict(splitKey(k).lang).then(show); return; }
+    const w = words[k];
     if (!w || w.s !== 'learning' || !w.card) { queue.shift(); return show(); }
     const ctx = w.ctx || {};
+    const { lang: wl, k: plain } = splitKey(k);
     const e = ctx.g ? { lemma: ctx.g[0], en: ctx.g[1], pos: ctx.g[2], note: ctx.g[3] || '' } : lookup(k);
     const meaning = e?.en || S().custom[k] || '(no meaning saved)';
-    const shown = e?.pos === 'name' ? (ctx.form || k) : k;
+    const shown = e?.pos === 'name' ? (ctx.form || plain) : plain;
     const left = queue.length;
 
     const ans = h('div', { class: 'rv-ans', hidden: true },
@@ -803,22 +944,25 @@ function viewReview() {
     wrap.append(
       h('div', { class: 'rv-prog' }, h('div', { class: 'bar' }, h('i', { style: `width:${(done / (done + left)) * 100}%` })), h('span', {}, `${left} left`)),
       h('div', { class: 'rv-card card', onclick: () => { if (ans.hidden) reveal(); } },
-        w.card.state === 'new' ? h('span', { class: 'pill' }, 'New word') : null,
+        w.card.state === 'new' ? h('span', { class: 'pill' }, (wl !== 'es' ? (LANGS[wl]?.flag || '') + ' ' : '') + 'New word') : null,
         h('div', { class: 'rv-word-row' },
-          h('button', { class: 'icon-btn spk', 'aria-label': 'Play word', onclick: ev => { ev.stopPropagation(); say(shown, true); } }, icon('speaker')),
+          h('button', { class: 'icon-btn spk', 'aria-label': 'Play word', onclick: ev => { ev.stopPropagation(); say(shown, true, wl); } }, icon('speaker')),
           h('div', { class: 'rv-word' }, shown)),
-        h('div', { class: 'rv-pron' }, pronounce(shown)),
-        ctx.es ? h('p', { class: 'rv-ctx' }, highlightIn(ctx.es, k), ' ', h('button', { class: 'icon-btn tiny', 'aria-label': 'Play sentence', onclick: ev => { ev.stopPropagation(); say(ctx.es); } }, icon('speaker'))) : null,
+        wl === 'es' ? h('div', { class: 'rv-pron' }, pronounce(shown)) : null,
+        ctx.es ? h('p', { class: 'rv-ctx' }, highlightIn(ctx.es, plain), ' ', h('button', { class: 'icon-btn tiny', 'aria-label': 'Play sentence', onclick: ev => { ev.stopPropagation(); say(ctx.es, false, wl); } }, icon('speaker'))) : null,
         ans),
       showBtn, grades,
       h('div', { class: 'combo', id: 'combo' }, combo >= 2 ? `🔥 ${combo} in a row` : ''),
       h('button', { class: 'linkish center', onclick: () => { store.setKnown(k); sfx('know'); queue.shift(); done++; toast('Moved to known words'); updateBadge(); show(); } }, 'I know this word — stop reviewing it'));
 
-    if (settings().autoplay) say(shown, true);
+    if (settings().autoplay) say(shown, true, wl);
 
     function reveal() { ans.hidden = false; showBtn.hidden = true; grades.hidden = false; }
-    function answer(g) {
-      store.updateCard(k, rate(w.card, g));
+    function answer(g) { grade(k, w, g, () => store.updateCard(k, rate(w.card, g))); }
+  }
+  function grade(k, w, g, update) {
+    {
+      update();
       store.today().reviews++; save();
       if (!missed.has(k)) { answered++; if (g > 1) firstTry++; }
       if (g === 1) { missed.add(k); combo = 0; sfx('again'); }
@@ -829,6 +973,34 @@ function viewReview() {
       show();
     }
   }
+  // A saved sentence: hear it (the recording, if there is one), say what it means, then check
+  function showSentence(k) {
+    const sid = k.slice(2), w = S().sents?.[sid];
+    if (!w || !w.card) { queue.shift(); return show(); }
+    const left = queue.length;
+    const textEl = h('p', { class: 'rv-sent', hidden: w.card.state !== 'new' && settings().sentListen !== false }, w.es);
+    const ans = h('div', { class: 'rv-ans', hidden: true }, h('div', { class: 'rv-en' }, w.en || '(no translation saved)'));
+    const showBtn = h('button', { class: 'btn primary block', onclick: reveal }, 'Show answer');
+    const grades = h('div', { class: 'grades', hidden: true },
+      [1, 2, 3, 4].map(g => h('button', { class: `grade g${g}`, onclick: () => grade(k, w, g, () => { w.card = rate(w.card, g); save(); }) },
+        h('b', {}, ['Again', 'Hard', 'Good', 'Easy'][g - 1]),
+        h('small', {}, fmtInterval(rate(w.card, g).ivl)))));
+    const play = ev => { ev && ev.stopPropagation(); say(w.es, true, w.lang || 'es'); };
+    wrap.append(
+      h('div', { class: 'rv-prog' }, h('div', { class: 'bar' }, h('i', { style: `width:${(done / (done + left)) * 100}%` })), h('span', {}, `${left} left`)),
+      h('div', { class: 'rv-card card', onclick: () => { if (ans.hidden) reveal(); } },
+        h('span', { class: 'pill' }, w.card.state === 'new' ? 'New sentence' : 'Sentence'),
+        h('button', { class: 'big-play', 'aria-label': 'Play sentence', onclick: play }, icon('speaker')),
+        textEl.hidden ? h('button', { class: 'linkish', onclick: ev => { ev.stopPropagation(); textEl.hidden = false; ev.currentTarget.remove(); } }, 'Show the words') : null,
+        textEl,
+        h('p', { class: 'muted', style: 'font-size:14px;margin:10px 0 0' }, 'What does it mean?'),
+        ans),
+      showBtn, grades,
+      h('div', { class: 'combo', id: 'combo' }, combo >= 2 ? `🔥 ${combo} in a row` : ''),
+      h('button', { class: 'linkish center', onclick: () => { delete S().sents[sid]; save(); sfx('know'); queue.shift(); done++; toast('Sentence removed from review'); updateBadge(); show(); } }, 'I’ve got this one — remove it'));
+    if (settings().autoplay) play();
+    function reveal() { ans.hidden = false; textEl.hidden = false; showBtn.hidden = true; grades.hidden = false; }
+  }
 }
 
 /* ---------- Words ---------- */
@@ -838,16 +1010,29 @@ function viewWords() {
   const seg = h('div', { class: 'seg' });
   const search = h('input', { class: 'search', type: 'search', placeholder: 'Search words', autocapitalize: 'off', oninput: () => { q = search.value.trim().toLowerCase(); render(); } });
   view.append(h('header', { class: 'page-head' }, h('h1', {}, 'Words')), seg, search, list);
-  loadDict().then(render);
+  Promise.all([loadDict(), loadDict('it')]).then(render);
 
   function render() {
     const { known, learning } = store.counts();
+    const sents = Object.entries(S().sents || {});
     seg.replaceChildren(
       h('button', { class: tab === 'learning' ? 'on' : '', onclick: () => { tab = 'learning'; render(); } }, `Learning (${learning})`),
-      h('button', { class: tab === 'known' ? 'on' : '', onclick: () => { tab = 'known'; render(); } }, `Known (${known})`));
+      h('button', { class: tab === 'known' ? 'on' : '', onclick: () => { tab = 'known'; render(); } }, `Known (${known})`),
+      h('button', { class: tab === 'sents' ? 'on' : '', onclick: () => { tab = 'sents'; render(); } }, `Sentences (${sents.length})`));
+    if (tab === 'sents') {
+      list.replaceChildren();
+      const rows = sents.filter(([, w]) => !q || w.es.toLowerCase().includes(q) || (w.en || '').toLowerCase().includes(q)).sort((a, b) => b[1].added - a[1].added);
+      if (!rows.length) { list.append(h('p', { class: 'muted center' }, 'Sentences you save while reading (tap a word, then ＋ Save sentence) show up here and in Review.')); return; }
+      for (const [sid, w] of rows) list.append(h('div', { class: 'wrow' },
+        h('button', { class: 'icon-btn spk', 'aria-label': 'Play', onclick: () => say(w.es, false, w.lang || 'es') }, icon('speaker')),
+        h('div', { class: 'wr-main' }, h('div', { class: 'wr-word wr-sent' }, w.es), h('div', { class: 'wr-en' }, w.en || '')),
+        h('span', { class: 'due' }, dueLabel(w.card)),
+        h('button', { class: 'icon-btn rm', 'aria-label': 'Remove', onclick: () => { delete S().sents[sid]; save(); updateBadge(); render(); } }, icon('x'))));
+      return;
+    }
     const words = S().words;
     const rows = Object.entries(words)
-      .filter(([k, w]) => w.s === tab && (!q || k.includes(q) || (lookup(k)?.en || '').toLowerCase().includes(q)))
+      .filter(([k, w]) => w.s === tab && (!q || splitKey(k).k.includes(q) || (lookup(k)?.en || '').toLowerCase().includes(q)))
       .sort((a, b) => tab === 'learning' ? (a[1].card?.due || 0) - (b[1].card?.due || 0) : (b[1].added || 0) - (a[1].added || 0));
     list.replaceChildren();
     if (!rows.length) {
@@ -855,10 +1040,10 @@ function viewWords() {
       return;
     }
     for (const [k, w] of rows.slice(0, 500)) {
-      const e = lookup(k);
+      const e = lookup(k), sk = splitKey(k);
       list.append(h('div', { class: 'wrow' },
-        h('button', { class: 'icon-btn spk', 'aria-label': 'Play', onclick: () => say(k, true) }, icon('speaker')),
-        h('div', { class: 'wr-main' }, h('div', { class: 'wr-word' }, k), h('div', { class: 'wr-en' }, e?.en || S().custom[k] || '')),
+        h('button', { class: 'icon-btn spk', 'aria-label': 'Play', onclick: () => say(sk.k, true, sk.lang) }, icon('speaker')),
+        h('div', { class: 'wr-main' }, h('div', { class: 'wr-word' }, sk.lang !== 'es' ? (LANGS[sk.lang]?.flag || '') + ' ' : '', sk.k), h('div', { class: 'wr-en' }, e?.en || S().custom[k] || '')),
         tab === 'learning' ? h('span', { class: 'due' }, dueLabel(w.card)) : null,
         tab === 'learning'
           ? h('button', { class: 'icon-btn ok', 'aria-label': 'Mark known', onclick: () => { store.setKnown(k); updateBadge(); render(); } }, icon('check'))
@@ -944,7 +1129,9 @@ async function viewSettings() {
       recStatus,
       row('Say words when tapped', toggle(st.speakOnTap, v => { st.speakOnTap = v; save(); })),
       row('Say words in review', toggle(st.autoplay, v => { st.autoplay = v; save(); })),
-      row('Sound effects', toggle(st.sounds, v => { st.sounds = v; save(); if (v) sfx('know'); }))),
+      row('Sound effects', toggle(st.sounds, v => { st.sounds = v; save(); if (v) sfx('know'); })),
+      row('Saved sentences: listen first', toggle(st.sentListen !== false, v => { st.sentListen = v; save(); }), 'In Review, hide a saved sentence’s words until you’ve tried it by ear')),
+    offlineSection(),
     h('section', { class: 'card sgroup' },
       h('h3', {}, 'Reading'),
       row('English translation', segmented(['off', 'tap', 'on'], st.en, ['Off', 'Tap', 'On'], v => { st.en = v; save(); }), 'Long-press any sentence to show its English, in any mode'),
@@ -965,6 +1152,45 @@ async function viewSettings() {
       h('p', {}, `LuxVox: Read While Listening · v${VERSION} · © ${new Date().getFullYear()} Jacob Cooper`),
       h('p', { class: 'hint' }, 'Stories are new simplified retellings of public-domain works (Aesop; Edgar Allan Poe; Arthur Conan Doyle). Bible text: Reina-Valera 1909 and King James Version, both public domain (text from the scrollmapper bible_databases project). Free recordings: LibriVox volunteers (public domain). Review scheduling uses the open-source FSRS algorithm.'),
       h('p', { class: 'hint' }, 'LuxVox is Latin for “light” and “voice”: read the words on the page while you hear them spoken. In Spanish, luz y voz; in Italian, luce e voce; in Portuguese, luz e voz.')));
+}
+
+// Offline audio: what's saved on this phone, save everything recorded, or clear it
+function offlineSection() {
+  const info = h('p', { class: 'hint' }, 'Checking…');
+  const prog = h('span', { class: 'muted', style: 'font-size:14px' });
+  const refresh = () => offline.usage().then(u => { info.textContent = u.files ? `${u.files.toLocaleString()} recordings saved on this phone (${offline.fmtMB(u.bytes)}). Texts with saved audio play with no signal.` : 'Nothing saved yet. Save a text’s audio from the top of the text, or everything at once here.'; });
+  refresh();
+  const saveAll = h('button', { class: 'btn ghost', onclick: async () => {
+    saveAll.disabled = true;
+    try {
+      const lib = await loadLibrary(), jobs = {}, owners = [];
+      for (const sec of lib.sections) for (const it of sec.items) {
+        const t = await loadText(it.id), l = t.lang || 'es', list = sentencesOf(t).map(x => x.es);
+        (jobs[l] = jobs[l] || []).push(...list); owners.push([it.id, l, list]);
+      }
+      const pr = await (await fetch('data/practice.json')).json();
+      for (const d of pr.decks) for (const it of d.items) {
+        const l = d.lang || 'es'; (jobs[l] = jobs[l] || []).push(it[l] || it.es, it.ex);
+        if (d.answerLang && it.en) (jobs[d.answerLang] = jobs[d.answerLang] || []).push(it.en);
+      }
+      const total = Object.values(jobs).reduce((a, x) => a + x.length, 0); let base = 0, saved = 0, bytes = 0;
+      for (const [l, list] of Object.entries(jobs)) {
+        const r = await offline.saveTexts(l, list, f => { prog.textContent = `Saving… ${Math.round((base + f * list.length) / total * 100)}%`; });
+        base += list.length; saved += r.saved; bytes += r.bytes;
+      }
+      S().offline = S().offline || {};
+      for (const [tid] of owners) S().offline[tid] = Date.now();
+      save();
+      prog.textContent = '';
+      toast(saved ? `Saved ${saved.toLocaleString()} recordings (${offline.fmtMB(bytes)} new)` : 'No recordings found to save');
+    } catch (e) { toast(e.message); prog.textContent = ''; }
+    saveAll.disabled = false; refresh();
+  } }, '⬇︎ Save all audio');
+  return h('section', { class: 'card sgroup' },
+    h('h3', {}, 'Offline audio'), info,
+    h('div', { class: 'btn-row' }, saveAll,
+      h('button', { class: 'btn ghost', onclick: async () => { await offline.removeAll(); S().offline = {}; save(); toast('Offline audio removed'); refresh(); } }, 'Remove all')),
+    prog);
 }
 
 function exportBackup() {

@@ -14,5 +14,6 @@ in other projects without written permission from Jacob Cooper.
 - Stories are new simplified retellings of public-domain works: Aesop's Fables and
   Edgar Allan Poe's "The Tell-Tale Heart" (1843) and four Sherlock Holmes stories by Arthur Conan Doyle (1891–1892).
   The retellings themselves are © Jacob Cooper.
+- Italian: Carlo Collodi's Le avventure di Pinocchio (1883), from the 1902 Bemporad edition on Project Gutenberg, in the public domain. The English lines beside it and the simple Italian fables are © Jacob Cooper.
 - Free audiobook links point to public-domain LibriVox recordings hosted on archive.org.
 - Review scheduling follows the open-source FSRS algorithm (Free Spaced Repetition Scheduler).

@@ -6,7 +6,7 @@ import { S, settings } from './store.js';
 
 export const LANGS = {
   es: { name: 'Spanish', native: 'Español', flag: '🇪🇸', hasReading: true },
-  it: { name: 'Italian', native: 'Italiano', flag: '🇮🇹', hasReading: false }
+  it: { name: 'Italian', native: 'Italiano', flag: '🇮🇹', hasReading: true }
 };
 export const FOUNDATION = 500; // known main-language words before a similar second language is recommended
 

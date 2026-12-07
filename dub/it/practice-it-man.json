@@ -1,0 +1,560 @@
+[
+ {
+  "id": "lv-d7eddd09-m",
+  "voice": "WM",
+  "text": "Ciao.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-aab843e3-m",
+  "voice": "WM",
+  "text": "Buongiorno.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-7be2557f-m",
+  "voice": "WM",
+  "text": "Buon pomeriggio.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-95e0c51d-m",
+  "voice": "WM",
+  "text": "Buonasera.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-1cdaeccf-m",
+  "voice": "WM",
+  "text": "Come stai?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-aae79d7e-m",
+  "voice": "WM",
+  "text": "Bene, grazie. E tu?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-90b8713f-m",
+  "voice": "WM",
+  "text": "Come va?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-2d15b2e8-m",
+  "voice": "WM",
+  "text": "Mi chiamo Anna.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-c0f6d400-m",
+  "voice": "WM",
+  "text": "Come ti chiami?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-3b59797e-m",
+  "voice": "WM",
+  "text": "Piacere.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-ed4fa85b-m",
+  "voice": "WM",
+  "text": "Per favore.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-42eddfa9-m",
+  "voice": "WM",
+  "text": "Grazie.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-8a4213da-m",
+  "voice": "WM",
+  "text": "Grazie mille.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-8d3c538e-m",
+  "voice": "WM",
+  "text": "Prego.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-1878680b-m",
+  "voice": "WM",
+  "text": "Mi dispiace.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-33247340-m",
+  "voice": "WM",
+  "text": "Scusi.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-5da1c0c1-m",
+  "voice": "WM",
+  "text": "Permesso.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-bc737339-m",
+  "voice": "WM",
+  "text": "Sì, certo.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-6c710a0d-m",
+  "voice": "WM",
+  "text": "Non lo so.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-43e59da8-m",
+  "voice": "WM",
+  "text": "Non capisco.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-cf7b3547-m",
+  "voice": "WM",
+  "text": "Può ripetere, per favore?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-ae7d31e4-m",
+  "voice": "WM",
+  "text": "Più piano, per favore.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-a7edf661-m",
+  "voice": "WM",
+  "text": "Parla inglese?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-da27bc70-m",
+  "voice": "WM",
+  "text": "Parlo un po' di italiano.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-cc292b4a-m",
+  "voice": "WM",
+  "text": "Sto imparando l'italiano.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-4f2a03c2-m",
+  "voice": "WM",
+  "text": "Come si dice questo in italiano?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-a2231da5-m",
+  "voice": "WM",
+  "text": "Che cosa significa?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-7a31bd9c-m",
+  "voice": "WM",
+  "text": "Dov'è il bagno?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-170c66f2-m",
+  "voice": "WM",
+  "text": "Quanto costa?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-ddecd66f-m",
+  "voice": "WM",
+  "text": "Il conto, per favore.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-31d08ceb-m",
+  "voice": "WM",
+  "text": "Vorrei un caffè.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-0d62a5a7-m",
+  "voice": "WM",
+  "text": "Ho fame.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-9a05936b-m",
+  "voice": "WM",
+  "text": "Ho sete.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-b9889d1c-m",
+  "voice": "WM",
+  "text": "Ho bisogno di aiuto.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-4bd9a940-m",
+  "voice": "WM",
+  "text": "Mi può aiutare?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-ce65949b-m",
+  "voice": "WM",
+  "text": "Che ore sono?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-cf75f8b6-m",
+  "voice": "WM",
+  "text": "Di dove sei?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-be61b6c3-m",
+  "voice": "WM",
+  "text": "Vengo dagli Stati Uniti.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-f4220021-m",
+  "voice": "WM",
+  "text": "Mi piace.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-040d178a-m",
+  "voice": "WM",
+  "text": "Non mi piace.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-98474672-m",
+  "voice": "WM",
+  "text": "Che bello!",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-48abd052-m",
+  "voice": "WM",
+  "text": "Buon appetito!",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-51f39cf0-m",
+  "voice": "WM",
+  "text": "Salute!",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-3fece4a0-m",
+  "voice": "WM",
+  "text": "A più tardi.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-9b0d9bfc-m",
+  "voice": "WM",
+  "text": "A domani.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-87c821d1-m",
+  "voice": "WM",
+  "text": "Arrivederci.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-6b53b2be-m",
+  "voice": "WM",
+  "text": "Ci vediamo.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-2e0e59d7-m",
+  "voice": "WM",
+  "text": "Buona giornata.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-8a2a4c35-m",
+  "voice": "WM",
+  "text": "Buon Natale!",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-a713520d-m",
+  "voice": "WM",
+  "text": "Dio ti benedica.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-9f253efd-m",
+  "voice": "WM",
+  "text": "casa",
+  "kind": "word"
+ },
+ {
+  "id": "lv-2f35f8e6-m",
+  "voice": "WM",
+  "text": "acqua",
+  "kind": "word"
+ },
+ {
+  "id": "lv-b757d55d-m",
+  "voice": "WM",
+  "text": "grazie",
+  "kind": "word"
+ },
+ {
+  "id": "lv-59f54982-m",
+  "voice": "WM",
+  "text": "buono",
+  "kind": "word"
+ },
+ {
+  "id": "lv-91a645ad-m",
+  "voice": "WM",
+  "text": "notte",
+  "kind": "word"
+ },
+ {
+  "id": "lv-43a5df0f-m",
+  "voice": "WM",
+  "text": "libro",
+  "kind": "word"
+ },
+ {
+  "id": "lv-604841a8-m",
+  "voice": "WM",
+  "text": "amico",
+  "kind": "word"
+ },
+ {
+  "id": "lv-13aeb578-m",
+  "voice": "WM",
+  "text": "tempo",
+  "kind": "word"
+ },
+ {
+  "id": "lv-ef531df0-m",
+  "voice": "WM",
+  "text": "mondo",
+  "kind": "word"
+ },
+ {
+  "id": "lv-edc9e227-m",
+  "voice": "WM",
+  "text": "vita",
+  "kind": "word"
+ },
+ {
+  "id": "lv-92bf6602-m",
+  "voice": "WM",
+  "text": "poco",
+  "kind": "word"
+ },
+ {
+  "id": "lv-8927e5c1-m",
+  "voice": "WM",
+  "text": "sempre",
+  "kind": "word"
+ },
+ {
+  "id": "lv-8cc23a36-m",
+  "voice": "WM",
+  "text": "vedere",
+  "kind": "word"
+ },
+ {
+  "id": "lv-002e5197-m",
+  "voice": "WM",
+  "text": "sapere",
+  "kind": "word"
+ },
+ {
+  "id": "lv-6d4681ab-m",
+  "voice": "WM",
+  "text": "pane",
+  "kind": "word"
+ },
+ {
+  "id": "lv-b7bc03ce-m",
+  "voice": "WM",
+  "text": "gatto",
+  "kind": "word"
+ },
+ {
+  "id": "lv-771012e1-m",
+  "voice": "WM",
+  "text": "latte",
+  "kind": "word"
+ },
+ {
+  "id": "lv-acd2439a-m",
+  "voice": "WM",
+  "text": "perché",
+  "kind": "word"
+ },
+ {
+  "id": "lv-16b73d19-m",
+  "voice": "WM",
+  "text": "dove",
+  "kind": "word"
+ },
+ {
+  "id": "lv-6e0beb16-m",
+  "voice": "WM",
+  "text": "adesso",
+  "kind": "word"
+ },
+ {
+  "id": "lv-1e38646b-m",
+  "voice": "WM",
+  "text": "giorno",
+  "kind": "word"
+ },
+ {
+  "id": "lv-3def163d-m",
+  "voice": "WM",
+  "text": "uomo",
+  "kind": "word"
+ },
+ {
+  "id": "lv-41382353-m",
+  "voice": "WM",
+  "text": "donna",
+  "kind": "word"
+ },
+ {
+  "id": "lv-7f6e762e-m",
+  "voice": "WM",
+  "text": "parlare",
+  "kind": "word"
+ },
+ {
+  "id": "lv-b585a51b-m",
+  "voice": "WM",
+  "text": "mangiare",
+  "kind": "word"
+ },
+ {
+  "id": "lv-ec5b9178-m",
+  "voice": "WM",
+  "text": "volere",
+  "kind": "word"
+ },
+ {
+  "id": "lv-8e613c74-m",
+  "voice": "WM",
+  "text": "avere",
+  "kind": "word"
+ },
+ {
+  "id": "lv-059035d1-m",
+  "voice": "WM",
+  "text": "fare",
+  "kind": "word"
+ },
+ {
+  "id": "lv-1c1512d0-m",
+  "voice": "WM",
+  "text": "andare",
+  "kind": "word"
+ },
+ {
+  "id": "lv-169b4b96-m",
+  "voice": "WM",
+  "text": "molto",
+  "kind": "word"
+ },
+ {
+  "id": "lv-e6a2fab6-m",
+  "voice": "WM",
+  "text": "mai",
+  "kind": "word"
+ },
+ {
+  "id": "lv-e1e135c6-m",
+  "voice": "WM",
+  "text": "qui",
+  "kind": "word"
+ },
+ {
+  "id": "lv-6f817ad0-m",
+  "voice": "WM",
+  "text": "anche",
+  "kind": "word"
+ },
+ {
+  "id": "lv-642e245b-m",
+  "voice": "WM",
+  "text": "ma",
+  "kind": "word"
+ },
+ {
+  "id": "lv-81024247-m",
+  "voice": "WM",
+  "text": "oggi",
+  "kind": "word"
+ },
+ {
+  "id": "lv-e08243cb-m",
+  "voice": "WM",
+  "text": "domani",
+  "kind": "word"
+ },
+ {
+  "id": "lv-86f5bb00-m",
+  "voice": "WM",
+  "text": "cane",
+  "kind": "word"
+ },
+ {
+  "id": "lv-b5b1966b-m",
+  "voice": "WM",
+  "text": "asino",
+  "kind": "word"
+ },
+ {
+  "id": "lv-f0645f70-m",
+  "voice": "WM",
+  "text": "uscire",
+  "kind": "word"
+ },
+ {
+  "id": "lv-cc14640a-m",
+  "voice": "WM",
+  "text": "lungo",
+  "kind": "word"
+ },
+ {
+  "id": "lv-05bde4eb-m",
+  "voice": "WM",
+  "text": "incinta",
+  "kind": "word"
+ },
+ {
+  "id": "lv-6fa37145-m",
+  "voice": "WM",
+  "text": "vestiti",
+  "kind": "word"
+ },
+ {
+  "id": "lv-e0dde4ff-m",
+  "voice": "WM",
+  "text": "salire",
+  "kind": "word"
+ }
+]

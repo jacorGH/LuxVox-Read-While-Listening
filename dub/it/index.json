@@ -5,9 +5,39 @@
  "cast": "voices.json",
  "batches": [
   {
+   "file": "leone-topo.json",
+   "title": "Il leone e il topo · The Lion and the Mouse",
+   "lines": 23
+  },
+  {
+   "file": "lepre-tartaruga.json",
+   "title": "La lepre e la tartaruga · The Tortoise and the Hare",
+   "lines": 17
+  },
+  {
+   "file": "pinocchio-1.json",
+   "title": "Pinocchio · Capitolo I · Pinocchio · Chapter 1",
+   "lines": 39
+  },
+  {
    "file": "practice-it.json",
    "title": "Pratica · Practice words and phrases",
    "lines": 93
+  },
+  {
+   "file": "leone-topo-woman.json",
+   "title": "Il leone e il topo · The Lion and the Mouse · woman’s voice",
+   "lines": 23
+  },
+  {
+   "file": "lepre-tartaruga-woman.json",
+   "title": "La lepre e la tartaruga · The Tortoise and the Hare · woman’s voice",
+   "lines": 17
+  },
+  {
+   "file": "pinocchio-1-woman.json",
+   "title": "Pinocchio · Capitolo I · Pinocchio · Chapter 1 · woman’s voice",
+   "lines": 39
   },
   {
    "file": "practice-it-man.json",

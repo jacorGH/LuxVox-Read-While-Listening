@@ -1,0 +1,78 @@
+{
+ "note": "Voices for LuxVox in TTS Studio. provider picks the engine (Settings → Voice engine in TTS Studio overrides it). 'voice' is the OpenAI voice; 'voices' gives the Google voice for Gemini and Chirp; 'style' is the short direction Gemini uses; 'instructions' is the full direction OpenAI uses. Two voices: N, S (man) and W (woman) are the first set; NW, SW (woman) and WM (man) are the second, for LuxVox's Woman/Man setting.",
+ "provider": "google",
+ "cast": {
+  "N": {
+   "voice": "cedar",
+   "speed": 0.95,
+   "voices": {
+    "gemini": "Charon",
+    "google": "Charon"
+   },
+   "style": "A warm, clear storyteller reading aloud to someone learning Spanish; unhurried and natural, never sing-song.",
+   "instructions": "Voice Affect: A warm, clear storyteller reading aloud to someone learning Spanish.\nTone: Friendly and engaged, as if sharing a favorite story.\nPacing: Unhurried and even, a little slower than everyday conversation, with clean breaks between phrases; never drag.\nEmotion: Let the story's feeling come through naturally: suspense, humor, fear or joy, never overacted.\nDelivery: Neutral Latin American Spanish with crisp consonants and fully pronounced vowels; never swallow word endings. Give quoted speech a slightly different color from the narration."
+  },
+  "S": {
+   "voice": "verse",
+   "speed": 0.92,
+   "voices": {
+    "gemini": "Schedar",
+    "google": "Schedar"
+   },
+   "style": "A reverent, clear reader of Scripture; measured and unhurried, resting at commas.",
+   "instructions": "Voice Affect: A reader of Scripture before a gathering; resonant and assured.\nTone: Reverent but alive, never sing-song or droning.\nPacing: Measured and unhurried; rest at commas and between sentences, so a learner can follow every word.\nEmotion: Let the words carry their own weight: tender where they are tender, urgent where they are urgent.\nDelivery: Neutral Latin American Spanish, clear and well projected; read the old spellings of the Reina-Valera 1909 (such as \"á\" for \"a\") as modern Spanish."
+  },
+  "W": {
+   "voice": "marin",
+   "speed": 0.9,
+   "voices": {
+    "gemini": "Sulafat",
+    "google": "Kore"
+   },
+   "style": "Clear and natural, like a good dictionary recording for a learner.",
+   "instructions": "Voice Affect: A friendly Spanish teacher recording flashcards.\nTone: Clear, warm and natural.\nPacing: Unhurried, every syllable distinct, but never robotic or exaggerated.\nEmotion: Light and encouraging.\nDelivery: Neutral Latin American Spanish. Say the text once, exactly as written, with the natural intonation of its punctuation."
+  },
+  "NW": {
+   "voice": "marin",
+   "speed": 0.95,
+   "voices": {
+    "gemini": "Sulafat",
+    "google": "Sulafat"
+   },
+   "style": "A warm, clear storyteller reading aloud to someone learning Spanish; unhurried and natural, never sing-song.",
+   "instructions": "Voice Affect: A warm, clear storyteller reading aloud to someone learning Spanish.\nTone: Friendly and engaged, as if sharing a favorite story.\nPacing: Unhurried and even, a little slower than everyday conversation, with clean breaks between phrases; never drag.\nEmotion: Let the story's feeling come through naturally: suspense, humor, fear or joy, never overacted.\nDelivery: Neutral Latin American Spanish with crisp consonants and fully pronounced vowels; never swallow word endings. Give quoted speech a slightly different color from the narration."
+  },
+  "SW": {
+   "voice": "coral",
+   "speed": 0.92,
+   "voices": {
+    "gemini": "Vindemiatrix",
+    "google": "Vindemiatrix"
+   },
+   "style": "A reverent, clear reader of Scripture; measured and unhurried, resting at commas.",
+   "instructions": "Voice Affect: A reader of Scripture before a gathering; resonant and assured.\nTone: Reverent but alive, never sing-song or droning.\nPacing: Measured and unhurried; rest at commas and between sentences, so a learner can follow every word.\nEmotion: Let the words carry their own weight: tender where they are tender, urgent where they are urgent.\nDelivery: Neutral Latin American Spanish, clear and well projected; read the old spellings of the Reina-Valera 1909 (such as \"á\" for \"a\") as modern Spanish."
+  },
+  "WM": {
+   "voice": "ash",
+   "speed": 0.9,
+   "voices": {
+    "gemini": "Achird",
+    "google": "Achird"
+   },
+   "style": "Clear and natural, like a good dictionary recording for a learner.",
+   "instructions": "Voice Affect: A friendly Spanish teacher recording flashcards.\nTone: Clear, warm and natural.\nPacing: Unhurried, every syllable distinct, but never robotic or exaggerated.\nEmotion: Light and encouraging.\nDelivery: Neutral Latin American Spanish. Say the text once, exactly as written, with the natural intonation of its punctuation."
+  }
+ },
+ "kinds": {
+  "word": "This is a single word or a very short phrase on a learner's flashcard: say it once, clearly, as in a good dictionary recording.",
+  "phrase": "This is an everyday phrase for a learner: say it the way a friendly native speaker would in real life.",
+  "example": "This is an example sentence for a learner: clear and natural.",
+  "story": "",
+  "scripture": "This is a verse of Scripture from the Reina-Valera 1909."
+ },
+ "styles": {
+  "word": "Said once, clearly, like a dictionary recording.",
+  "phrase": "Natural everyday speech.",
+  "example": "Clear and natural."
+ }
+}

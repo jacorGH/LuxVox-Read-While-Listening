@@ -15,6 +15,8 @@ const DEFAULTS = {
   mixups: {},    // compare-deck item id -> when you last mixed it up (interference log)
   place: {},     // textId -> sentence index you were last reading
   lastRead: null,
+  sents: {},     // saved sentences (review cards): id -> { es, en, lang, text, card, added }
+  offline: {},   // textId -> when its recordings were saved for offline use
   settings: {
     goal: 10,          // minutes per day
     rate: 0.85,        // speech rate

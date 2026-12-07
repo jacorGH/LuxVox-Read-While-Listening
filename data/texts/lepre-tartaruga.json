@@ -1,0 +1,121 @@
+{
+ "id": "lepre-tartaruga",
+ "lang": "it",
+ "kind": "story",
+ "level": "A1",
+ "title": "La lepre e la tartaruga",
+ "titleEn": "The Tortoise and the Hare",
+ "source": "Retold in simple Italian from Aesop's Fables (public domain). The same story as La liebre y la tortuga.",
+ "paragraphs": [
+  [
+   {
+    "it": "La lepre è molto veloce. Corre tutto il giorno.",
+    "en": "The hare is very fast. She runs all day."
+   },
+   {
+    "it": "La tartaruga è molto lenta. Cammina piano.",
+    "en": "The tortoise is very slow. She walks slowly."
+   },
+   {
+    "it": "— Come sei lenta! — dice la lepre, e ride.",
+    "en": "\"How slow you are!\" says the hare, and she laughs."
+   }
+  ],
+  [
+   {
+    "it": "— Facciamo una gara — dice la tartaruga.",
+    "en": "\"Let's have a race,\" says the tortoise."
+   },
+   {
+    "it": "La lepre ride di nuovo. — Una gara? Io e te? Va bene!",
+    "en": "The hare laughs again. \"A race? You and me? All right!\""
+   },
+   {
+    "it": "Tutti gli animali vengono a vedere la gara.",
+    "en": "All the animals come to watch the race."
+   },
+   {
+    "it": "La volpe dice: — Uno, due, tre! Via!",
+    "en": "The fox says, \"One, two, three! Go!\""
+   }
+  ],
+  [
+   {
+    "it": "La lepre corre velocissima. In un momento, non vede più la tartaruga.",
+    "en": "The hare runs very fast. In a moment, she can't see the tortoise anymore."
+   },
+   {
+    "it": "— Ho tanto tempo — pensa. — Dormo un po'.",
+    "en": "\"I have plenty of time,\" she thinks. \"I'll sleep a little.\""
+   },
+   {
+    "it": "Si sdraia sotto un albero e dorme.",
+    "en": "She lies down under a tree and sleeps."
+   }
+  ],
+  [
+   {
+    "it": "La tartaruga cammina e cammina. Non si ferma mai.",
+    "en": "The tortoise walks and walks. She never stops."
+   },
+   {
+    "it": "Passa accanto alla lepre, che dorme.",
+    "en": "She passes by the hare, who is sleeping."
+   },
+   {
+    "it": "Alla fine, la lepre apre gli occhi. Oh, no!",
+    "en": "At last, the hare opens her eyes. Oh, no!"
+   },
+   {
+    "it": "Corre velocissima, ma è tardi.",
+    "en": "She runs very fast, but it's too late."
+   },
+   {
+    "it": "La tartaruga è già al traguardo. Vince la gara!",
+    "en": "The tortoise is already at the finish line. She wins the race!"
+   }
+  ],
+  [
+   {
+    "it": "Gli animali gridano: — Brava, tartaruga!",
+    "en": "The animals shout, \"Well done, tortoise!\""
+   },
+   {
+    "it": "Piano piano, senza fermarsi, si arriva lontano.",
+    "en": "Slowly, without stopping, you get far."
+   }
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "Perché la lepre dorme?",
+   "qEn": "Why does the hare sleep?",
+   "options": [
+    "Pensa di avere tanto tempo.",
+    "È malata.",
+    "È notte."
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Chi vince la gara?",
+   "qEn": "Who wins the race?",
+   "options": [
+    "La volpe.",
+    "La tartaruga.",
+    "La lepre."
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Qual è la lezione?",
+   "qEn": "What is the lesson?",
+   "options": [
+    "Il più veloce vince sempre.",
+    "Bisogna dormire tanto.",
+    "Piano piano, senza fermarsi, si arriva lontano."
+   ],
+   "answer": 2
+  }
+ ]
+}

@@ -39,7 +39,7 @@ for (const sec of library.sections) for (const item of sec.items) {
   const t = read(`data/texts/${item.id}.json`);
   const lang = t.lang || 'es';
   const bible = t.kind === 'bible' || !!t.verses;
-  const sentences = t.verses ? t.verses.map(v => v.es) : t.paragraphs.flat().map(s => s.es);
+  const sentences = t.verses ? t.verses.map(v => v[lang] ?? v.es) : t.paragraphs.flat().map(s => s[lang] ?? s.es);
   const title = item.title + (item.titleEn ? ` · ${item.titleEn}` : '');
   batch(lang, `${item.id}.json`, title, sentences.map(text => ({ text, voice: bible ? 'S' : 'N', kind: bible ? 'scripture' : 'story' })));
   reading.push([lang, `${item.id}-woman.json`, title + ' · woman’s voice', sentences.map(text => ({ text, voice: bible ? 'SW' : 'NW', kind: bible ? 'scripture' : 'story' }))]);

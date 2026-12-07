@@ -1,9 +1,17 @@
 // Loading library, texts and the glossary.
 
-export const WORD_RE = /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g;
-export const keyOf = w => w.toLowerCase();
+// Letters of Spanish and Italian (and other Western European languages). An Italian elision keeps its
+// apostrophe, so l'ascia reads as "l'" + "ascia" and c'era as "c'" + "era".
+export const WORD_RE = /[A-Za-zÀ-ÖØ-öø-ÿ]+(?:['’](?=[A-Za-zÀ-ÖØ-öø-ÿ]))?/g;
+export const keyOf = w => w.toLowerCase().replace('’', "'");
 
-let dict = null, library = null;
+// Your words are stored by their form; words of languages other than Spanish carry a prefix ("it:casa").
+export const wordKey = (k, lang = 'es') => (lang && lang !== 'es' ? lang + ':' + k : k);
+export const splitKey = key => { const m = /^([a-z]{2}):(.+)$/.exec(key); return m ? { lang: m[1], k: m[2] } : { lang: 'es', k: key }; };
+
+let library = null;
+const dicts = {};
+let dict = null;                 // the Spanish glossary (kept for code that only knows Spanish)
 const texts = {};
 
 async function getJSON(url) {
@@ -12,8 +20,10 @@ async function getJSON(url) {
   return r.json();
 }
 
-export async function loadDict() {
-  return dict || (dict = await getJSON('data/dict.json'));
+export async function loadDict(lang = 'es') {
+  if (!dicts[lang]) dicts[lang] = await getJSON(lang === 'es' ? 'data/dict.json' : `data/dict-${lang}.json`).catch(() => ({}));
+  if (lang === 'es') dict = dicts.es;
+  return dicts[lang];
 }
 
 export async function loadLibrary() {
@@ -21,7 +31,12 @@ export async function loadLibrary() {
 }
 
 export async function loadText(id) {
-  return texts[id] || (texts[id] = await getJSON(`data/texts/${id}.json`));
+  if (texts[id]) return texts[id];
+  const t = await getJSON(`data/texts/${id}.json`);
+  // texts in other languages keep their words under that language ("it"); the reader reads them as .es
+  const lang = t.lang || 'es';
+  if (lang !== 'es') for (const s of sentencesOf(t)) if (s.es == null && s[lang] != null) s.es = s[lang];
+  return (texts[id] = t);
 }
 
 // Stories use paragraphs of sentences; Bible chapters use verses.
@@ -52,8 +67,9 @@ export function formsOf(text) {
 
 // Look up a word: sentence override, then text override, then the shared dictionary.
 // Entry shape: [lemma, meaning, partOfSpeech, note?]
-export function lookup(k, text, sentence) {
-  const e = sentence?.gloss?.[k] || text?.gloss?.[k] || dict?.[k];
+export function lookup(key, text, sentence) {
+  const { lang: kl, k } = splitKey(key), lang = text?.lang || kl;
+  const e = sentence?.gloss?.[k] || text?.gloss?.[k] || dicts[lang]?.[k];
   if (!e) return null;
   return { lemma: e[0], en: e[1], pos: e[2], note: e[3] || '' };
 }

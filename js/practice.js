@@ -18,7 +18,7 @@ const loadPractice = async () => {
   return practiceData;
 };
 const LANG_NAMES = { es: '🇪🇸 Español', it: '🇮🇹 Italiano' };
-const REC_LANG = { es: 'es-MX', it: 'it-IT' };
+export const REC_LANG = { es: 'es-MX', it: 'it-IT' };
 
 const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const mastery = id => S().practice[id] || { c: 0, r: 0, w: 0 };
@@ -36,6 +36,7 @@ function record(id, ok) {
 function yourWordsDeck() {
   const items = [];
   for (const [k, w] of Object.entries(S().words)) {
+    if (/^[a-z]{2}:/.test(k)) continue;                 // words from other languages' texts
     const e = w.ctx?.g ? { en: w.ctx.g[1], pos: w.ctx.g[2] } : lookup(k);
     const en = e?.en || S().custom[k];
     if (!en || e?.pos === 'name') continue;
@@ -53,7 +54,7 @@ const MODES = [
 ];
 
 /* ---------- pronunciation helpers ---------- */
-const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+export const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 const DIGITS = { 0: 'cero', 1: 'uno', 2: 'dos', 3: 'tres', 4: 'cuatro', 5: 'cinco', 6: 'seis', 7: 'siete', 8: 'ocho', 9: 'nueve', 10: 'diez' };
 const normSay = s => norm(String(s).replace(/\d+/g, d => DIGITS[d] || d));
 function lev(a, b) {
@@ -64,7 +65,7 @@ function lev(a, b) {
   return d[m][n];
 }
 // Compare what the recognizer heard with the target. Returns { score 0..1, words: [{ w, ok }] }
-function compare(target, heard) {
+export function compare(target, heard) {
   const tw = normSay(target).split(' ').filter(Boolean), hw = normSay(heard).split(' ').filter(Boolean);
   const used = new Set();
   const words = target.split(/\s+/).map((orig, i) => {

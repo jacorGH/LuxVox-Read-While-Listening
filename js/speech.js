@@ -60,6 +60,11 @@ function recordedId(lang, text) {
   return '';
 }
 export const hasRecording = (lang, text) => !!recordedId(lang, text);
+// The address of the recording that would play for this text ('' if none), for the audiobook and offline saving
+export const recordingUrl = (lang, text) => { const id = recordedId(lang, text); return id ? urlOf(lang, id) : ''; };
+// Both possible addresses for a text, preferred voice first (for saving a text for offline use)
+export const recordingUrls = (lang, text) => idsFor(String(text).trim()).map(id => urlOf(lang, id));
+export const voicePref = () => rec.pref;
 export const anyRecorded = lang => !!rec.any[lang];
 // For Settings: does the site have recordings at all? Checks a few lines that are always recorded first.
 export async function recordingStatus(samples) {
@@ -85,8 +90,9 @@ async function probeIds(lang, ids) {
     return ok;
   };
   if (!todo.length) return;
+  // (offline, the answers come from the phone itself, so every line is checked)
   const first = await Promise.all(todo.slice(0, 2).map(head));
-  if (!first.some(Boolean)) return;
+  if (!first.some(Boolean) && navigator.onLine !== false) return;
   let i = 2;
   const worker = async () => { while (i < todo.length) await head(todo[i++]); };
   await Promise.all(Array.from({ length: 6 }, worker));

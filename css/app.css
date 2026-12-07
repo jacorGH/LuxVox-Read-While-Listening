@@ -429,3 +429,23 @@ body[data-lang="it"] { --accent: #17734a; --accent-ink: #fff; --play-bg: rgba(23
 /* recorded voice (TTS Studio) */
 .rec-chip{font-size:15px;line-height:1;padding:6px 8px;border-radius:999px;background:color-mix(in srgb,var(--gold) 22%,transparent)}
 .rec-chip[hidden]{display:none}
+
+/* audiobook, offline, shadowing, saved sentences */
+.rec-chip.book{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.offline-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;font-size:14px;color:var(--muted)}
+.offline-row .chip{font-size:13px}
+.wc-links2{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:8px}
+.shadow-panel{position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:40;max-width:620px;margin:0 auto;padding:12px 14px 14px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.sh-top{display:flex;align-items:center;gap:8px;font-size:14px}
+.sh-top b{white-space:nowrap}.sh-count{color:var(--muted);flex:1}
+.sh-top .chip{font-size:12.5px;padding:5px 9px}.sh-top .chip.on{background:var(--accent);color:var(--accent-ink,#fff)}
+.sh-es{font-family:var(--serif,Georgia,serif);font-size:21px;line-height:1.4;margin:10px 0 4px}
+.sh-en{color:var(--muted);font-size:15px;margin-bottom:4px}
+.sh-result{min-height:44px;font-size:15px;margin:6px 0}
+.sh-result .good{color:var(--good,#2e8b57)}.sh-result .bad{color:var(--bad,#c0392b)}
+.sh-controls{display:flex;align-items:center;justify-content:center;gap:14px}
+.mic.small{width:56px;height:56px}
+.rv-sent{font-family:var(--serif,Georgia,serif);font-size:21px;line-height:1.45;text-align:center;margin:10px 0 0}
+.rv-card .big-play{margin:8px auto 4px}
+.wr-sent{font-weight:500;font-size:16px;white-space:normal}
+.sh-result .sp-words{font-size:17px;text-align:left;font-weight:600;line-height:1.4}

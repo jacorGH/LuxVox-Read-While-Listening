@@ -13,6 +13,11 @@ It's plain HTML, CSS and JavaScript with no build step, made to run on GitHub Pa
 - **Listen** reads the text aloud with your phone's Spanish voice, highlighting each sentence and word. Tap a sentence while it's playing to jump there.
 - **English**: long-press any sentence (on a word or between words) to show its English line. The EN button at the top switches between off, tap, and always on.
 - **Free recordings** 🎧: texts can list public-domain LibriVox audiobooks in Spanish and English, streamed from archive.org.
+- **Audiobook** 🎧: when a text is recorded in TTS Studio, Listen plays it as one track that keeps going with the screen locked, with play, pause and skip on the lock screen. Sentences and words still light up and the page follows along.
+- **Shadowing** 🗣️: hear each sentence, say it straight back, and see which words came through. Auto mode runs hear → say → next on its own.
+- **Save sentences**: tap a word, then ＋ Save sentence (or ＋ Save while shadowing). Saved sentences come up in Review as listening cards and are listed under Words → Sentences.
+- **Offline audio**: save a text's recordings from the top of the text, or everything in Settings → Offline audio. Saved audio plays with no signal.
+- **Italian shelf** 🇮🇹: two fables you know from Spanish, retold in simple Italian, and Pinocchio chapter 1 in Collodi's original, each with an Italian glossary. It shows once Italian is your main or second language.
 - **Review** uses FSRS spaced repetition (Again / Hard / Good / Easy).
 - **Daily goal**: a minutes ring, a streak, and counts of known words.
 - **Finish** a text to mark any words you didn't tap as known.
