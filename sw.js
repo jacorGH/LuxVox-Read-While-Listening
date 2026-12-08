@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION whenever you push changes so phones pick them up.
-const VERSION = 'luxvox-v0.14.0';
+const VERSION = 'luxvox-v0.14.1';
 const AUDIO = 'luxvox-audio';   // recordings saved for offline use; kept across updates
 const CORE = [
   './',

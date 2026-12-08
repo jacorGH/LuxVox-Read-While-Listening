@@ -27,7 +27,7 @@ function hearOnce(lang, target, onWords, onStart) {
       const all = Array.from(e.results), text = all.map(r => r[0].transcript).join(' ').trim(), last = all[all.length - 1];
       alts = [text, ...Array.from(last).slice(1).map(a => (all.length > 1 ? all.slice(0, -1).map(r => r[0].transcript).join(' ') + ' ' : '') + a.transcript)];
       onWords && onWords(text);
-      if (last.isFinal || compare(target, text).score >= 0.95) return finish();
+      if (last.isFinal || compare(target, text, lang).score >= 0.95) return finish();
       clearTimeout(silence); silence = setTimeout(() => finish(), 1500);   // iPhone may never mark it final
     };
     rec.onerror = e => { if (e.error === 'no-speech' || e.error === 'aborted') finish(); else finish(e.error); };

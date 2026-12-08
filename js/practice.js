@@ -62,13 +62,55 @@ const MODES = [
 
 /* ---------- pronunciation helpers ---------- */
 export const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-const DIGITS = {
-  es: { 0: 'cero', 1: 'uno', 2: 'dos', 3: 'tres', 4: 'cuatro', 5: 'cinco', 6: 'seis', 7: 'siete', 8: 'ocho', 9: 'nueve', 10: 'diez' },
-  it: { 0: 'zero', 1: 'uno', 2: 'due', 3: 'tre', 4: 'quattro', 5: 'cinque', 6: 'sei', 7: 'sette', 8: 'otto', 9: 'nove', 10: 'dieci' },
-  en: { 0: 'zero', 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten' }
+// Numbers, written out the way you'd say them. The recognizer writes what it hears as digits ("123" for
+// "uno, dos, tres", "20" for "veinte"), so a heard number is tried both as one number and digit by digit.
+const NUM = {
+  es: { ones: ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce', 'trece', 'catorce', 'quince', 'dieciséis', 'diecisiete', 'dieciocho', 'diecinueve', 'veinte', 'veintiuno', 'veintidós', 'veintitrés', 'veinticuatro', 'veinticinco', 'veintiséis', 'veintisiete', 'veintiocho', 'veintinueve'],
+        tens: ['', '', '', 'treinta', 'cuarenta', 'cincuenta', 'sesenta', 'setenta', 'ochenta', 'noventa'], and: ' y ',
+        hund: ['', 'ciento', 'doscientos', 'trescientos', 'cuatrocientos', 'quinientos', 'seiscientos', 'setecientos', 'ochocientos', 'novecientos'], hundred: 'cien', thousand: 'mil' },
+  it: { ones: ['zero', 'uno', 'due', 'tre', 'quattro', 'cinque', 'sei', 'sette', 'otto', 'nove', 'dieci', 'undici', 'dodici', 'tredici', 'quattordici', 'quindici', 'sedici', 'diciassette', 'diciotto', 'diciannove'],
+        tens: ['', '', 'venti', 'trenta', 'quaranta', 'cinquanta', 'sessanta', 'settanta', 'ottanta', 'novanta'], and: '',
+        hund: ['', 'cento', 'duecento', 'trecento', 'quattrocento', 'cinquecento', 'seicento', 'settecento', 'ottocento', 'novecento'], hundred: 'cento', thousand: 'mille' },
+  en: { ones: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'],
+        tens: ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'], and: ' ',
+        hund: ['', 'one hundred', 'two hundred', 'three hundred', 'four hundred', 'five hundred', 'six hundred', 'seven hundred', 'eight hundred', 'nine hundred'], hundred: 'one hundred', thousand: 'thousand' }
 };
+function numWords(n, lang) {
+  const L = NUM[lang] || NUM.es;
+  if (n < L.ones.length) return L.ones[n];
+  if (n < 100) return L.tens[Math.floor(n / 10)] + (n % 10 ? L.and + L.ones[n % 10] : '');
+  if (n < 1000) return n === 100 ? L.hundred : L.hund[Math.floor(n / 100)] + (n % 100 ? ' ' + numWords(n % 100, lang) : '');
+  if (n < 10000) return (n < 2000 && lang !== 'en' ? L.thousand : numWords(Math.floor(n / 1000), lang) + ' ' + L.thousand) + (n % 1000 ? ' ' + numWords(n % 1000, lang) : '');
+  return String(n).split('').map(d => L.ones[d]).join(' ');
+}
+const spellNums = (s, lang, byDigit) => String(s).replace(/\d+/g, d => ' ' + (byDigit ? d.split('').map(x => numWords(+x, lang)).join(' ') : numWords(+d, lang)) + ' ');
 // (English: "I'm" and "Im" count the same; the recognizer may write either)
-const normSay = (s, lang = 'es') => norm(String(s).replace(/\d+/g, d => DIGITS[lang]?.[d] || d));
+const normSay = (s, lang = 'es', byDigit = false) => norm(spellNums(s, lang, byDigit));
+
+// Words that sound the same count as the same word: the recognizer can only write what it heard, and "vez" and
+// "ves" (or "to" and "two") sound alike. Spanish is spelled the way it sounds, give or take a few letters, so
+// those letters are folded together (Latin American: z, ce and ci sound like s; b and v alike; h is silent;
+// ll and y alike). English needs a list.
+function soundEs(w) {
+  return w.replace(/ch/g, 'X').replace(/h/g, '').replace(/qu/g, 'k').replace(/c([ei])/g, 's$1').replace(/c/g, 'k')
+    .replace(/z/g, 's').replace(/gu([ei])/g, 'g$1').replace(/g([ei])/g, 'j$1').replace(/v/g, 'b').replace(/w/g, 'u')
+    .replace(/ll/g, 'y').replace(/y$/g, 'i').replace(/^y$/, 'i').replace(/x/g, 'ks').replace(/([^r])\1/g, '$1');
+}
+const SAME_EN = [
+  'to too two', 'for four fore', 'there their theyre', 'your youre', 'its its', 'no know', 'right write rite', 'here hear',
+  'by buy bye', 'one won', 'see sea', 'eight ate', 'i eye', 'be bee', 'new knew', 'hour our', 'wait weight', 'week weak',
+  'meet meat', 'whole hole', 'son sun', 'would wood', 'which witch', 'whether weather', 'flour flower', 'peace piece',
+  'red read', 'threw through', 'were whirr', 'ok okay', 'mr mister', 'dr doctor', 'mrs missus', 'whose whos', 'dear deer',
+  'tail tale', 'night knight', 'not knot', 'some sum', 'made maid', 'mail male', 'pair pear', 'plain plane', 'role roll',
+  'sale sail', 'scene seen', 'steal steel', 'tea tee', 'way weigh', 'wear where', 'tide tied', 'allowed aloud', 'blew blue'
+];
+const SAME_EN_MAP = new Map(); SAME_EN.forEach((g, i) => g.split(' ').forEach(w => SAME_EN_MAP.set(w, i)));
+function sound(w, lang) {
+  if (lang === 'es') return soundEs(w);
+  if (lang === 'en') return SAME_EN_MAP.has(w) ? '#' + SAME_EN_MAP.get(w) : w;
+  if (lang === 'it') return w.replace(/^h/, '').replace(/([^r])\1/g, '$1');
+  return w;
+}
 function lev(a, b) {
   const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
   for (let j = 1; j <= n; j++) d[0][j] = j;
@@ -77,24 +119,42 @@ function lev(a, b) {
   return d[m][n];
 }
 // Compare what the recognizer heard with the target. Returns { score 0..1, words: [{ w, ok }] }
+// The heard words are matched in order, so a word said twice or a repeated "y" lines up with the right one.
 export function compare(target, heard, lang = 'es') {
-  const tw = normSay(target, lang).split(' ').filter(Boolean), hw = normSay(heard, lang).split(' ').filter(Boolean);
-  const used = new Set();
-  const words = target.split(/\s+/).map((orig, i) => {
-    const t = tw[i] || '';
-    let best = -1, bestSim = 0, bestDist = 99;
-    hw.forEach((h, j) => {
-      if (used.has(j)) return;
-      const dist = lev(t, h), sim = 1 - dist / Math.max(t.length, h.length, 1);
-      if (sim > bestSim) { bestSim = sim; best = j; bestDist = dist; }
-    });
-    // recognizers return real words, so a different word usually means it heard something else
-    // (hambre vs hombre). Only long words get one letter of slack.
-    const ok = bestDist === 0 || (t.length >= 8 && bestDist <= 1);
-    if (ok) used.add(best);
-    return { w: orig, ok, sim: bestSim };
+  const a = compareOnce(target, normSay(heard, lang), lang);
+  if (!/\d/.test(heard)) return a;
+  const b = compareOnce(target, normSay(heard, lang, true), lang);   // "123" as "one two three"
+  return b.score > a.score ? b : a;
+}
+function compareOnce(target, heardNorm, lang) {
+  // each written word of the target, with the word(s) it is when said ("3" is "tres"; "—" is nothing)
+  const toks = String(target).split(/\s+/).filter(Boolean).map(w => ({ w, said: normSay(w, lang).split(' ').filter(Boolean) }));
+  const hw = heardNorm.split(' ').filter(Boolean), hs = hw.map(x => sound(x, lang));
+  let from = 0, said = 0, got = 0;
+  const words = toks.map(tok => {
+    if (!tok.said.length) return { w: tok.w, ok: true, sim: 1, skip: true };   // a dash or other mark: nothing to say
+    let okAll = true, simSum = 0;
+    for (const t of tok.said) {
+      said++;
+      const ts = sound(t, lang);
+      let best = -1, bestSim = 0, bestOk = false;
+      // look a few words ahead of where we are, so an extra or missing word doesn't throw off the rest
+      for (let j = from; j < Math.min(hw.length, from + 4); j++) {
+        const h = hw[j], dist = lev(t, h);
+        // recognizers return real words, so a different word usually means it heard something else
+        // (hambre vs hombre), unless the two sound the same. Long words get one letter of slack.
+        const ok = dist === 0 || hs[j] === ts || (t.length >= 8 && dist <= 1);
+        const sim = ok ? 1 : 1 - dist / Math.max(t.length, h.length, 1);
+        if (ok) { best = j; bestSim = 1; bestOk = true; break; }
+        if (sim > bestSim) { bestSim = sim; best = j; }
+      }
+      if (bestOk) { from = best + 1; got++; }
+      okAll = okAll && bestOk; simSum += bestSim;
+    }
+    return { w: tok.w, ok: okAll, sim: simSum / tok.said.length };
   });
-  const score = words.reduce((a, w) => a + (w.ok ? 1 : w.sim * 0.5), 0) / Math.max(words.length, 1);
+  const counted = words.filter(w => !w.skip);
+  const score = counted.reduce((a, w) => a + (w.ok ? 1 : w.sim * 0.5), 0) / Math.max(counted.length, 1);
   return { score, words };
 }
 

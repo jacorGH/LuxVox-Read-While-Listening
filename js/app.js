@@ -14,7 +14,7 @@ import { LANGS, plan, foundation, tip, mainLang, secondLang, langName, learnsEng
 import { t, tn, uiLang } from './i18n.js';
 import { loadDict, loadLibrary, loadText, sentencesOf, tokenize, formsOf, lookup, wordKey, splitKey } from './data.js';
 
-const VERSION = '0.14.0';
+const VERSION = '0.14.1';
 
 /* ---------- tiny DOM helpers ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
