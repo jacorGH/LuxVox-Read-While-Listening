@@ -44,7 +44,8 @@
      "kind": "story",
      "by": "Edgar Allan Poe"
     }
-   ]
+   ],
+   "lang": "es"
   },
   {
    "title": "Sherlock Holmes",
@@ -86,7 +87,8 @@
      "by": "Arthur Conan Doyle",
      "audio": true
     }
-   ]
+   ],
+   "lang": "es"
   },
   {
    "title": "Bible",
@@ -110,7 +112,8 @@
      "by": "Reina-Valera 1909 · KJV",
      "audio": true
     }
-   ]
+   ],
+   "lang": "es"
   },
   {
    "title": "Italiano",
@@ -141,6 +144,124 @@
      "level": "B2",
      "kind": "story",
      "by": "Carlo Collodi",
+     "audio": true
+    }
+   ]
+  },
+  {
+   "title": "Cuentos",
+   "flag": "🇺🇸",
+   "lang": "en",
+   "subtitle": "Fábulas y cuentos clásicos contados en inglés sencillo",
+   "items": [
+    {
+     "id": "leon-raton@en",
+     "title": "The Lion and the Mouse",
+     "titleEn": "El león y el ratón",
+     "level": "A1",
+     "kind": "story",
+     "by": "Aesop"
+    },
+    {
+     "id": "liebre-tortuga@en",
+     "title": "The Tortoise and the Hare",
+     "titleEn": "La liebre y la tortuga",
+     "level": "A1",
+     "kind": "story",
+     "by": "Aesop"
+    },
+    {
+     "id": "pastorcito-mentiroso@en",
+     "title": "The Boy Who Cried Wolf",
+     "titleEn": "El pastorcito mentiroso",
+     "level": "A1",
+     "kind": "story",
+     "by": "Aesop"
+    },
+    {
+     "id": "zapatero-duendes@en",
+     "title": "The Elves and the Shoemaker",
+     "titleEn": "El zapatero y los duendes",
+     "level": "A2",
+     "kind": "story",
+     "by": "Brothers Grimm"
+    },
+    {
+     "id": "corazon-delator@en",
+     "title": "The Tell-Tale Heart",
+     "titleEn": "El corazón delator",
+     "level": "A2",
+     "kind": "story",
+     "by": "Edgar Allan Poe"
+    }
+   ]
+  },
+  {
+   "title": "Sherlock Holmes",
+   "flag": "🇺🇸",
+   "lang": "en",
+   "subtitle": "Cuatro casos contados en inglés sencillo, con audiolibros gratis de los originales",
+   "items": [
+    {
+     "id": "liga-pelirrojos@en",
+     "title": "The Red-Headed League",
+     "titleEn": "La liga de los pelirrojos",
+     "level": "A2",
+     "kind": "story",
+     "by": "Arthur Conan Doyle",
+     "audio": true
+    },
+    {
+     "id": "escandalo-bohemia@en",
+     "title": "A Scandal in Bohemia",
+     "titleEn": "Un escándalo en Bohemia",
+     "level": "A2",
+     "kind": "story",
+     "by": "Arthur Conan Doyle",
+     "audio": true
+    },
+    {
+     "id": "carbunclo-azul@en",
+     "title": "The Blue Carbuncle",
+     "titleEn": "El carbunclo azul",
+     "level": "A2",
+     "kind": "story",
+     "by": "Arthur Conan Doyle",
+     "audio": true
+    },
+    {
+     "id": "banda-lunares@en",
+     "title": "The Speckled Band",
+     "titleEn": "La banda de lunares",
+     "level": "B1",
+     "kind": "story",
+     "by": "Arthur Conan Doyle",
+     "audio": true
+    }
+   ]
+  },
+  {
+   "title": "La Biblia",
+   "flag": "🇺🇸",
+   "lang": "en",
+   "subtitle": "King James Version (inglés antiguo), con la Reina-Valera 1909",
+   "items": [
+    {
+     "id": "marcos-1@en",
+     "title": "Mark 1",
+     "titleEn": "Marcos 1",
+     "level": "B2",
+     "kind": "bible",
+     "by": "KJV · Reina-Valera 1909",
+     "audio": true
+    },
+    {
+     "id": "juan-1@en",
+     "title": "John 1",
+     "titleEn": "Juan 1",
+     "level": "B2",
+     "kind": "bible",
+     "by": "KJV · Reina-Valera 1909",
      "audio": true
     }
    ]

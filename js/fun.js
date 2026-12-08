@@ -1,6 +1,8 @@
 // Little joys: confetti, sound effects, badges, weekly activity.
 import * as store from './store.js';
 import { S, settings, save } from './store.js';
+import { t } from './i18n.js';
+import { mainLang, learnsEnglish } from './langs.js';
 
 /* ---------- confetti (canvas, no library) ---------- */
 export function confetti(amount = 120) {
@@ -70,7 +72,7 @@ export function sfx(kind) {
 const totalReviews = () => Object.values(S().days).reduce((a, d) => a + (d.reviews || 0), 0);
 const goalDays = () => { const g = settings().goal * 60; return Object.values(S().days).filter(d => d.sec >= g).length; };
 const finishedCount = re => Object.keys(S().finished).filter(id => !re || re.test(id)).length;
-const SHERLOCK = /^(liga-pelirrojos|escandalo-bohemia|carbunclo-azul|banda-lunares)$/;
+const SHERLOCK = /^(liga-pelirrojos|escandalo-bohemia|carbunclo-azul|banda-lunares)(@en)?$/;
 const BIBLE = /^(marcos|juan)-/;
 
 export const BADGES = [
@@ -90,7 +92,7 @@ export const BADGES = [
   { id: 'sherlock-4', icon: '🎩', name: 'Elemental', desc: 'Solve all four Sherlock cases', test: () => finishedCount(SHERLOCK) >= 4 },
   { id: 'practice-1', icon: '🎲', name: '¡A practicar!', desc: 'Finish a practice round', test: () => (S().practiceRounds || 0) >= 1 },
   { id: 'master-50', icon: '🥇', name: 'Maestro', desc: 'Master 50 practice words or phrases', test: () => Object.values(S().practice || {}).filter(m => m.c >= 3).length >= 50 },
-  { id: 'phrases-all', icon: '🗣️', name: 'Conversador', desc: 'Master all 50 essential phrases', test: () => Object.entries(S().practice || {}).filter(([k, m]) => /^p\d+$/.test(k) && m.c >= 3).length >= 50 },
+  { id: 'phrases-all', icon: '🗣️', name: 'Conversador', desc: 'Master all 50 essential phrases', test: () => Object.entries(S().practice || {}).filter(([k, m]) => /^(en-)?p\d+$/.test(k) && m.c >= 3).length >= 50 },
   { id: 'quiz-perfect', icon: '🧩', name: 'Comprensión', desc: 'Get a story quiz 100% right', test: () => Object.values(S().quizzes || {}).some(v => v >= 1) },
   { id: 'two-langs', icon: '🌍', name: 'Dos idiomas', desc: 'Hit your main and second language targets in one day', test: () => {
       const st = settings(); if (!st.second) return false;
@@ -101,10 +103,19 @@ export const BADGES = [
   { id: 'reviews-500', icon: '💎', name: 'Constante', desc: 'Do 500 reviews', test: () => totalReviews() >= 500 }
 ];
 
+// Badge names are in the language you're learning: Spanish for English speakers, English for Spanish speakers
+const NAME_EN = {
+  'first-learn': 'First word', 'known-25': 'Twenty-five', 'known-100': 'A hundred words', 'known-250': 'Reader', 'known-500': 'Wise owl',
+  'known-1000': 'A thousand words', 'goal-1': 'Goal!', 'streak-3': 'On a roll', 'streak-7': 'One week', 'streak-30': 'One month',
+  'finish-1': 'The End', 'bible-1': 'The Word', 'sherlock-1': 'Detective', 'sherlock-4': 'Elementary', 'practice-1': "Let's practice!",
+  'master-50': 'Master', 'phrases-all': 'Chatterbox', 'quiz-perfect': 'Got it!', 'two-langs': 'Two languages', 'reviews-50': 'Review', 'reviews-500': 'Steady'
+};
+export const badgeName = b => (learnsEnglish() ? NAME_EN[b.id] || b.name : b.name);
+
 // Award any newly earned badges. Returns the list of new ones.
 export function checkBadges(announce) {
   const got = S().badges || (S().badges = {});
-  const c = { ...store.counts(), streak: store.streak() };
+  const c = { ...store.counts(mainLang()), streak: store.streak() };
   const fresh = BADGES.filter(b => !got[b.id] && b.test(c));
   if (!fresh.length) return [];
   fresh.forEach(b => { got[b.id] = Date.now(); });
@@ -112,20 +123,21 @@ export function checkBadges(announce) {
   if (announce) {
     setTimeout(() => {
       confetti(90); sfx('win');
-      announce(fresh.length === 1 ? `${fresh[0].icon} New badge: ${fresh[0].name}` : `🏅 ${fresh.length} new badges!`);
+      announce(fresh.length === 1 ? `${fresh[0].icon} ${t('New badge:')} ${badgeName(fresh[0])}` : t('🏅 {n} new badges!', { n: fresh.length }));
     }, 350);
   }
   return fresh;
 }
 
 /* ---------- last 7 days ---------- */
-const DAYS_ES = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const DAYS_ES = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], DAYS_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 export function lastWeek() {
   const out = [];
   for (let i = 6; i >= 0; i--) {
     const d = new Date(); d.setDate(d.getDate() - i);
     const rec = S().days[store.todayKey(d)];
-    out.push({ label: i === 0 ? 'hoy' : DAYS_ES[d.getDay()], min: Math.floor((rec?.sec || 0) / 60), today: i === 0 });
+    const en = mainLang() === 'en';   // day names in the language you're learning
+    out.push({ label: i === 0 ? (en ? 'today' : 'hoy') : (en ? DAYS_EN : DAYS_ES)[d.getDay()], min: Math.floor((rec?.sec || 0) / 60), today: i === 0 });
   }
   return out;
 }

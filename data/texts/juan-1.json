@@ -1,286 +1,287 @@
 {
-  "id": "juan-1",
-  "kind": "bible",
-  "level": "B1",
-  "title": "Juan 1",
-  "titleEn": "John 1",
-  "versionEs": "Reina-Valera 1909",
-  "versionEn": "King James Version",
-  "source": "Reina-Valera 1909 and King James Version (both public domain). The 1909 text uses old spellings like á, fué, dió and vió (today: a, fue, dio, vio).",
-  "recordings": {
-    "note": "Free LibriVox recordings. Each starts with a short LibriVox introduction. The Spanish track reads John 1 (about 7 minutes); the English track reads John 1–4, so chapter 1 is the first few minutes.",
-    "items": [
-      {
-        "lang": "es",
-        "label": "Español · Juan 1 (Reina-Valera)",
-        "by": "arturo",
-        "url": "https://archive.org/download/san_juan_0808_librivox/sanjuan_01_reina-valera_64kb.mp3",
-        "page": "https://librivox.org/el-evangelio-segun-san-juan-version-reina-valera"
-      },
-      {
-        "lang": "en",
-        "label": "English · John 1–4 (KJV)",
-        "by": "Michael Packard",
-        "url": "https://archive.org/download/biblent04_john_kjv_librivox/gospeljohn_1_kjv_64kb.mp3",
-        "page": "https://librivox.org/john-by-king-james-version/"
-      }
-    ]
-  },
-  "verses": [
-    {
-      "n": 1,
-      "es": "En el principio era el Verbo, y el Verbo era con Dios, y el Verbo era Dios.",
-      "en": "In the beginning was the Word, and the Word was with God, and the Word was God."
-    },
-    {
-      "n": 2,
-      "es": "Este era en el principio con Dios.",
-      "en": "The same was in the beginning with God."
-    },
-    {
-      "n": 3,
-      "es": "Todas las cosas por él fueron hechas; y sin él nada de lo que es hecho, fué hecho.",
-      "en": "All things were made by him; and without him was not any thing made that was made."
-    },
-    {
-      "n": 4,
-      "es": "En él estaba la vida, y la vida era la luz de los hombres.",
-      "en": "In him was life; and the life was the light of men."
-    },
-    {
-      "n": 5,
-      "es": "Y la luz en las tinieblas resplandece; mas las tinieblas no la comprendieron.",
-      "en": "And the light shineth in darkness; and the darkness comprehended it not."
-    },
-    {
-      "n": 6,
-      "es": "Fué un hombre enviado de Dios, el cual se llamaba Juan.",
-      "en": "There was a man sent from God, whose name was John."
-    },
-    {
-      "n": 7,
-      "es": "Este vino por testimonio, para que diese testimonio de la luz, para que todos creyesen por él.",
-      "en": "The same came for a witness, to bear witness of the Light, that all men through him might believe."
-    },
-    {
-      "n": 8,
-      "es": "No era él la luz, sino para que diese testimonio de la luz.",
-      "en": "He was not that Light, but was sent to bear witness of that Light."
-    },
-    {
-      "n": 9,
-      "es": "Aquél era la luz verdadera, que alumbra á todo hombre que viene á este mundo.",
-      "en": "That was the true Light, which lighteth every man that cometh into the world."
-    },
-    {
-      "n": 10,
-      "es": "En el mundo estaba, y el mundo fué hecho por él; y el mundo no le conoció.",
-      "en": "He was in the world, and the world was made by him, and the world knew him not."
-    },
-    {
-      "n": 11,
-      "es": "A lo suyo vino, y los suyos no le recibieron.",
-      "en": "He came unto his own, and his own received him not."
-    },
-    {
-      "n": 12,
-      "es": "Mas á todos los que le recibieron, dióles potestad de ser hechos hijos de Dios, á los que creen en su nombre:",
-      "en": "But as many as received him, to them gave he power to become the sons of God, even to them that believe on his name:"
-    },
-    {
-      "n": 13,
-      "es": "Los cuales no son engendrados de sangre, ni de voluntad de carne, ni de voluntad de varón, mas de Dios.",
-      "en": "Which were born, not of blood, nor of the will of the flesh, nor of the will of man, but of God."
-    },
-    {
-      "n": 14,
-      "es": "Y aquel Verbo fué hecho carne, y habitó entre nosotros (y vimos su gloria, gloria como del unigénito del Padre), lleno de gracia y de verdad.",
-      "en": "And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth."
-    },
-    {
-      "n": 15,
-      "es": "Juan dió testimonio de él, y clamó diciendo: Este es del que yo decía: El que viene tras mí, es antes de mí: porque es primero que yo.",
-      "en": "John bare witness of him, and cried, saying, This was he of whom I spake, He that cometh after me is preferred before me: for he was before me."
-    },
-    {
-      "n": 16,
-      "es": "Porque de su plenitud tomamos todos, y gracia por gracia.",
-      "en": "And of his fulness have all we received, and grace for grace."
-    },
-    {
-      "n": 17,
-      "es": "Porque la ley por Moisés fué dada: mas la gracia y la verdad por Jesucristo fué hecha.",
-      "en": "For the law was given by Moses, but grace and truth came by Jesus Christ."
-    },
-    {
-      "n": 18,
-      "es": "A Dios nadie le vió jamás: el unigénito Hijo, que está en el seno del Padre, él le declaró.",
-      "en": "No man hath seen God at any time; the only begotten Son, which is in the bosom of the Father, he hath declared him."
-    },
-    {
-      "n": 19,
-      "es": "Y éste es el testimonio de Juan, cuando los Judíos enviaron de Jerusalem sacerdotes y Levitas, que le preguntasen: ¿Tú, quién eres?",
-      "en": "And this is the record of John, when the Jews sent priests and Levites from Jerusalem to ask him, Who art thou?"
-    },
-    {
-      "n": 20,
-      "es": "Y confesó, y no negó; mas declaró: No soy yo el Cristo.",
-      "en": "And he confessed, and denied not; but confessed, I am not the Christ."
-    },
-    {
-      "n": 21,
-      "es": "Y le preguntaron: ¿Qué pues? ¿Eres tú Elías? Dijo: No soy. ¿Eres tú el profeta? Y respondió: No.",
-      "en": "And they asked him, What then? Art thou Elias? And he saith, I am not. Art thou that prophet? And he answered, No."
-    },
-    {
-      "n": 22,
-      "es": "Dijéronle: ¿Pues quién eres? para que demos respuesta á los que nos enviaron. ¿Qué dices de ti mismo?",
-      "en": "Then said they unto him, Who art thou? that we may give an answer to them that sent us. What sayest thou of thyself?"
-    },
-    {
-      "n": 23,
-      "es": "Dijo: Yo soy la voz del que clama en el desierto: Enderezad el camino del Señor, como dijo Isaías profeta.",
-      "en": "He said, I am the voice of one crying in the wilderness, Make straight the way of the Lord, as said the prophet Esaias."
-    },
-    {
-      "n": 24,
-      "es": "Y los que habían sido enviados eran de los Fariseos.",
-      "en": "And they which were sent were of the Pharisees."
-    },
-    {
-      "n": 25,
-      "es": "Y preguntáronle, y dijéronle: ¿Por qué pues bautizas, si tú no eres el Cristo, ni Elías, ni el profeta?",
-      "en": "And they asked him, and said unto him, Why baptizest thou then, if thou be not that Christ, nor Elias, neither that prophet?"
-    },
-    {
-      "n": 26,
-      "es": "Y Juan les respondió, diciendo: Yo bautizo con agua; mas en medio de vosotros ha estado á quien vosotros no conocéis.",
-      "en": "John answered them, saying, I baptize with water: but there standeth one among you, whom ye know not;"
-    },
-    {
-      "n": 27,
-      "es": "Este es el que ha de venir tras mí, el cual es antes de mí: del cual yo no soy digno de desatar la correa del zapato.",
-      "en": "He it is, who coming after me is preferred before me, whose shoe's latchet I am not worthy to unloose."
-    },
-    {
-      "n": 28,
-      "es": "Estas cosas acontecieron en Betábara, de la otra parte del Jordán, donde Juan bautizaba.",
-      "en": "These things were done in Bethabara beyond Jordan, where John was baptizing."
-    },
-    {
-      "n": 29,
-      "es": "El siguiente día ve Juan á Jesús que venía á él, y dice: He aquí el Cordero de Dios, que quita el pecado del mundo.",
-      "en": "The next day John seeth Jesus coming unto him, and saith, Behold the Lamb of God, which taketh away the sin of the world."
-    },
-    {
-      "n": 30,
-      "es": "Este es del que dije: Tras mí viene un varón, el cual es antes de mí: porque era primero que yo.",
-      "en": "This is he of whom I said, After me cometh a man which is preferred before me: for he was before me."
-    },
-    {
-      "n": 31,
-      "es": "Y yo no le conocía; más para que fuese manifestado á Israel, por eso vine yo bautizando con agua.",
-      "en": "And I knew him not: but that he should be made manifest to Israel, therefore am I come baptizing with water."
-    },
-    {
-      "n": 32,
-      "es": "Y Juan dió testimonio, diciendo: Vi al Espíritu que descendía del cielo como paloma, y reposó sobre él.",
-      "en": "And John bare record, saying, I saw the Spirit descending from heaven like a dove, and it abode upon him."
-    },
-    {
-      "n": 33,
-      "es": "Y yo no le conocía; mas el que me envió á bautizar con agua, aquél me dijo: Sobre quien vieres descender el Espíritu, y que reposa sobre él, éste es el que bautiza con Espíritu Santo.",
-      "en": "And I knew him not: but he that sent me to baptize with water, the same said unto me, Upon whom thou shalt see the Spirit descending, and remaining on him, the same is he which baptizeth with the Holy Ghost."
-    },
-    {
-      "n": 34,
-      "es": "Y yo le vi, y he dado testimonio que éste es el Hijo de Dios.",
-      "en": "And I saw, and bare record that this is the Son of God."
-    },
-    {
-      "n": 35,
-      "es": "El siguiente día otra vez estaba Juan, y dos de sus discípulos.",
-      "en": "Again the next day after John stood, and two of his disciples;"
-    },
-    {
-      "n": 36,
-      "es": "Y mirando á Jesús que andaba por allí, dijo: He aquí el Cordero de Dios.",
-      "en": "And looking upon Jesus as he walked, he saith, Behold the Lamb of God!"
-    },
-    {
-      "n": 37,
-      "es": "Y oyéronle los dos discípulos hablar, y siguieron á Jesús.",
-      "en": "And the two disciples heard him speak, and they followed Jesus."
-    },
-    {
-      "n": 38,
-      "es": "Y volviéndose Jesús, y viéndolos seguir le, díceles: ¿Qué buscáis? Y ellos le dijeron: Rabbí (que declarado quiere decir Maestro) ¿dónde moras?",
-      "en": "Then Jesus turned, and saw them following, and saith unto them, What seek ye? They said unto him, Rabbi, (which is to say, being interpreted, Master,) where dwellest thou?"
-    },
-    {
-      "n": 39,
-      "es": "Díceles: Venid y ved. Vinieron, y vieron donde moraba, y quedáronse con él aquel día: porque era como la hora de las diez.",
-      "en": "He saith unto them, Come and see. They came and saw where he dwelt, and abode with him that day: for it was about the tenth hour."
-    },
-    {
-      "n": 40,
-      "es": "Era Andrés, hermano de Simón Pedro, uno de los dos que habían oído de Juan, y le habían seguido.",
-      "en": "One of the two which heard John speak, and followed him, was Andrew, Simon Peter's brother."
-    },
-    {
-      "n": 41,
-      "es": "Este halló primero á su hermano Simón, y díjole: Hemos hallado al Mesías (que declarado es, el Cristo).",
-      "en": "He first findeth his own brother Simon, and saith unto him, We have found the Messias, which is, being interpreted, the Christ."
-    },
-    {
-      "n": 42,
-      "es": "Y le trajo á Jesús. Y mirándole Jesús, dijo: Tú eres Simón, hijo de Jonás: tú serás llamado Cephas (que quiere decir, Piedra).",
-      "en": "And he brought him to Jesus. And when Jesus beheld him, he said, Thou art Simon the son of Jona: thou shalt be called Cephas, which is by interpretation, A stone."
-    },
-    {
-      "n": 43,
-      "es": "El siguiente día quiso Jesús ir á Galilea, y halla á Felipe, al cual dijo: Sígueme.",
-      "en": "The day following Jesus would go forth into Galilee, and findeth Philip, and saith unto him, Follow me."
-    },
-    {
-      "n": 44,
-      "es": "Y era Felipe de Bethsaida, la ciudad de Andrés y de Pedro.",
-      "en": "Now Philip was of Bethsaida, the city of Andrew and Peter."
-    },
-    {
-      "n": 45,
-      "es": "Felipe halló á Natanael, y dícele: Hemos hallado á aquel de quien escribió Moisés en la ley, y los profetas: á Jesús, el hijo de José, de Nazaret.",
-      "en": "Philip findeth Nathanael, and saith unto him, We have found him, of whom Moses in the law, and the prophets, did write, Jesus of Nazareth, the son of Joseph."
-    },
-    {
-      "n": 46,
-      "es": "Y díjole Natanael: ¿De Nazaret puede haber algo de bueno? Dícele Felipe: Ven y ve.",
-      "en": "And Nathanael said unto him, Can there any good thing come out of Nazareth? Philip saith unto him, Come and see."
-    },
-    {
-      "n": 47,
-      "es": "Jesús vió venir á sí á Natanael, y dijo de él: He aquí un verdadero Israelita, en el cual no hay engaño.",
-      "en": "Jesus saw Nathanael coming to him, and saith of him, Behold an Israelite indeed, in whom is no guile!"
-    },
-    {
-      "n": 48,
-      "es": "Dícele Natanael: ¿De dónde me conoces? Respondió Jesús, y díjole: Antes que Felipe te llamara, cuando estabas debajo de la higuera te vi.",
-      "en": "Nathanael saith unto him, Whence knowest thou me? Jesus answered and said unto him, Before that Philip called thee, when thou wast under the fig tree, I saw thee."
-    },
-    {
-      "n": 49,
-      "es": "Respondió Natanael, y díjole: Rabbí, tú eres el Hijo de Dios; tú eres el Rey de Israel.",
-      "en": "Nathanael answered and saith unto him, Rabbi, thou art the Son of God; thou art the King of Israel."
-    },
-    {
-      "n": 50,
-      "es": "Respondió Jesús y díjole: ¿Porque te dije, te vi debajo de la higuera, crees? cosas mayores que éstas verás.",
-      "en": "Jesus answered and said unto him, Because I said unto thee, I saw thee under the fig tree, believest thou? thou shalt see greater things than these."
-    },
-    {
-      "n": 51,
-      "es": "Y dícele: De cierto, de cierto os digo: De aquí adelante veréis el cielo abierto, y los ángeles de Dios que suben y descienden sobre el Hijo del hombre.",
-      "en": "And he saith unto him, Verily, verily, I say unto you, Hereafter ye shall see heaven open, and the angels of God ascending and descending upon the Son of man."
-    }
+ "id": "juan-1",
+ "kind": "bible",
+ "level": "B1",
+ "title": "Juan 1",
+ "titleEn": "John 1",
+ "versionEs": "Reina-Valera 1909",
+ "versionEn": "King James Version",
+ "source": "Reina-Valera 1909 and King James Version (both public domain). The 1909 text uses old spellings like á, fué, dió and vió (today: a, fue, dio, vio).",
+ "recordings": {
+  "note": "Free LibriVox recordings. Each starts with a short LibriVox introduction. The Spanish track reads John 1 (about 7 minutes); the English track reads John 1–4, so chapter 1 is the first few minutes.",
+  "items": [
+   {
+    "lang": "es",
+    "label": "Español · Juan 1 (Reina-Valera)",
+    "by": "arturo",
+    "url": "https://archive.org/download/san_juan_0808_librivox/sanjuan_01_reina-valera_64kb.mp3",
+    "page": "https://librivox.org/el-evangelio-segun-san-juan-version-reina-valera"
+   },
+   {
+    "lang": "en",
+    "label": "English · John 1–4 (KJV)",
+    "by": "Michael Packard",
+    "url": "https://archive.org/download/biblent04_john_kjv_librivox/gospeljohn_1_kjv_64kb.mp3",
+    "page": "https://librivox.org/john-by-king-james-version/"
+   }
   ]
+ },
+ "verses": [
+  {
+   "n": 1,
+   "es": "En el principio era el Verbo, y el Verbo era con Dios, y el Verbo era Dios.",
+   "en": "In the beginning was the Word, and the Word was with God, and the Word was God."
+  },
+  {
+   "n": 2,
+   "es": "Este era en el principio con Dios.",
+   "en": "The same was in the beginning with God."
+  },
+  {
+   "n": 3,
+   "es": "Todas las cosas por él fueron hechas; y sin él nada de lo que es hecho, fué hecho.",
+   "en": "All things were made by him; and without him was not any thing made that was made."
+  },
+  {
+   "n": 4,
+   "es": "En él estaba la vida, y la vida era la luz de los hombres.",
+   "en": "In him was life; and the life was the light of men."
+  },
+  {
+   "n": 5,
+   "es": "Y la luz en las tinieblas resplandece; mas las tinieblas no la comprendieron.",
+   "en": "And the light shineth in darkness; and the darkness comprehended it not."
+  },
+  {
+   "n": 6,
+   "es": "Fué un hombre enviado de Dios, el cual se llamaba Juan.",
+   "en": "There was a man sent from God, whose name was John."
+  },
+  {
+   "n": 7,
+   "es": "Este vino por testimonio, para que diese testimonio de la luz, para que todos creyesen por él.",
+   "en": "The same came for a witness, to bear witness of the Light, that all men through him might believe."
+  },
+  {
+   "n": 8,
+   "es": "No era él la luz, sino para que diese testimonio de la luz.",
+   "en": "He was not that Light, but was sent to bear witness of that Light."
+  },
+  {
+   "n": 9,
+   "es": "Aquél era la luz verdadera, que alumbra á todo hombre que viene á este mundo.",
+   "en": "That was the true Light, which lighteth every man that cometh into the world."
+  },
+  {
+   "n": 10,
+   "es": "En el mundo estaba, y el mundo fué hecho por él; y el mundo no le conoció.",
+   "en": "He was in the world, and the world was made by him, and the world knew him not."
+  },
+  {
+   "n": 11,
+   "es": "A lo suyo vino, y los suyos no le recibieron.",
+   "en": "He came unto his own, and his own received him not."
+  },
+  {
+   "n": 12,
+   "es": "Mas á todos los que le recibieron, dióles potestad de ser hechos hijos de Dios, á los que creen en su nombre:",
+   "en": "But as many as received him, to them gave he power to become the sons of God, even to them that believe on his name:"
+  },
+  {
+   "n": 13,
+   "es": "Los cuales no son engendrados de sangre, ni de voluntad de carne, ni de voluntad de varón, mas de Dios.",
+   "en": "Which were born, not of blood, nor of the will of the flesh, nor of the will of man, but of God."
+  },
+  {
+   "n": 14,
+   "es": "Y aquel Verbo fué hecho carne, y habitó entre nosotros (y vimos su gloria, gloria como del unigénito del Padre), lleno de gracia y de verdad.",
+   "en": "And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth."
+  },
+  {
+   "n": 15,
+   "es": "Juan dió testimonio de él, y clamó diciendo: Este es del que yo decía: El que viene tras mí, es antes de mí: porque es primero que yo.",
+   "en": "John bare witness of him, and cried, saying, This was he of whom I spake, He that cometh after me is preferred before me: for he was before me."
+  },
+  {
+   "n": 16,
+   "es": "Porque de su plenitud tomamos todos, y gracia por gracia.",
+   "en": "And of his fulness have all we received, and grace for grace."
+  },
+  {
+   "n": 17,
+   "es": "Porque la ley por Moisés fué dada: mas la gracia y la verdad por Jesucristo fué hecha.",
+   "en": "For the law was given by Moses, but grace and truth came by Jesus Christ."
+  },
+  {
+   "n": 18,
+   "es": "A Dios nadie le vió jamás: el unigénito Hijo, que está en el seno del Padre, él le declaró.",
+   "en": "No man hath seen God at any time; the only begotten Son, which is in the bosom of the Father, he hath declared him."
+  },
+  {
+   "n": 19,
+   "es": "Y éste es el testimonio de Juan, cuando los Judíos enviaron de Jerusalem sacerdotes y Levitas, que le preguntasen: ¿Tú, quién eres?",
+   "en": "And this is the record of John, when the Jews sent priests and Levites from Jerusalem to ask him, Who art thou?"
+  },
+  {
+   "n": 20,
+   "es": "Y confesó, y no negó; mas declaró: No soy yo el Cristo.",
+   "en": "And he confessed, and denied not; but confessed, I am not the Christ."
+  },
+  {
+   "n": 21,
+   "es": "Y le preguntaron: ¿Qué pues? ¿Eres tú Elías? Dijo: No soy. ¿Eres tú el profeta? Y respondió: No.",
+   "en": "And they asked him, What then? Art thou Elias? And he saith, I am not. Art thou that prophet? And he answered, No."
+  },
+  {
+   "n": 22,
+   "es": "Dijéronle: ¿Pues quién eres? para que demos respuesta á los que nos enviaron. ¿Qué dices de ti mismo?",
+   "en": "Then said they unto him, Who art thou? that we may give an answer to them that sent us. What sayest thou of thyself?"
+  },
+  {
+   "n": 23,
+   "es": "Dijo: Yo soy la voz del que clama en el desierto: Enderezad el camino del Señor, como dijo Isaías profeta.",
+   "en": "He said, I am the voice of one crying in the wilderness, Make straight the way of the Lord, as said the prophet Esaias."
+  },
+  {
+   "n": 24,
+   "es": "Y los que habían sido enviados eran de los Fariseos.",
+   "en": "And they which were sent were of the Pharisees."
+  },
+  {
+   "n": 25,
+   "es": "Y preguntáronle, y dijéronle: ¿Por qué pues bautizas, si tú no eres el Cristo, ni Elías, ni el profeta?",
+   "en": "And they asked him, and said unto him, Why baptizest thou then, if thou be not that Christ, nor Elias, neither that prophet?"
+  },
+  {
+   "n": 26,
+   "es": "Y Juan les respondió, diciendo: Yo bautizo con agua; mas en medio de vosotros ha estado á quien vosotros no conocéis.",
+   "en": "John answered them, saying, I baptize with water: but there standeth one among you, whom ye know not;"
+  },
+  {
+   "n": 27,
+   "es": "Este es el que ha de venir tras mí, el cual es antes de mí: del cual yo no soy digno de desatar la correa del zapato.",
+   "en": "He it is, who coming after me is preferred before me, whose shoe's latchet I am not worthy to unloose."
+  },
+  {
+   "n": 28,
+   "es": "Estas cosas acontecieron en Betábara, de la otra parte del Jordán, donde Juan bautizaba.",
+   "en": "These things were done in Bethabara beyond Jordan, where John was baptizing."
+  },
+  {
+   "n": 29,
+   "es": "El siguiente día ve Juan á Jesús que venía á él, y dice: He aquí el Cordero de Dios, que quita el pecado del mundo.",
+   "en": "The next day John seeth Jesus coming unto him, and saith, Behold the Lamb of God, which taketh away the sin of the world."
+  },
+  {
+   "n": 30,
+   "es": "Este es del que dije: Tras mí viene un varón, el cual es antes de mí: porque era primero que yo.",
+   "en": "This is he of whom I said, After me cometh a man which is preferred before me: for he was before me."
+  },
+  {
+   "n": 31,
+   "es": "Y yo no le conocía; más para que fuese manifestado á Israel, por eso vine yo bautizando con agua.",
+   "en": "And I knew him not: but that he should be made manifest to Israel, therefore am I come baptizing with water."
+  },
+  {
+   "n": 32,
+   "es": "Y Juan dió testimonio, diciendo: Vi al Espíritu que descendía del cielo como paloma, y reposó sobre él.",
+   "en": "And John bare record, saying, I saw the Spirit descending from heaven like a dove, and it abode upon him."
+  },
+  {
+   "n": 33,
+   "es": "Y yo no le conocía; mas el que me envió á bautizar con agua, aquél me dijo: Sobre quien vieres descender el Espíritu, y que reposa sobre él, éste es el que bautiza con Espíritu Santo.",
+   "en": "And I knew him not: but he that sent me to baptize with water, the same said unto me, Upon whom thou shalt see the Spirit descending, and remaining on him, the same is he which baptizeth with the Holy Ghost."
+  },
+  {
+   "n": 34,
+   "es": "Y yo le vi, y he dado testimonio que éste es el Hijo de Dios.",
+   "en": "And I saw, and bare record that this is the Son of God."
+  },
+  {
+   "n": 35,
+   "es": "El siguiente día otra vez estaba Juan, y dos de sus discípulos.",
+   "en": "Again the next day after John stood, and two of his disciples;"
+  },
+  {
+   "n": 36,
+   "es": "Y mirando á Jesús que andaba por allí, dijo: He aquí el Cordero de Dios.",
+   "en": "And looking upon Jesus as he walked, he saith, Behold the Lamb of God!"
+  },
+  {
+   "n": 37,
+   "es": "Y oyéronle los dos discípulos hablar, y siguieron á Jesús.",
+   "en": "And the two disciples heard him speak, and they followed Jesus."
+  },
+  {
+   "n": 38,
+   "es": "Y volviéndose Jesús, y viéndolos seguir le, díceles: ¿Qué buscáis? Y ellos le dijeron: Rabbí (que declarado quiere decir Maestro) ¿dónde moras?",
+   "en": "Then Jesus turned, and saw them following, and saith unto them, What seek ye? They said unto him, Rabbi, (which is to say, being interpreted, Master,) where dwellest thou?"
+  },
+  {
+   "n": 39,
+   "es": "Díceles: Venid y ved. Vinieron, y vieron donde moraba, y quedáronse con él aquel día: porque era como la hora de las diez.",
+   "en": "He saith unto them, Come and see. They came and saw where he dwelt, and abode with him that day: for it was about the tenth hour."
+  },
+  {
+   "n": 40,
+   "es": "Era Andrés, hermano de Simón Pedro, uno de los dos que habían oído de Juan, y le habían seguido.",
+   "en": "One of the two which heard John speak, and followed him, was Andrew, Simon Peter's brother."
+  },
+  {
+   "n": 41,
+   "es": "Este halló primero á su hermano Simón, y díjole: Hemos hallado al Mesías (que declarado es, el Cristo).",
+   "en": "He first findeth his own brother Simon, and saith unto him, We have found the Messias, which is, being interpreted, the Christ."
+  },
+  {
+   "n": 42,
+   "es": "Y le trajo á Jesús. Y mirándole Jesús, dijo: Tú eres Simón, hijo de Jonás: tú serás llamado Cephas (que quiere decir, Piedra).",
+   "en": "And he brought him to Jesus. And when Jesus beheld him, he said, Thou art Simon the son of Jona: thou shalt be called Cephas, which is by interpretation, A stone."
+  },
+  {
+   "n": 43,
+   "es": "El siguiente día quiso Jesús ir á Galilea, y halla á Felipe, al cual dijo: Sígueme.",
+   "en": "The day following Jesus would go forth into Galilee, and findeth Philip, and saith unto him, Follow me."
+  },
+  {
+   "n": 44,
+   "es": "Y era Felipe de Bethsaida, la ciudad de Andrés y de Pedro.",
+   "en": "Now Philip was of Bethsaida, the city of Andrew and Peter."
+  },
+  {
+   "n": 45,
+   "es": "Felipe halló á Natanael, y dícele: Hemos hallado á aquel de quien escribió Moisés en la ley, y los profetas: á Jesús, el hijo de José, de Nazaret.",
+   "en": "Philip findeth Nathanael, and saith unto him, We have found him, of whom Moses in the law, and the prophets, did write, Jesus of Nazareth, the son of Joseph."
+  },
+  {
+   "n": 46,
+   "es": "Y díjole Natanael: ¿De Nazaret puede haber algo de bueno? Dícele Felipe: Ven y ve.",
+   "en": "And Nathanael said unto him, Can there any good thing come out of Nazareth? Philip saith unto him, Come and see."
+  },
+  {
+   "n": 47,
+   "es": "Jesús vió venir á sí á Natanael, y dijo de él: He aquí un verdadero Israelita, en el cual no hay engaño.",
+   "en": "Jesus saw Nathanael coming to him, and saith of him, Behold an Israelite indeed, in whom is no guile!"
+  },
+  {
+   "n": 48,
+   "es": "Dícele Natanael: ¿De dónde me conoces? Respondió Jesús, y díjole: Antes que Felipe te llamara, cuando estabas debajo de la higuera te vi.",
+   "en": "Nathanael saith unto him, Whence knowest thou me? Jesus answered and said unto him, Before that Philip called thee, when thou wast under the fig tree, I saw thee."
+  },
+  {
+   "n": 49,
+   "es": "Respondió Natanael, y díjole: Rabbí, tú eres el Hijo de Dios; tú eres el Rey de Israel.",
+   "en": "Nathanael answered and saith unto him, Rabbi, thou art the Son of God; thou art the King of Israel."
+  },
+  {
+   "n": 50,
+   "es": "Respondió Jesús y díjole: ¿Porque te dije, te vi debajo de la higuera, crees? cosas mayores que éstas verás.",
+   "en": "Jesus answered and said unto him, Because I said unto thee, I saw thee under the fig tree, believest thou? thou shalt see greater things than these."
+  },
+  {
+   "n": 51,
+   "es": "Y dícele: De cierto, de cierto os digo: De aquí adelante veréis el cielo abierto, y los ángeles de Dios que suben y descienden sobre el Hijo del hombre.",
+   "en": "And he saith unto him, Verily, verily, I say unto you, Hereafter ye shall see heaven open, and the angels of God ascending and descending upon the Son of man."
+  }
+ ],
+ "sourceEs": "King James Version de 1611, en inglés antiguo (thou = you, thee = you, thy = your, saith = says), con la Reina-Valera 1909. Ambas de dominio público."
 }

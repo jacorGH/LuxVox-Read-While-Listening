@@ -28,6 +28,7 @@ const DEFAULTS = {
     autoplay: true,    // speak the word when a review card appears
     speakOnTap: true, recorded: true,  // speak a word when you tap it while reading
     sounds: true,      // little sound effects
+    native: 'en',      // the language you already speak: 'en' (learning Spanish) or 'es' (learning English, app in Spanish)
     main: 'es',        // main language (gets most of the time, comes first each day)
     second: '',        // optional second language, e.g. 'it'
     split: 0.8,        // share of the daily goal for the main language
@@ -112,9 +113,13 @@ export function streak() {
   return n;
 }
 
-export function counts() {
+// Known and learning words; with lang, only that language's ("en:house" is English, a plain key is Spanish)
+export function counts(lang) {
   let known = 0, learning = 0;
-  for (const k in state.words) state.words[k].s === 'known' ? known++ : learning++;
+  for (const k in state.words) {
+    if (lang && (/^([a-z]{2}):/.exec(k)?.[1] || 'es') !== lang) continue;
+    state.words[k].s === 'known' ? known++ : learning++;
+  }
   return { known, learning };
 }
 

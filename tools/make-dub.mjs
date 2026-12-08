@@ -36,13 +36,16 @@ function batch(lang, file, title, list, suffix = '') {
 // Reading: every sentence (stories) or verse (Bible), in order
 const reading = [];
 for (const sec of library.sections) for (const item of sec.items) {
-  const t = read(`data/texts/${item.id}.json`);
-  const lang = t.lang || 'es';
+  // "leon-raton@en" is the English side of leon-raton.json (for Spanish speakers learning English)
+  const flip = /@en$/.test(item.id);
+  const t = read(`data/texts/${item.id.replace(/@en$/, '')}.json`);
+  const lang = flip ? 'en' : t.lang || 'es';
   const bible = t.kind === 'bible' || !!t.verses;
   const sentences = t.verses ? t.verses.map(v => v[lang] ?? v.es) : t.paragraphs.flat().map(s => s[lang] ?? s.es);
   const title = item.title + (item.titleEn ? ` · ${item.titleEn}` : '');
-  batch(lang, `${item.id}.json`, title, sentences.map(text => ({ text, voice: bible ? 'S' : 'N', kind: bible ? 'scripture' : 'story' })));
-  reading.push([lang, `${item.id}-woman.json`, title + ' · woman’s voice', sentences.map(text => ({ text, voice: bible ? 'SW' : 'NW', kind: bible ? 'scripture' : 'story' }))]);
+  const base = item.id.replace(/@en$/, '');
+  batch(lang, `${base}.json`, title, sentences.map(text => ({ text, voice: bible ? 'S' : 'N', kind: bible ? 'scripture' : 'story' })));
+  reading.push([lang, `${base}-woman.json`, title + ' · woman’s voice', sentences.map(text => ({ text, voice: bible ? 'SW' : 'NW', kind: bible ? 'scripture' : 'story' }))]);
 }
 
 // Practice: words, their examples, phrases, and both sides of the compare deck
@@ -56,7 +59,7 @@ for (const d of practice.decks) {
     if (d.answerLang && it.en) (pr[d.answerLang] = pr[d.answerLang] || []).push({ text: it.en, voice: 'W', kind: 'word' });
   }
 }
-const PRACTICE_TITLE = { es: 'Práctica · Practice words and phrases', it: 'Pratica · Practice words and phrases' };
+const PRACTICE_TITLE = { es: 'Práctica · Practice words and phrases', it: 'Pratica · Practice words and phrases', en: 'Practice · Práctica: palabras y frases' };
 for (const lang of Object.keys(pr)) batch(lang, `practice-${lang}.json`, PRACTICE_TITLE[lang] || 'Practice', pr[lang]);
 // the second voice
 for (const [lang, file, title, list] of reading) batch(lang, file, title, list, '-w');

@@ -1,0 +1,903 @@
+# English → Spanish glossary for LuxVox (Spanish speakers learning English).
+# One word form per line:  form|lemma|significado|part of speech|nota
+# "=" as the lemma means the form is the dictionary form. Possessives (Adler's, the lion's) are found from the plain word.
+# Compile with:  node tools/build-dict-en.mjs   (writes data/dict-en.json)
+a|=|un, una|art
+abode|abide|permaneció, se quedó|verb|inglés antiguo (hoy: stayed)
+about|=|sobre, acerca de; alrededor de|prep
+above|=|encima de, arriba de|prep
+abroad|=|por todas partes; en el extranjero|adv|spread abroad = se difundió por todas partes
+ad|=|anuncio|noun|forma corta de advertisement
+adler|=|Adler|name
+advertisement|=|anuncio|noun
+afraid|=|asustado; tener miedo|adj|be afraid = tener miedo
+after|=|después de; detrás de|prep
+afternoon|=|tarde|noun|de 12 a 6 más o menos
+again|=|otra vez, de nuevo|adv
+against|=|contra|prep
+ago|=|hace (tiempo)|adv|two years ago = hace dos años
+all|=|todo, todos|adj
+alone|=|solo, sola|adj
+already|=|ya|adv
+also|=|también|adv
+always|=|siempre|adv
+am|be|soy, estoy|verb|I am = yo soy / yo estoy
+amazed|amaze|asombrados, maravillados|adj
+among|=|entre|prep
+an|=|un, una|art|se usa antes de un sonido de vocal: an apple
+and|=|y|conj
+andrew|=|Andrés|name
+angels|angel|ángeles|noun
+animals|animal|animales|noun
+anon|=|en seguida|adv|inglés antiguo
+another|=|otro, otra|adj
+answer|=|respuesta; responder|noun
+answered|answer|respondió|verb
+any|=|algún, ningún; cualquier|adj
+anymore|=|ya no (con negativo)|adv|not anymore = ya no
+appeared|appear|apareció|verb
+are|be|son, están; eres, estás|verb
+around|=|alrededor de; por|prep
+arrested|arrest|arrestó, detuvo|verb
+arrive|=|llegar|verb
+arrived|arrive|llegó|verb
+art|be|eres|verb|inglés antiguo: thou art = tú eres (hoy: you are)
+as|=|como; cuando; mientras|conj
+ascending|ascend|subiendo|verb
+ask|=|preguntar; pedir|verb
+asked|ask|preguntó; pidió|verb
+asking|ask|preguntando; pidiendo|verb
+asleep|=|dormido|adj
+assistant|=|ayudante, asistente|noun
+astonished|astonish|asombrados|adj
+at|=|en; a|prep|at home = en casa; at four = a las cuatro
+authority|=|autoridad|noun
+autumn|=|otoño|noun
+away|=|lejos; fuera|adv|go away = irse
+back|=|de vuelta; atrás; espalda|adv|come back = volver
+baker|=|Baker (apellido); panadero|name
+band|=|banda, cinta|noun
+bank|=|banco|noun
+baptism|=|bautismo|noun
+baptize|=|bautizar|verb
+baptized|baptize|bautizó; fue bautizado|verb
+baptizest|baptize|bautizas|verb|inglés antiguo (hoy: you baptize)
+baptizeth|baptize|bautiza|verb|inglés antiguo (hoy: baptizes)
+baptizing|baptize|bautizando|verb
+bare|bear|dio (testimonio)|verb|inglés antiguo: bare witness = dio testimonio (hoy: bore)
+be|=|ser, estar|verb
+bear|=|dar (testimonio); llevar; oso|verb|bear witness = dar testimonio
+beasts|beast|bestias, fieras|noun
+beat|=|latía, latió; latir|verb|el corazón late = the heart beats
+beating|beat|latiendo|verb
+became|become|se hizo, se convirtió en|verb
+because|=|porque|conj
+become|=|hacerse, llegar a ser|verb
+bed|=|cama|noun
+before|=|antes de; delante de|prep
+began|begin|empezó, comenzó|verb
+beginning|=|principio, comienzo|noun
+begotten|beget|engendrado|verb|only begotten = unigénito
+beheld|behold|vimos, contemplamos|verb|inglés antiguo
+behind|=|detrás de|prep
+behold|=|he aquí; mira|interj|inglés antiguo (hoy: look)
+being|be|siendo, estando|verb
+believe|=|creer|verb
+believes|believe|cree|verb
+believest|believe|crees|verb|inglés antiguo (hoy: you believe)
+bell|=|campana|noun
+beloved|=|amado|adj
+beseeching|beseech|rogándole, suplicando|verb
+bethabara|=|Betábara|name
+bethsaida|=|Betsaida|name
+beyond|=|más allá de; al otro lado de|prep
+big|=|grande|adj
+bird|=|pájaro, ave|noun
+black|=|negro|adj
+blaze|=|divulgar; llama|verb|blaze abroad = divulgar por todas partes
+blood|=|sangre|noun
+blue|=|azul|adj
+bohemia|=|Bohemia|name
+bored|=|aburrido|adj
+born|bear|nacido; nació|verb|be born = nacer
+bosom|=|seno|noun
+bought|buy|compró|verb
+boy|=|niño, muchacho|noun
+boys|boy|niños, muchachos|noun
+bravo|=|¡bravo!|interj
+brother|=|hermano|noun
+brought|bring|trajo, llevó|verb
+but|=|pero; sino|conj
+by|=|por; junto a|prep
+called|call|llamó; llamado|verb
+came|come|vino, llegó|verb
+camel|=|camello|noun
+can|=|poder; puede|verb
+can't|can|no puede, no pueden|contr|= cannot
+cane|=|bastón|noun
+cannot|can|no puede, no puedo|verb
+canst|can|puedes|verb|inglés antiguo (hoy: you can)
+capernaum|=|Capernaum|name
+carbuncle|=|carbunclo (piedra preciosa roja)|noun
+case|=|caso|noun
+cast|=|echar|verb|cast out = echar fuera; casting a net = echando una red
+casting|cast|echando|verb
+cat|=|gato|noun
+cellar|=|sótano|noun
+cephas|=|Cefas|name
+chair|=|silla|noun
+charged|charge|le encargó, le mandó|verb|straitly charged = le mandó con firmeza
+christ|=|Cristo|name
+christmas|=|Navidad|name
+city|=|ciudad|noun
+clay|=|Clay (apellido); barro|name
+clean|=|limpio|adj
+cleansed|cleanse|limpio, purificado|verb
+cleansing|cleanse|purificación|noun
+clear|=|claro|adj
+clergyman|=|clérigo, pastor|noun
+clever|=|listo, inteligente|adj
+cleverness|=|inteligencia, astucia|noun
+close|=|cerrar; cerca|verb
+closed|close|cerró; cerrado|verb
+closely|=|de cerca, con atención|adv
+clothed|clothe|vestido|verb
+clothes|=|ropa|noun
+cold|=|frío|adj
+come|=|venir|verb
+comes|come|viene|verb
+cometh|come|viene|verb|inglés antiguo (hoy: comes)
+coming|come|viniendo|verb
+commanded|command|mandó, ordenó|verb
+commandeth|command|manda|verb|inglés antiguo (hoy: commands)
+compassion|=|compasión|noun
+comprehended|comprehend|comprendió|verb
+confess|=|confesar|verb
+confessed|confess|confesó|verb
+confessing|confess|confesando|verb
+connected|connect|conectado, unido|verb
+copied|copy|copió|verb
+copy|=|copiar|verb
+cotton|=|algodón|noun
+could|can|podía, pudo; podría|verb
+countess|=|condesa|noun
+country|=|campo; país|noun|in the country = en el campo
+crazy|=|loco|adj
+cried|cry|gritó; lloró|verb
+cries|cry|grita|verb
+crying|cry|que clama; gritando|verb|the voice of one crying = la voz del que clama
+cut|=|cortar; cortó|verb
+cuts|cut|corta|verb
+danced|dance|bailaron|verb
+dark|=|oscuro|adj
+darkness|=|oscuridad, tinieblas|noun
+day|=|día|noun
+days|day|días|noun
+dead|=|muerto|adj
+deal|=|cantidad|noun|a great deal of = mucho, muchísimo
+decided|decide|decidió|verb
+declared|declare|declaró, dio a conocer|verb
+denied|deny|negó|verb
+departed|depart|se fue, partió|verb
+descending|descend|descendiendo, bajando|verb
+desert|=|desierto|noun
+destroy|=|destruir|verb
+devils|devil|demonios|noun
+did|do|hizo; (auxiliar del pasado)|verb|Did you see? = ¿Viste?
+didn't|do|no (en pasado)|contr|= did not; I didn't go = no fui
+died|die|murió|verb
+digging|dig|cavando|verb
+dinner|=|cena|noun
+dirty|=|sucio|adj
+disappeared|disappear|desapareció|verb
+disciples|disciple|discípulos|noun
+diseased|=|enfermos|adj
+diseases|disease|enfermedades|noun
+divers|=|diversos, varios|adj|inglés antiguo (hoy: various)
+do|=|hacer; (auxiliar)|verb|Do you speak English? = ¿Hablas inglés?
+doctor|=|doctor, médico|noun
+doctrine|=|doctrina|noun
+does|do|hace; (auxiliar)|verb
+don't|do|no (en presente)|contr|= do not; I don't know = no sé
+done|do|hecho|verb
+door|=|puerta|noun
+dove|=|paloma|noun
+down|=|abajo|adv|lie down = acostarse; sit down = sentarse
+dr|doctor|Dr. (doctor)|noun
+dressed|dress|vestido|verb
+driveth|drive|impulsa, lleva|verb|inglés antiguo (hoy: drives)
+dwellest|dwell|vives, moras|verb|inglés antiguo (hoy: you live)
+dwelt|dwell|habitó, vivió|verb
+early|=|temprano|adv
+easy|=|fácil|adj
+eat|=|comer|verb
+eats|eat|come|verb
+eight|=|ocho|num
+eighth|=|octavo|num
+elias|=|Elías|name
+elves|elf|duendes|noun
+empty|=|vacío|adj
+encyclopedia|=|enciclopedia|noun
+england|=|Inglaterra|name
+enough|=|suficiente, bastante|adj
+enter|=|entrar|verb
+entered|enter|entró|verb
+esaias|=|Isaías|name
+even|=|incluso, aun; la tarde|adv|at even = al atardecer (inglés antiguo)
+ever|=|alguna vez; jamás|adv
+every|=|cada, todos los|adj|every day = todos los días
+everyone|=|todos, todo el mundo|pron
+everything|=|todo|pron
+except|=|excepto, menos|prep
+exist|=|existir|verb
+exists|exist|existe|verb
+explained|explain|explicó|verb
+eye|=|ojo|noun
+eyes|eye|ojos|noun
+face|=|cara|noun
+falls|fall|cae|verb|falls asleep = se queda dormido
+fame|=|fama|noun
+family|=|familia|noun
+famous|=|famoso|adj
+far|=|lejos|adv
+fast|=|rápido|adj
+fat|=|gordo|adj
+father|=|padre|noun
+fear|=|miedo|noun
+fever|=|fiebre|noun
+few|=|pocos|adj|a few = unos cuantos
+field|=|campo|noun
+fig|=|higuera, higo|noun|fig tree = higuera
+find|=|encontrar|verb
+findeth|find|halla, encuentra|verb|inglés antiguo (hoy: finds)
+finish|=|terminar; meta|verb|finish line = la meta
+fire|=|fuego|noun
+first|=|primero|adj
+fishers|fisher|pescadores|noun
+five|=|cinco|num
+fixed|fix|fijado, sujeto|verb
+flesh|=|carne|noun
+floor|=|suelo, piso|noun
+follow|=|seguir|verb
+followed|follow|siguió, siguieron|verb
+following|follow|siguiendo|verb
+for|=|para; por; porque|prep
+forehead|=|frente|noun
+forest|=|bosque|noun
+forever|=|para siempre|adv
+forgiveness|=|perdón|noun
+forsook|forsake|dejaron, abandonaron|verb|inglés antiguo
+forth|=|adelante, afuera|adv|went forth = salió
+forthwith|=|en seguida|adv|inglés antiguo (hoy: immediately)
+forty|=|cuarenta|num
+found|find|encontró|verb
+four|=|cuatro|num
+fox|=|zorro|noun
+free|=|libre|adj|go free = quedar libre
+friend|=|amigo, amiga|noun
+friends|friend|amigos|noun
+from|=|de, desde|prep
+fulfilled|fulfil|cumplido|verb
+full|=|lleno|adj
+fulness|=|plenitud|noun|hoy se escribe fullness
+further|=|más (lejos); más (tiempo)|adv
+galilee|=|Galilea|name
+gathered|gather|se juntó, se reunió|verb
+gave|give|dio|verb
+geese|goose|gansos|noun
+gentleman|=|caballero, señor|noun
+get|=|conseguir; llegar; ponerse|verb|get out = salir
+ghost|=|espíritu; fantasma|noun|Holy Ghost = Espíritu Santo
+girdle|=|cinto, cinturón|noun
+give|=|dar|verb
+given|give|dado|verb
+glory|=|gloria|noun
+go|=|ir|verb
+god|=|Dios|name
+goes|go|va|verb
+going|go|yendo|verb|I'm going to sleep = voy a dormir
+gold|=|oro|noun
+gone|go|ido|verb
+good|=|bueno|adj
+goose|=|ganso|noun
+gospel|=|evangelio|noun
+got|get|consiguió; llegó; se puso|verb
+grabs|grab|agarra|verb
+grace|=|gracia|noun
+grass|=|hierba, pasto|noun
+great|=|gran, grande|adj|a great while = mucho tiempo
+greater|great|mayores|adj
+guile|=|engaño|noun
+had|have|tenía, tuvo; había|verb
+hair|=|pelo, cabello|noun
+hand|=|mano|noun
+happy|=|feliz, contento|adj
+hare|=|liebre|noun
+has|have|tiene; ha|verb
+hat|=|sombrero|noun
+hath|have|tiene; ha|verb|inglés antiguo (hoy: has)
+have|=|tener; haber|verb|let's have a race = hagamos una carrera
+he|=|él|pron
+head|=|cabeza|noun
+headed|=|de pelo; con cabeza|adj|red-headed = pelirrojo
+healed|heal|sanó, curó|verb
+hear|=|oír|verb
+heard|hear|oyó|verb
+hears|hear|oye|verb
+heart|=|corazón|noun
+heaven|=|cielo|noun
+heavens|heaven|cielos|noun
+helen|=|Helena (Helen)|name
+help|=|ayudar; ayuda|verb
+helped|help|ayudó|verb
+helping|help|ayudando|verb
+her|=|ella; su (de ella)|pron
+here|=|aquí|adv
+hereafter|=|de aquí en adelante|adv
+hid|hide|escondió|verb
+him|=|él, lo, le|pron
+hired|hire|jornaleros, contratados|adj|hired servants = jornaleros
+his|=|su (de él)|pron
+hold|=|sostener; agarrar|verb
+hole|=|agujero, hoyo|noun
+holmes|=|Holmes|name
+holy|=|santo|adj
+home|=|casa, hogar|noun|at home = en casa
+honey|=|miel|noun
+horrible|=|horrible|adj
+hotel|=|hotel|noun
+hour|=|hora|noun
+hours|hour|horas|noun
+house|=|casa|noun
+how|=|cómo; qué|adv
+hunters|hunter|cazadores|noun
+hurt|=|herir, hacer daño|verb
+husband|=|esposo, marido|noun
+i|=|yo|pron|siempre con mayúscula: I
+i'm|be|yo soy, yo estoy|contr|= I am
+idea|=|idea|noun
+if|=|si|conj
+immediately|=|inmediatamente|adv
+in|=|en; dentro de|prep
+indeed|=|de verdad, en efecto|adv
+inside|=|dentro de|prep
+insomuch|=|de tal manera|adv|inglés antiguo: insomuch that = de modo que
+intelligent|=|inteligente|adj
+interpretation|=|interpretación|noun
+interpreted|interpret|interpretado, traducido|verb
+into|=|en, dentro de (con movimiento)|prep
+invited|invite|invitó|verb
+irene|=|Irene|name
+is|be|es, está|verb
+israel|=|Israel|name
+israelite|=|israelita|noun
+it|=|lo, la; (sujeto, no se traduce)|pron|It is late = Es tarde
+it's|be|es, está|contr|= it is
+its|=|su (de una cosa o animal)|pron
+jabez|=|Jabez|name
+james|=|Jacobo, Santiago; James|name
+jerusalem|=|Jerusalén|name
+jesus|=|Jesús|name
+jewel|=|joya|noun
+jews|jew|judíos|noun
+job|=|trabajo, empleo|noun
+john|=|Juan|name
+jona|=|Jonás|name
+jordan|=|Jordán|name
+joseph|=|José|name
+judea|=|Judea|name
+julia|=|Julia|name
+keeping|keep|guardando|verb
+kept|keep|guardado|verb
+kindly|=|amablemente|adv
+king|=|rey|noun
+kingdom|=|reino|noun
+kneeling|kneel|arrodillándose|verb
+knees|knee|rodillas|noun
+knew|know|sabía; conocía|verb
+knocked|knock|tocó (la puerta)|verb
+know|=|saber; conocer|verb
+knowest|know|sabes|verb|inglés antiguo (hoy: you know)
+knows|know|sabe|verb
+lamb|=|cordero|noun
+lamp|=|lámpara|noun
+land|=|tierra|noun
+large|=|grande|adj
+last|=|último; anoche|adj|last night = anoche
+latchet|=|correa (de sandalia)|noun|inglés antiguo
+late|=|tarde|adv
+later|=|más tarde, después|adv
+laughed|laugh|se rió|verb
+laughing|laugh|riéndose|verb
+laughs|laugh|se ríe|verb
+law|=|ley|noun
+lay|lie|estaba acostada|verb|lay sick = estaba enferma en cama
+league|=|liga|noun
+leather|=|cuero|noun
+leave|=|irse; dejar|verb
+left|leave|dejó; se fue|verb|left England = se fue de Inglaterra
+leper|=|leproso|noun
+leprosy|=|lepra|noun
+let|=|dejar, permitir|verb|let go = soltar
+let's|let|vamos a...; hagamos|contr|= let us; Let's go = Vamos
+letter|=|carta|noun
+levites|levite|levitas|noun
+liar|=|mentiroso|noun
+lie|=|mentira; acostarse|noun
+lies|lie|se acuesta; mentiras|verb|lies down = se acuesta
+life|=|vida|noun
+lifted|lift|levantó|verb
+light|=|luz|noun
+lighteth|light|alumbra|verb|inglés antiguo (hoy: lights)
+like|=|como; gustar|prep|like a star = como una estrella
+line|=|línea|noun|finish line = la meta
+lion|=|león|noun
+listen|=|escuchar|verb
+lit|light|encendió|verb
+little|=|pequeño; un poco|adj|a little = un poco
+live|=|vivir|verb
+lived|live|vivía, vivió|verb
+locked|lock|cerrado con llave|verb
+locusts|locust|langostas, saltamontes|noun
+loins|=|lomos|noun
+london|=|Londres|name
+longer|long|más; ya no (con negativo)|adv|no longer = ya no
+look|=|mirar; buscar|verb|look for = buscar
+looked|look|miró|verb
+looking|look|mirando; buscando|verb
+looks|look|mira|verb
+lord|=|Señor|noun
+lost|lose|perdió; perdido|verb
+lot|=|mucho|noun|a lot of = mucho, muchos
+lots|lot|mucho|noun|lots of time = mucho tiempo
+loud|=|fuerte (sonido)|adj
+louder|loud|más fuerte|adj
+loved|love|amó, quería|verb
+loves|love|ama, quiere|verb
+low|=|bajo|adj
+made|make|hizo; obligó|verb|made me sleep = me hizo dormir
+make|=|hacer|verb
+man|=|hombre|noun
+manifest|=|manifiesto, conocido|adj
+many|=|muchos|adj
+mark|=|marca; Marcos|noun
+market|=|mercado|noun
+married|marry|se casó; casado|verb
+marry|=|casarse con|verb
+mask|=|máscara|noun
+master|=|maestro; amo|noun
+matter|=|asunto|noun
+may|=|poder (permiso, posibilidad)|verb|that we may give = para que podamos dar
+me|=|me, mí|pron
+men|man|hombres|noun
+mending|mend|remendando|verb
+messenger|=|mensajero|noun
+messias|=|Mesías|name
+metal|=|metal|noun
+midnight|=|medianoche|noun
+might|may|pudiera; podría|verb
+mightier|mighty|más poderoso|adj
+milk|=|leche|noun
+mind|=|mente|noun
+ministered|minister|servía, sirvió|verb
+mistake|=|error|noun
+moment|=|momento|noun
+money|=|dinero|noun
+morcar|=|Morcar|name
+more|=|más|adv
+morning|=|mañana|noun|in the morning = por la mañana
+moses|=|Moisés|name
+most|=|más; la mayoría|adv
+mother|=|madre|noun|wife's mother = suegra
+mouse|=|ratón|noun
+moved|move|movió, se movió|verb
+mr|mister|Sr. (señor)|noun
+much|=|mucho|adj
+my|=|mi, mis|pron
+myself|=|me, a mí mismo|pron
+name|=|nombre|noun
+named|name|llamado|verb
+nathanael|=|Natanael|name
+nazareth|=|Nazaret|name
+near|=|cerca de|prep
+neighbor|=|vecino|noun
+neighbors|neighbor|vecinos|noun
+neither|=|ni; tampoco|conj
+nervous|=|nervioso|adj
+net|=|red|noun
+nets|net|redes|noun
+never|=|nunca|adv
+new|=|nuevo|adj
+newspaper|=|periódico|noun
+newspapers|newspaper|periódicos|noun
+next|=|siguiente; al lado de|adj|next to = al lado de
+night|=|noche|noun
+nights|night|noches|noun
+no|=|no; ningún|adv
+nobody|=|nadie|pron
+nor|=|ni|conj
+nose|=|nariz|noun
+not|=|no|adv
+note|=|nota|noun
+nothing|=|nada|pron
+now|=|ahora|adv
+obey|=|obedecer|verb
+of|=|de|prep
+off|=|fuera; apagado|adv
+offer|=|ofrecer|verb
+office|=|oficina|noun
+officer|=|oficial, agente|noun
+officers|officer|agentes|noun
+oh|=|¡oh!|interj
+old|=|viejo|adj|old man = el viejo
+on|=|en, sobre|prep
+once|=|una vez|adv
+one|=|uno; alguien|num
+only|=|solo, solamente; único|adv
+open|=|abrir; abierto|verb
+opened|open|abrió; abiertos|verb
+openly|=|abiertamente|adv
+opens|open|abre|verb
+other|=|otro|adj
+our|=|nuestro|pron
+out|=|fuera|adv|go out = salir
+over|=|sobre; por todo|prep|all over London = por todo Londres
+overjoyed|=|feliz, encantado|adj
+own|=|propio|adj
+owner|=|dueño|noun
+paid|pay|pagó|verb
+pair|=|par|noun
+pairs|pair|pares|noun
+pale|=|pálido|adj
+panel|=|panel|noun
+pass|=|pasar|verb|it came to pass = sucedió (inglés antiguo)
+passed|pass|pasó|verb
+passes|pass|pasa|verb
+path|=|camino, sendero|noun
+paths|path|veredas, caminos|noun
+pavement|=|pavimento, acera|noun
+paw|=|pata|noun
+pay|=|sueldo, paga; pagar|noun
+peace|=|paz|noun|hold thy peace = cállate
+perfect|=|perfecto|adj
+person|=|persona|noun
+peter|=|Pedro|name
+peterson|=|Peterson|name
+pharisees|pharisee|fariseos|noun
+philip|=|Felipe|name
+photo|=|foto|noun
+photograph|=|fotografía|noun
+place|=|lugar|noun
+places|place|lugares|noun
+please|=|por favor|adv
+pleased|please|contento; complacido|adj|well pleased = muy complacido
+plumber|=|plomero, fontanero|noun
+poisonous|=|venenoso|adj
+police|=|policía|noun
+poor|=|pobre|adj
+possessed|possess|endemoniados, poseídos|adj
+power|=|poder|noun
+prayed|pray|oró|verb
+preach|=|predicar|verb
+preached|preach|predicó|verb
+preaching|preach|predicando|verb
+preferred|prefer|antepuesto|verb|inglés antiguo: is preferred before me = es antes de mí
+prepare|=|preparar|verb
+presents|present|regalos|noun
+pretended|pretend|fingió|verb|¡ojo! pretend = fingir, no pretender
+priest|=|sacerdote|noun
+priests|priest|sacerdotes|noun
+princess|=|princesa|noun
+prison|=|prisión, cárcel|noun
+prophet|=|profeta|noun
+prophets|prophet|profetas|noun
+protect|=|proteger|verb
+publish|=|publicar, divulgar|verb
+put|=|poner, puso|verb
+quarter|=|parte, lugar|noun|from every quarter = de todas partes
+questioned|question|interrogó|verb
+rabbi|=|rabí, maestro|noun
+race|=|carrera|noun
+ran|run|corrió|verb
+ready|=|listo|adj
+real|=|real, verdadero|adj
+reason|=|razón|noun
+rebuked|rebuke|reprendió|verb
+received|receive|recibió|verb
+record|=|testimonio|noun|inglés antiguo en la Biblia; hoy: registro, disco
+red|=|rojo|adj
+region|=|región|noun
+remaining|remain|permaneciendo, quedándose|verb
+remission|=|remisión, perdón|noun
+repent|=|arrepentirse|verb
+repentance|=|arrepentimiento|noun
+rest|=|resto|noun|the rest of his life = el resto de su vida
+rich|=|rico|adj
+right|=|justo, exactamente; derecho|adv|right above him = justo encima de él
+rising|rise|levantándose|verb
+river|=|río|noun
+rocket|=|cohete (de humo)|noun
+room|=|habitación, cuarto|noun
+rope|=|cuerda|noun
+rough|=|áspero, duro|adj
+round|=|alrededor|adv|round about = de alrededor
+roylott|=|Roylott|name
+run|=|correr|verb
+running|run|corriendo|verb
+runs|run|corre|verb
+ryder|=|Ryder|name
+sabbath|=|sábado (día de reposo)|noun
+safe|=|caja fuerte; seguro|noun
+said|say|dijo|verb
+saith|say|dice|verb|inglés antiguo (hoy: says)
+same|=|mismo|adj
+sang|sing|cantaron|verb
+sat|sit|se sentó; estaba sentado|verb
+satan|=|Satanás|name
+saturday|=|sábado|noun
+saucer|=|platillo|noun
+save|=|salvar; guardar|verb
+saw|see|vio|verb
+say|=|decir|verb
+sayest|say|dices|verb|inglés antiguo (hoy: you say)
+saying|say|diciendo|verb
+says|say|dice|verb
+scared|=|asustado|adj
+scream|=|grito|noun
+screamed|scream|gritó|verb
+scribes|scribe|escribas|noun
+sea|=|mar|noun
+season|=|temporada, época|noun
+secret|=|secreto|adj
+see|=|ver|verb
+seek|=|buscar|verb
+seen|see|visto|verb
+sees|see|ve|verb
+seeth|see|ve|verb|inglés antiguo (hoy: sees)
+send|=|enviar, mandar|verb
+sent|send|envió, mandó|verb
+serious|=|serio|adj
+servants|servant|sirvientes|noun
+set|=|ponerse (el sol)|verb|the sun did set = el sol se puso
+seven|=|siete|num
+sewed|sew|cosieron|verb
+shall|=|(futuro: will)|verb|he shall baptize = él bautizará
+shalt|shall|(futuro, con thou)|verb|inglés antiguo: thou shalt = tú (harás)
+she|=|ella|pron
+sheep|=|oveja, ovejas|noun|igual en singular y plural
+sherlock|=|Sherlock|name
+shew|show|muestra, enseña|verb|inglés antiguo (hoy: show)
+shineth|shine|brilla, resplandece|verb|inglés antiguo (hoy: shines)
+ship|=|barca, barco|noun
+shirts|shirt|camisas|noun
+shoe|=|zapato|noun
+shoemaker|=|zapatero|noun
+shoes|shoe|zapatos|noun
+shone|shine|brillaba|verb
+shop|=|tienda|noun
+shortly|=|poco|adv|shortly before = poco antes
+should|=|debería|verb
+shout|=|gritar|verb
+shouted|shout|gritó|verb
+shouts|shout|grita|verb
+showed|show|mostró, enseñó|verb
+sick|=|enfermo|adj
+simon|=|Simón|name
+simple|=|sencillo|adj
+sin|=|pecado|noun
+singer|=|cantante|noun
+single|=|solo, único|adj|without a single mistake = sin un solo error
+sins|sin|pecados|noun
+sister|=|hermana|noun
+skin|=|piel|noun
+sleep|=|dormir|verb
+sleeping|sleep|durmiendo|verb
+sleeps|sleep|duerme|verb
+slow|=|lento|adj
+slowly|=|despacio, lentamente|adv
+small|=|pequeño|adj
+smiled|smile|sonrió|verb
+smoke|=|humo|noun
+snake|=|serpiente|noun
+so|=|así; tan; entonces|adv
+soft|=|suave|adj
+soil|=|tierra|noun
+solitary|=|solitario, desierto|adj
+some|=|algunos; un poco de|adj
+someone|=|alguien|pron
+son|=|hijo|noun
+sons|son|hijos|noun
+soon|=|pronto|adv
+sound|=|sonido|noun
+spake|speak|habló|verb|inglés antiguo (hoy: spoke)
+spaulding|=|Spaulding|name
+speak|=|hablar|verb
+speckled|=|moteado, con manchas|adj
+spirit|=|Espíritu, espíritu|noun
+spirits|spirit|espíritus|noun
+spoke|speak|habló|verb
+spoken|speak|hablado|verb
+spots|spot|manchas|noun
+spread|=|se extendió, se difundió|verb
+stairs|=|escaleras|noun
+standeth|stand|está (de pie)|verb|inglés antiguo (hoy: stands)
+star|=|estrella|noun
+stepdaughters|stepdaughter|hijastras|noun
+stepfather|=|padrastro|noun
+stole|steal|robó|verb
+stone|=|piedra|noun
+stoner|=|Stoner|name
+stood|stand|estaba de pie|verb
+stoop|=|agacharse, inclinarse|verb
+stopping|stop|parando, deteniéndose|verb
+stops|stop|se detiene, para|verb
+story|=|historia, cuento|noun
+straight|=|derecho, recto|adj|make straight = enderezar
+straightway|=|en seguida|adv|inglés antiguo (hoy: immediately)
+straitly|=|con firmeza|adv|inglés antiguo
+strange|=|extraño, raro|adj
+street|=|calle|noun
+struck|strike|golpeó|verb
+studied|study|estudió|verb
+suddenly|=|de repente|adv
+suffered|suffer|dejaba, permitía|verb|inglés antiguo: suffered not = no dejaba
+sun|=|sol|noun
+sunny|=|soleado|adj
+synagogue|=|sinagoga|noun
+synagogues|synagogue|sinagogas|noun
+table|=|mesa|noun
+take|=|tomar; llevar|verb
+taketh|take|quita|verb|inglés antiguo (hoy: takes away)
+talked|talk|habló, conversó|verb
+talking|talk|hablando|verb
+tall|=|alto|adj
+tapped|tap|golpeó suavemente|verb
+taught|teach|enseñaba, enseñó|verb
+tavern|=|taberna|noun
+teeth|tooth|dientes|noun
+tell|=|decir; contar|verb
+tells|tell|dice; cuenta|verb
+tempted|tempt|tentado|verb
+ten|=|diez|num
+tenth|=|décimo|num
+terrible|=|terrible|adj
+testimony|=|testimonio|noun
+than|=|que (en comparaciones)|conj|faster than = más rápido que
+thank|=|agradecer|verb|thank you = gracias
+that|=|que; ese, eso, aquel|pron
+the|=|el, la, los, las|art
+thee|=|te, ti|pron|inglés antiguo (hoy: you)
+their|=|su, sus (de ellos)|pron
+them|=|los, las, les; ellos|pron
+themselves|=|ellos mismos; se|pron
+then|=|entonces; luego|adv
+thence|=|de allí|adv|inglés antiguo (hoy: from there)
+there|=|allí, ahí|adv|there is = hay
+therefore|=|por lo tanto|adv
+these|=|estos, estas|pron
+they|=|ellos, ellas|pron
+thief|=|ladrón|noun
+thing|=|cosa|noun
+things|thing|cosas|noun
+thinking|think|pensando|verb
+thinks|think|piensa|verb
+this|=|este, esta, esto|pron
+those|=|esos, esas, aquellos|pron
+thou|=|tú|pron|inglés antiguo (hoy: you)
+three|=|tres|num
+threw|throw|echó, lanzó|verb
+through|=|por, a través de|prep
+throughout|=|por todo|prep
+thump|=|golpe sordo; ¡pum!|noun
+thy|=|tu, tus|pron|inglés antiguo (hoy: your)
+thyself|=|ti mismo|pron|inglés antiguo (hoy: yourself)
+time|=|tiempo; vez|noun
+tiny|=|diminuto, muy pequeño|adj
+to|=|a; para|prep
+together|=|juntos|adv
+tonight|=|esta noche|adv
+too|=|también; demasiado|adv
+took|take|tomó; llevó|verb
+torn|tear|roto, rasgado|verb
+tortoise|=|tortuga|noun
+touched|touch|tocó|verb
+toward|=|hacia|prep
+towns|town|pueblos|noun
+trail|=|rastro, pista|noun
+tree|=|árbol|noun
+trembling|tremble|temblando|verb
+trick|=|truco, engaño|noun
+trousers|=|pantalones|noun
+true|=|verdadero; cierto|adj
+truth|=|verdad|noun
+tunnel|=|túnel|noun
+turned|turn|se volvió|verb
+two|=|dos|num
+unclean|=|inmundo|adj
+under|=|debajo de|prep
+understands|understand|entiende|verb
+unloose|=|desatar|verb
+unto|=|a; hacia|prep|inglés antiguo (hoy: to)
+up|=|arriba|adv|stand up = levantarse
+upon|=|sobre|prep
+us|=|nos; nosotros|pron
+use|=|usar|verb
+verily|=|de cierto, en verdad|adv|inglés antiguo (hoy: truly)
+very|=|muy|adv
+village|=|pueblo, aldea|noun
+vincent|=|Vincent|name
+visit|=|visita; visitar|noun
+visited|visit|visitó|verb
+voice|=|voz|noun
+vulture|=|buitre|noun
+waited|wait|esperó|verb
+waiting|wait|esperando|verb
+walked|walk|caminó|verb
+walking|walk|caminando|verb
+walks|walk|camina|verb
+wall|=|pared|noun
+want|=|querer|verb
+wanted|want|quería|verb
+was|be|era, estaba; fue|verb
+wast|be|eras, estabas|verb|inglés antiguo (hoy: you were)
+watch|=|reloj (de bolsillo); mirar|noun
+watched|watch|miró, observó|verb
+water|=|agua|noun
+watson|=|Watson|name
+way|=|camino; manera|noun|go thy way = vete
+we|=|nosotros|pron
+wedding|=|boda|noun
+weddings|wedding|bodas|noun
+weeks|week|semanas|noun
+well|=|bien|adv|very well = muy bien
+went|go|fue, se fue|verb
+were|be|eran, estaban; fueron|verb
+what|=|qué; lo que|pron
+when|=|cuando; cuándo|adv
+whence|=|de dónde|adv|inglés antiguo (hoy: from where)
+where|=|donde; dónde|adv
+which|=|que; cuál|pron
+while|=|mientras; rato|conj|a great while = mucho tiempo
+whistle|=|silbido|noun
+white|=|blanco|adj
+who|=|quién; que|pron
+whom|=|a quien; quien|pron
+whose|=|cuyo|pron
+why|=|por qué|adv|that is why = por eso
+wife|=|esposa|noun
+wild|=|silvestre, salvaje|adj|wild honey = miel silvestre
+wilderness|=|desierto|noun
+will|=|(futuro)|verb|he will go = él irá
+wilson|=|Wilson|name
+wilt|will|quieres|verb|inglés antiguo: if thou wilt = si quieres
+window|=|ventana|noun
+wins|win|gana|verb
+with|=|con|prep
+without|=|sin|prep
+witness|=|testigo; testimonio|noun|bear witness = dar testimonio
+woke|wake|se despertó|verb
+wolf|=|lobo|noun
+woman|=|mujer|noun
+women|woman|mujeres|noun
+word|=|palabra; Verbo|noun|the Word = el Verbo (Juan 1)
+words|word|palabras|noun
+wore|wear|llevaba (puesto)|verb
+work|=|trabajo; trabajar|noun
+worked|work|trabajó|verb
+world|=|mundo|noun
+worthy|=|digno|adj
+would|will|(condicional; pasado de will)|verb|they would hear = oirían
+wrapped|wrap|envuelto|verb
+write|=|escribir|verb
+written|write|escrito|verb
+wrong|=|malo; equivocado|adj|what is wrong? = ¿qué pasa?
+ye|=|ustedes, vosotros|pron|inglés antiguo (hoy: you)
+years|year|años|noun
+yellow|=|amarillo|adj
+yes|=|sí|adv
+you|=|tú, usted, ustedes|pron
+you're|be|tú eres, tú estás|contr|= you are
+you've|have|tú has|contr|= you have
+young|=|joven|adj
+your|=|tu, su (de usted)|pron
+zebedee|=|Zebedeo|name

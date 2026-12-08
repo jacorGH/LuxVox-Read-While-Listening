@@ -1,189 +1,205 @@
 {
-  "id": "escandalo-bohemia",
-  "kind": "story",
-  "level": "A2",
-  "title": "Un escándalo en Bohemia",
-  "titleEn": "A Scandal in Bohemia",
-  "source": "Retold in simple Spanish from Arthur Conan Doyle's \"A Scandal in Bohemia\" (1891, public domain).",
-  "recordings": {
-    "note": "The complete original story, read by LibriVox volunteers. It is longer and harder than this retelling, which makes it good listening practice once you know the plot.",
-    "items": [
-      {
-        "lang": "es",
-        "label": "Español · Un escándalo en Bohemia",
-        "by": "Victor Villarraza",
-        "url": "https://archive.org/download/aventurasdesherlockholmes_2110_librivox/aventurasdesherlockholmes_01_doyle_64kb.mp3",
-        "page": "https://archive.org/details/aventurasdesherlockholmes_2110_librivox"
-      },
-      {
-        "lang": "en",
-        "label": "English · A Scandal in Bohemia",
-        "by": "Mark F. Smith",
-        "url": "https://archive.org/download/adventures_sherlockholmes_1007_librivox/adventuresherlockholmes_01_doyle_64kb.mp3",
-        "page": "https://archive.org/details/adventures_sherlockholmes_1007_librivox"
-      }
-    ]
-  },
-  "paragraphs": [
-    [
-      {
-        "es": "Para Sherlock Holmes, ella siempre fue «la mujer».",
-        "en": "To Sherlock Holmes, she was always \"the woman.\""
-      },
-      {
-        "es": "Su nombre era Irene Adler, y fue la única persona que lo venció.",
-        "en": "Her name was Irene Adler, and she was the only person who ever beat him."
-      }
-    ],
-    [
-      {
-        "es": "Una noche, un hombre alto entró en nuestra casa de Baker Street.",
-        "en": "One night, a tall man came into our home on Baker Street."
-      },
-      {
-        "es": "Llevaba una máscara negra y ropa muy rica.",
-        "en": "He wore a black mask and very rich clothes."
-      },
-      {
-        "es": "—Sé quién es usted —dijo Holmes—. Es el rey de Bohemia.",
-        "en": "\"I know who you are,\" said Holmes. \"You are the King of Bohemia.\""
-      },
-      {
-        "es": "El rey se quitó la máscara.",
-        "en": "The king took off his mask."
-      }
-    ],
-    [
-      {
-        "es": "—Voy a casarme con una princesa —explicó—. Pero hace años amé a una cantante, Irene Adler.",
-        "en": "\"I am going to marry a princess,\" he explained. \"But years ago I loved a singer, Irene Adler.\""
-      },
-      {
-        "es": "Ella tiene una fotografía de nosotros dos juntos.",
-        "en": "\"She has a photograph of the two of us together.\""
-      },
-      {
-        "es": "Si la familia de la princesa ve esa foto, no habrá boda.",
-        "en": "\"If the princess's family sees that photo, there will be no wedding.\""
-      },
-      {
-        "es": "Por favor, señor Holmes, encuentre la foto.",
-        "en": "\"Please, Mr. Holmes, find the photo.\""
-      }
-    ],
-    [
-      {
-        "es": "Al día siguiente, Holmes se vistió de viejo sacerdote.",
-        "en": "The next day, Holmes dressed up as an old clergyman."
-      },
-      {
-        "es": "Fue a la casa de Irene Adler y fingió estar herido en la calle.",
-        "en": "He went to Irene Adler's house and pretended to be hurt in the street."
-      },
-      {
-        "es": "Ella, muy amable, lo invitó a entrar para ayudarlo.",
-        "en": "She very kindly invited him in to help him."
-      },
-      {
-        "es": "Entonces yo tiré un cohete de humo por la ventana, y todos gritaron: «¡Fuego!».",
-        "en": "Then I threw a smoke rocket through the window, and everyone shouted: \"Fire!\""
-      }
-    ],
-    [
-      {
-        "es": "Holmes miraba a Irene con atención.",
-        "en": "Holmes watched Irene closely."
-      },
-      {
-        "es": "Cuando una persona cree que hay fuego, corre a salvar lo que más quiere.",
-        "en": "When a person thinks there is a fire, she runs to save what she loves most."
-      },
-      {
-        "es": "Irene corrió a un panel secreto en la pared, al lado de la ventana.",
-        "en": "Irene ran to a secret panel in the wall, next to the window."
-      },
-      {
-        "es": "¡Allí estaba la foto!",
-        "en": "There was the photo!"
-      }
-    ],
-    [
-      {
-        "es": "Esa noche, cuando volvíamos a casa, un joven pasó a nuestro lado.",
-        "en": "That night, as we were walking home, a young man passed by us."
-      },
-      {
-        "es": "—Buenas noches, señor Sherlock Holmes —dijo, y desapareció.",
-        "en": "\"Good night, Mr. Sherlock Holmes,\" he said, and disappeared."
-      },
-      {
-        "es": "Holmes se quedó pensando. Conocía esa voz, pero no sabía de dónde.",
-        "en": "Holmes stood there thinking. He knew that voice, but he did not know from where."
-      }
-    ],
-    [
-      {
-        "es": "A la mañana siguiente, fuimos con el rey a la casa de Irene.",
-        "en": "The next morning, we went with the king to Irene's house."
-      },
-      {
-        "es": "Pero la casa estaba vacía.",
-        "en": "But the house was empty."
-      },
-      {
-        "es": "En el panel secreto había una carta para Holmes.",
-        "en": "In the secret panel there was a letter for Holmes."
-      },
-      {
-        "es": "«Usted es muy inteligente, señor Holmes, pero yo también», decía.",
-        "en": "\"You are very clever, Mr. Holmes, but so am I,\" it said."
-      },
-      {
-        "es": "«Anoche, el joven de la calle era yo. Ya me fui de Inglaterra con mi esposo.",
-        "en": "\"Last night, the young man in the street was me. I have already left England with my husband."
-      },
-      {
-        "es": "No voy a usar la foto. La guardo solo para protegerme».",
-        "en": "I am not going to use the photo. I am keeping it only to protect myself.\""
-      }
-    ],
-    [
-      {
-        "es": "Desde ese día, Holmes nunca se rió de la inteligencia de las mujeres.",
-        "en": "From that day on, Holmes never laughed at the cleverness of women."
-      }
-    ]
-  ],
-  "quiz": [
-    {
-      "q": "¿Qué quería el rey?",
-      "qEn": "What did the king want?",
-      "options": [
-        "Una joya.",
-        "Una fotografía.",
-        "Una princesa nueva."
-      ],
-      "answer": 1
-    },
-    {
-      "q": "¿Cómo encontró Holmes la foto?",
-      "qEn": "How did Holmes find the photo?",
-      "options": [
-        "Con humo y gritos de «¡Fuego!».",
-        "Con la ayuda de la policía.",
-        "Con una carta secreta."
-      ],
-      "answer": 0
-    },
-    {
-      "q": "¿Quién era el joven de la calle?",
-      "qEn": "Who was the young man in the street?",
-      "options": [
-        "Watson.",
-        "El rey.",
-        "Irene Adler."
-      ],
-      "answer": 2
-    }
+ "id": "escandalo-bohemia",
+ "kind": "story",
+ "level": "A2",
+ "title": "Un escándalo en Bohemia",
+ "titleEn": "A Scandal in Bohemia",
+ "source": "Retold in simple Spanish from Arthur Conan Doyle's \"A Scandal in Bohemia\" (1891, public domain).",
+ "recordings": {
+  "note": "The complete original story, read by LibriVox volunteers. It is longer and harder than this retelling, which makes it good listening practice once you know the plot.",
+  "items": [
+   {
+    "lang": "es",
+    "label": "Español · Un escándalo en Bohemia",
+    "by": "Victor Villarraza",
+    "url": "https://archive.org/download/aventurasdesherlockholmes_2110_librivox/aventurasdesherlockholmes_01_doyle_64kb.mp3",
+    "page": "https://archive.org/details/aventurasdesherlockholmes_2110_librivox"
+   },
+   {
+    "lang": "en",
+    "label": "English · A Scandal in Bohemia",
+    "by": "Mark F. Smith",
+    "url": "https://archive.org/download/adventures_sherlockholmes_1007_librivox/adventuresherlockholmes_01_doyle_64kb.mp3",
+    "page": "https://archive.org/details/adventures_sherlockholmes_1007_librivox"
+   }
   ]
+ },
+ "paragraphs": [
+  [
+   {
+    "es": "Para Sherlock Holmes, ella siempre fue «la mujer».",
+    "en": "To Sherlock Holmes, she was always \"the woman.\""
+   },
+   {
+    "es": "Su nombre era Irene Adler, y fue la única persona que lo venció.",
+    "en": "Her name was Irene Adler, and she was the only person who ever beat him."
+   }
+  ],
+  [
+   {
+    "es": "Una noche, un hombre alto entró en nuestra casa de Baker Street.",
+    "en": "One night, a tall man came into our home on Baker Street."
+   },
+   {
+    "es": "Llevaba una máscara negra y ropa muy rica.",
+    "en": "He wore a black mask and very rich clothes."
+   },
+   {
+    "es": "—Sé quién es usted —dijo Holmes—. Es el rey de Bohemia.",
+    "en": "\"I know who you are,\" said Holmes. \"You are the King of Bohemia.\""
+   },
+   {
+    "es": "El rey se quitó la máscara.",
+    "en": "The king took off his mask."
+   }
+  ],
+  [
+   {
+    "es": "—Voy a casarme con una princesa —explicó—. Pero hace años amé a una cantante, Irene Adler.",
+    "en": "\"I am going to marry a princess,\" he explained. \"But years ago I loved a singer, Irene Adler.\""
+   },
+   {
+    "es": "Ella tiene una fotografía de nosotros dos juntos.",
+    "en": "\"She has a photograph of the two of us together.\""
+   },
+   {
+    "es": "Si la familia de la princesa ve esa foto, no habrá boda.",
+    "en": "\"If the princess's family sees that photo, there will be no wedding.\""
+   },
+   {
+    "es": "Por favor, señor Holmes, encuentre la foto.",
+    "en": "\"Please, Mr. Holmes, find the photo.\""
+   }
+  ],
+  [
+   {
+    "es": "Al día siguiente, Holmes se vistió de viejo sacerdote.",
+    "en": "The next day, Holmes dressed up as an old clergyman."
+   },
+   {
+    "es": "Fue a la casa de Irene Adler y fingió estar herido en la calle.",
+    "en": "He went to Irene Adler's house and pretended to be hurt in the street."
+   },
+   {
+    "es": "Ella, muy amable, lo invitó a entrar para ayudarlo.",
+    "en": "She very kindly invited him in to help him."
+   },
+   {
+    "es": "Entonces yo tiré un cohete de humo por la ventana, y todos gritaron: «¡Fuego!».",
+    "en": "Then I threw a smoke rocket through the window, and everyone shouted: \"Fire!\""
+   }
+  ],
+  [
+   {
+    "es": "Holmes miraba a Irene con atención.",
+    "en": "Holmes watched Irene closely."
+   },
+   {
+    "es": "Cuando una persona cree que hay fuego, corre a salvar lo que más quiere.",
+    "en": "When a person thinks there is a fire, she runs to save what she loves most."
+   },
+   {
+    "es": "Irene corrió a un panel secreto en la pared, al lado de la ventana.",
+    "en": "Irene ran to a secret panel in the wall, next to the window."
+   },
+   {
+    "es": "¡Allí estaba la foto!",
+    "en": "There was the photo!"
+   }
+  ],
+  [
+   {
+    "es": "Esa noche, cuando volvíamos a casa, un joven pasó a nuestro lado.",
+    "en": "That night, as we were walking home, a young man passed by us."
+   },
+   {
+    "es": "—Buenas noches, señor Sherlock Holmes —dijo, y desapareció.",
+    "en": "\"Good night, Mr. Sherlock Holmes,\" he said, and disappeared."
+   },
+   {
+    "es": "Holmes se quedó pensando. Conocía esa voz, pero no sabía de dónde.",
+    "en": "Holmes stood there thinking. He knew that voice, but he did not know from where."
+   }
+  ],
+  [
+   {
+    "es": "A la mañana siguiente, fuimos con el rey a la casa de Irene.",
+    "en": "The next morning, we went with the king to Irene's house."
+   },
+   {
+    "es": "Pero la casa estaba vacía.",
+    "en": "But the house was empty."
+   },
+   {
+    "es": "En el panel secreto había una carta para Holmes.",
+    "en": "In the secret panel there was a letter for Holmes."
+   },
+   {
+    "es": "«Usted es muy inteligente, señor Holmes, pero yo también», decía.",
+    "en": "\"You are very clever, Mr. Holmes, but so am I,\" it said."
+   },
+   {
+    "es": "«Anoche, el joven de la calle era yo. Ya me fui de Inglaterra con mi esposo.",
+    "en": "\"Last night, the young man in the street was me. I have already left England with my husband."
+   },
+   {
+    "es": "No voy a usar la foto. La guardo solo para protegerme».",
+    "en": "I am not going to use the photo. I am keeping it only to protect myself.\""
+   }
+  ],
+  [
+   {
+    "es": "Desde ese día, Holmes nunca se rió de la inteligencia de las mujeres.",
+    "en": "From that day on, Holmes never laughed at the cleverness of women."
+   }
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué quería el rey?",
+   "qEn": "What did the king want?",
+   "options": [
+    "Una joya.",
+    "Una fotografía.",
+    "Una princesa nueva."
+   ],
+   "answer": 1,
+   "optionsEn": [
+    "A jewel.",
+    "A photograph.",
+    "A new princess."
+   ]
+  },
+  {
+   "q": "¿Cómo encontró Holmes la foto?",
+   "qEn": "How did Holmes find the photo?",
+   "options": [
+    "Con humo y gritos de «¡Fuego!».",
+    "Con la ayuda de la policía.",
+    "Con una carta secreta."
+   ],
+   "answer": 0,
+   "optionsEn": [
+    "With smoke and shouts of \"Fire!\"",
+    "With help from the police.",
+    "With a secret letter."
+   ]
+  },
+  {
+   "q": "¿Quién era el joven de la calle?",
+   "qEn": "Who was the young man in the street?",
+   "options": [
+    "Watson.",
+    "El rey.",
+    "Irene Adler."
+   ],
+   "answer": 2,
+   "optionsEn": [
+    "Watson.",
+    "The king.",
+    "Irene Adler."
+   ]
+  }
+ ],
+ "sourceEs": "Contado en inglés sencillo, de Arthur Conan Doyle: \"A Scandal in Bohemia\" (1891, dominio público)."
 }

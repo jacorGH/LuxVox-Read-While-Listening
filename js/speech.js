@@ -7,21 +7,25 @@ let all = [];
 const PREFER = {
   es: ['es-MX', 'es-US', 'es-419', 'es-ES'],
   it: ['it-IT'],
+  en: ['en-US', 'en-GB', 'en-AU', 'en-CA'],
   pt: ['pt-BR', 'pt-PT'],
   fr: ['fr-FR', 'fr-CA']
 };
-const DEFAULT_LANG = { es: 'es-MX', it: 'it-IT', pt: 'pt-BR', fr: 'fr-FR' };
+const DEFAULT_LANG = { es: 'es-MX', it: 'it-IT', pt: 'pt-BR', fr: 'fr-FR', en: 'en-US' };
+// The language you're learning: the voice chosen in Settings belongs to it
+let mainVoiceLang = 'es';
+export function setMainLang(l) { mainVoiceLang = l || 'es'; }
 
 export const supported = () => 'speechSynthesis' in window;
 const refresh = () => (all = supported() ? speechSynthesis.getVoices() : []);
 const ofLang = lang => all.filter(v => new RegExp(`^${lang}([-_]|$)`, 'i').test(v.lang));
 
-export function loadVoices() {
+export function loadVoices(lang = mainVoiceLang) {
   return new Promise(resolve => {
     if (!supported()) return resolve([]);
-    if (refresh().length) return resolve(ofLang('es'));
-    speechSynthesis.addEventListener?.('voiceschanged', () => { refresh(); resolve(ofLang('es')); }, { once: true });
-    setTimeout(() => { refresh(); resolve(ofLang('es')); }, 1500);
+    if (refresh().length) return resolve(ofLang(lang));
+    speechSynthesis.addEventListener?.('voiceschanged', () => { refresh(); resolve(ofLang(lang)); }, { once: true });
+    setTimeout(() => { refresh(); resolve(ofLang(lang)); }, 1500);
   });
 }
 
@@ -175,8 +179,8 @@ function speakDevice(text, { rate = 0.85, voice = '', lang = 'es', onboundary, o
   if (!supported()) { onend && setTimeout(onend, 0); return null; }
   if (cancel) speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text.replace(/[—–]/g, ','));
-  // the chosen voice in Settings is a Spanish voice, so only use it for Spanish
-  const v = pickVoice(lang === 'es' ? voice : '', lang);
+  // the voice chosen in Settings is for the language you're learning, so only use it for that language
+  const v = pickVoice(lang === mainVoiceLang ? voice : '', lang);
   if (v) { u.voice = v; u.lang = v.lang; } else u.lang = DEFAULT_LANG[lang] || lang;
   u.rate = rate;
   if (onboundary) u.onboundary = e => { if (e.name === 'word' || e.name === undefined) onboundary(e.charIndex); };

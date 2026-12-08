@@ -1551,6 +1551,979 @@
      "note": ""
     }
    ]
+  },
+  {
+   "id": "en-words",
+   "lang": "en",
+   "flag": "🇺🇸",
+   "title": "Las 100 palabras más comunes",
+   "titleEs": "Top 100 English words",
+   "icon": "🔤",
+   "note": "Las palabras más comunes del inglés. Con estas, reconoces casi la mitad de cada página que lees.",
+   "items": [
+    {
+     "id": "en-w1",
+     "en": "the",
+     "es": "el, la, los, las",
+     "ex": "The dog is big.",
+     "exEs": "El perro es grande."
+    },
+    {
+     "id": "en-w2",
+     "en": "be",
+     "es": "ser, estar",
+     "ex": "I want to be a doctor.",
+     "exEs": "Quiero ser doctor."
+    },
+    {
+     "id": "en-w3",
+     "en": "to",
+     "es": "a; para",
+     "ex": "I go to work at eight.",
+     "exEs": "Voy al trabajo a las ocho."
+    },
+    {
+     "id": "en-w4",
+     "en": "of",
+     "es": "de",
+     "ex": "A cup of coffee, please.",
+     "exEs": "Una taza de café, por favor."
+    },
+    {
+     "id": "en-w5",
+     "en": "and",
+     "es": "y",
+     "ex": "Rice and beans.",
+     "exEs": "Arroz y frijoles."
+    },
+    {
+     "id": "en-w6",
+     "en": "a",
+     "es": "un, una",
+     "ex": "I have a car.",
+     "exEs": "Tengo un carro."
+    },
+    {
+     "id": "en-w7",
+     "en": "in",
+     "es": "en",
+     "ex": "She is in the kitchen.",
+     "exEs": "Ella está en la cocina."
+    },
+    {
+     "id": "en-w8",
+     "en": "that",
+     "es": "que; ese, eso",
+     "ex": "I know that you are tired.",
+     "exEs": "Sé que estás cansado."
+    },
+    {
+     "id": "en-w9",
+     "en": "have",
+     "es": "tener; haber",
+     "ex": "We have two children.",
+     "exEs": "Tenemos dos hijos."
+    },
+    {
+     "id": "en-w10",
+     "en": "I",
+     "es": "yo",
+     "ex": "I am hungry.",
+     "exEs": "Tengo hambre."
+    },
+    {
+     "id": "en-w11",
+     "en": "it",
+     "es": "lo, la; (sujeto)",
+     "ex": "It is cold today.",
+     "exEs": "Hace frío hoy."
+    },
+    {
+     "id": "en-w12",
+     "en": "for",
+     "es": "para; por",
+     "ex": "This gift is for you.",
+     "exEs": "Este regalo es para ti."
+    },
+    {
+     "id": "en-w13",
+     "en": "not",
+     "es": "no",
+     "ex": "I am not ready.",
+     "exEs": "No estoy listo."
+    },
+    {
+     "id": "en-w14",
+     "en": "on",
+     "es": "en, sobre",
+     "ex": "The book is on the table.",
+     "exEs": "El libro está sobre la mesa."
+    },
+    {
+     "id": "en-w15",
+     "en": "with",
+     "es": "con",
+     "ex": "Come with me.",
+     "exEs": "Ven conmigo."
+    },
+    {
+     "id": "en-w16",
+     "en": "he",
+     "es": "él",
+     "ex": "He is my brother.",
+     "exEs": "Él es mi hermano."
+    },
+    {
+     "id": "en-w17",
+     "en": "as",
+     "es": "como",
+     "ex": "She works as a nurse.",
+     "exEs": "Ella trabaja como enfermera."
+    },
+    {
+     "id": "en-w18",
+     "en": "you",
+     "es": "tú, usted, ustedes",
+     "ex": "Do you speak English?",
+     "exEs": "¿Hablas inglés?"
+    },
+    {
+     "id": "en-w19",
+     "en": "do",
+     "es": "hacer; (auxiliar)",
+     "ex": "What do you do?",
+     "exEs": "¿A qué te dedicas?"
+    },
+    {
+     "id": "en-w20",
+     "en": "at",
+     "es": "en; a (la hora)",
+     "ex": "I'm at home.",
+     "exEs": "Estoy en casa."
+    },
+    {
+     "id": "en-w21",
+     "en": "this",
+     "es": "este, esta, esto",
+     "ex": "This is my house.",
+     "exEs": "Esta es mi casa."
+    },
+    {
+     "id": "en-w22",
+     "en": "but",
+     "es": "pero",
+     "ex": "I'm tired, but happy.",
+     "exEs": "Estoy cansado, pero feliz."
+    },
+    {
+     "id": "en-w23",
+     "en": "his",
+     "es": "su (de él)",
+     "ex": "His name is Carlos.",
+     "exEs": "Su nombre es Carlos."
+    },
+    {
+     "id": "en-w24",
+     "en": "by",
+     "es": "por; junto a",
+     "ex": "The house by the river.",
+     "exEs": "La casa junto al río."
+    },
+    {
+     "id": "en-w25",
+     "en": "from",
+     "es": "de, desde",
+     "ex": "I'm from Mexico.",
+     "exEs": "Soy de México."
+    },
+    {
+     "id": "en-w26",
+     "en": "they",
+     "es": "ellos, ellas",
+     "ex": "They live in Texas.",
+     "exEs": "Ellos viven en Texas."
+    },
+    {
+     "id": "en-w27",
+     "en": "we",
+     "es": "nosotros",
+     "ex": "We are friends.",
+     "exEs": "Somos amigos."
+    },
+    {
+     "id": "en-w28",
+     "en": "say",
+     "es": "decir",
+     "ex": "What did you say?",
+     "exEs": "¿Qué dijiste?"
+    },
+    {
+     "id": "en-w29",
+     "en": "her",
+     "es": "ella; su (de ella)",
+     "ex": "I called her yesterday.",
+     "exEs": "La llamé ayer."
+    },
+    {
+     "id": "en-w30",
+     "en": "she",
+     "es": "ella",
+     "ex": "She is a teacher.",
+     "exEs": "Ella es maestra."
+    },
+    {
+     "id": "en-w31",
+     "en": "or",
+     "es": "o",
+     "ex": "Coffee or tea?",
+     "exEs": "¿Café o té?"
+    },
+    {
+     "id": "en-w32",
+     "en": "an",
+     "es": "un, una (antes de vocal)",
+     "ex": "I eat an apple every day.",
+     "exEs": "Como una manzana cada día."
+    },
+    {
+     "id": "en-w33",
+     "en": "will",
+     "es": "(futuro)",
+     "ex": "I will call you tomorrow.",
+     "exEs": "Te llamaré mañana."
+    },
+    {
+     "id": "en-w34",
+     "en": "my",
+     "es": "mi, mis",
+     "ex": "My family is big.",
+     "exEs": "Mi familia es grande."
+    },
+    {
+     "id": "en-w35",
+     "en": "one",
+     "es": "uno, una",
+     "ex": "I have one sister.",
+     "exEs": "Tengo una hermana."
+    },
+    {
+     "id": "en-w36",
+     "en": "all",
+     "es": "todo, todos",
+     "ex": "All the children are here.",
+     "exEs": "Todos los niños están aquí."
+    },
+    {
+     "id": "en-w37",
+     "en": "would",
+     "es": "(condicional)",
+     "ex": "I would like some water.",
+     "exEs": "Me gustaría un poco de agua."
+    },
+    {
+     "id": "en-w38",
+     "en": "there",
+     "es": "allí; hay",
+     "ex": "There is a problem.",
+     "exEs": "Hay un problema."
+    },
+    {
+     "id": "en-w39",
+     "en": "their",
+     "es": "su, sus (de ellos)",
+     "ex": "Their house is new.",
+     "exEs": "Su casa es nueva."
+    },
+    {
+     "id": "en-w40",
+     "en": "what",
+     "es": "qué; lo que",
+     "ex": "What is your name?",
+     "exEs": "¿Cómo te llamas?"
+    },
+    {
+     "id": "en-w41",
+     "en": "so",
+     "es": "así que; tan",
+     "ex": "I was tired, so I slept.",
+     "exEs": "Estaba cansado, así que dormí."
+    },
+    {
+     "id": "en-w42",
+     "en": "up",
+     "es": "arriba",
+     "ex": "Stand up, please.",
+     "exEs": "Levántate, por favor."
+    },
+    {
+     "id": "en-w43",
+     "en": "out",
+     "es": "fuera",
+     "ex": "Let's go out tonight.",
+     "exEs": "Salgamos esta noche."
+    },
+    {
+     "id": "en-w44",
+     "en": "if",
+     "es": "si",
+     "ex": "If it rains, we stay home.",
+     "exEs": "Si llueve, nos quedamos en casa."
+    },
+    {
+     "id": "en-w45",
+     "en": "about",
+     "es": "sobre, acerca de",
+     "ex": "Tell me about your day.",
+     "exEs": "Cuéntame de tu día."
+    },
+    {
+     "id": "en-w46",
+     "en": "who",
+     "es": "quién; que",
+     "ex": "Who is that man?",
+     "exEs": "¿Quién es ese hombre?"
+    },
+    {
+     "id": "en-w47",
+     "en": "get",
+     "es": "conseguir; llegar",
+     "ex": "I get home at six.",
+     "exEs": "Llego a casa a las seis."
+    },
+    {
+     "id": "en-w48",
+     "en": "which",
+     "es": "cuál; que",
+     "ex": "Which one do you want?",
+     "exEs": "¿Cuál quieres?"
+    },
+    {
+     "id": "en-w49",
+     "en": "go",
+     "es": "ir",
+     "ex": "I go to church on Sunday.",
+     "exEs": "Voy a la iglesia el domingo."
+    },
+    {
+     "id": "en-w50",
+     "en": "me",
+     "es": "me, mí",
+     "ex": "Can you help me?",
+     "exEs": "¿Me puedes ayudar?"
+    },
+    {
+     "id": "en-w51",
+     "en": "when",
+     "es": "cuando; cuándo",
+     "ex": "When is your birthday?",
+     "exEs": "¿Cuándo es tu cumpleaños?"
+    },
+    {
+     "id": "en-w52",
+     "en": "make",
+     "es": "hacer",
+     "ex": "I make breakfast every morning.",
+     "exEs": "Hago el desayuno cada mañana."
+    },
+    {
+     "id": "en-w53",
+     "en": "can",
+     "es": "poder",
+     "ex": "I can swim.",
+     "exEs": "Sé nadar."
+    },
+    {
+     "id": "en-w54",
+     "en": "like",
+     "es": "gustar; como",
+     "ex": "I like this song.",
+     "exEs": "Me gusta esta canción."
+    },
+    {
+     "id": "en-w55",
+     "en": "time",
+     "es": "tiempo; vez",
+     "ex": "I don't have time.",
+     "exEs": "No tengo tiempo."
+    },
+    {
+     "id": "en-w56",
+     "en": "no",
+     "es": "no; ningún",
+     "ex": "No, thank you.",
+     "exEs": "No, gracias."
+    },
+    {
+     "id": "en-w57",
+     "en": "just",
+     "es": "solo; justo",
+     "ex": "Just a moment, please.",
+     "exEs": "Un momento, por favor."
+    },
+    {
+     "id": "en-w58",
+     "en": "him",
+     "es": "él, lo, le",
+     "ex": "I saw him at the store.",
+     "exEs": "Lo vi en la tienda."
+    },
+    {
+     "id": "en-w59",
+     "en": "know",
+     "es": "saber; conocer",
+     "ex": "I don't know.",
+     "exEs": "No sé."
+    },
+    {
+     "id": "en-w60",
+     "en": "take",
+     "es": "tomar; llevar",
+     "ex": "Take the bus.",
+     "exEs": "Toma el autobús."
+    },
+    {
+     "id": "en-w61",
+     "en": "people",
+     "es": "gente, personas",
+     "ex": "Many people live here.",
+     "exEs": "Mucha gente vive aquí."
+    },
+    {
+     "id": "en-w62",
+     "en": "into",
+     "es": "en, dentro de",
+     "ex": "Come into the house.",
+     "exEs": "Entra a la casa."
+    },
+    {
+     "id": "en-w63",
+     "en": "year",
+     "es": "año",
+     "ex": "I have lived here for one year.",
+     "exEs": "He vivido aquí un año."
+    },
+    {
+     "id": "en-w64",
+     "en": "your",
+     "es": "tu, su (de usted)",
+     "ex": "What is your phone number?",
+     "exEs": "¿Cuál es tu número de teléfono?"
+    },
+    {
+     "id": "en-w65",
+     "en": "good",
+     "es": "bueno",
+     "ex": "Good morning!",
+     "exEs": "¡Buenos días!"
+    },
+    {
+     "id": "en-w66",
+     "en": "some",
+     "es": "algunos; un poco de",
+     "ex": "I need some help.",
+     "exEs": "Necesito un poco de ayuda."
+    },
+    {
+     "id": "en-w67",
+     "en": "could",
+     "es": "podría; podía",
+     "ex": "Could you repeat that?",
+     "exEs": "¿Podría repetir eso?"
+    },
+    {
+     "id": "en-w68",
+     "en": "them",
+     "es": "los, las, les; ellos",
+     "ex": "I love them.",
+     "exEs": "Los quiero."
+    },
+    {
+     "id": "en-w69",
+     "en": "see",
+     "es": "ver",
+     "ex": "See you later!",
+     "exEs": "¡Nos vemos!"
+    },
+    {
+     "id": "en-w70",
+     "en": "other",
+     "es": "otro",
+     "ex": "The other car is red.",
+     "exEs": "El otro carro es rojo."
+    },
+    {
+     "id": "en-w71",
+     "en": "than",
+     "es": "que (al comparar)",
+     "ex": "She is taller than me.",
+     "exEs": "Ella es más alta que yo."
+    },
+    {
+     "id": "en-w72",
+     "en": "then",
+     "es": "entonces; luego",
+     "ex": "First eat, then play.",
+     "exEs": "Primero come, luego juega."
+    },
+    {
+     "id": "en-w73",
+     "en": "now",
+     "es": "ahora",
+     "ex": "I am busy now.",
+     "exEs": "Ahora estoy ocupado."
+    },
+    {
+     "id": "en-w74",
+     "en": "look",
+     "es": "mirar",
+     "ex": "Look at the sky!",
+     "exEs": "¡Mira el cielo!"
+    },
+    {
+     "id": "en-w75",
+     "en": "only",
+     "es": "solo, solamente",
+     "ex": "I only have five dollars.",
+     "exEs": "Solo tengo cinco dólares."
+    },
+    {
+     "id": "en-w76",
+     "en": "come",
+     "es": "venir",
+     "ex": "Come here, please.",
+     "exEs": "Ven aquí, por favor."
+    },
+    {
+     "id": "en-w77",
+     "en": "its",
+     "es": "su (de una cosa o animal)",
+     "ex": "The dog wants its food.",
+     "exEs": "El perro quiere su comida."
+    },
+    {
+     "id": "en-w78",
+     "en": "over",
+     "es": "sobre; terminado",
+     "ex": "The game is over.",
+     "exEs": "El partido terminó."
+    },
+    {
+     "id": "en-w79",
+     "en": "think",
+     "es": "pensar, creer",
+     "ex": "I think so.",
+     "exEs": "Creo que sí."
+    },
+    {
+     "id": "en-w80",
+     "en": "also",
+     "es": "también",
+     "ex": "I also speak Spanish.",
+     "exEs": "También hablo español."
+    },
+    {
+     "id": "en-w81",
+     "en": "back",
+     "es": "de vuelta; espalda",
+     "ex": "I'll be right back.",
+     "exEs": "Ya vuelvo."
+    },
+    {
+     "id": "en-w82",
+     "en": "after",
+     "es": "después de",
+     "ex": "After work, I go home.",
+     "exEs": "Después del trabajo, voy a casa."
+    },
+    {
+     "id": "en-w83",
+     "en": "use",
+     "es": "usar",
+     "ex": "Can I use your phone?",
+     "exEs": "¿Puedo usar tu teléfono?"
+    },
+    {
+     "id": "en-w84",
+     "en": "two",
+     "es": "dos",
+     "ex": "I have two dogs.",
+     "exEs": "Tengo dos perros."
+    },
+    {
+     "id": "en-w85",
+     "en": "how",
+     "es": "cómo",
+     "ex": "How are you?",
+     "exEs": "¿Cómo estás?"
+    },
+    {
+     "id": "en-w86",
+     "en": "our",
+     "es": "nuestro",
+     "ex": "This is our son.",
+     "exEs": "Este es nuestro hijo."
+    },
+    {
+     "id": "en-w87",
+     "en": "work",
+     "es": "trabajo; trabajar",
+     "ex": "I work every day.",
+     "exEs": "Trabajo todos los días."
+    },
+    {
+     "id": "en-w88",
+     "en": "first",
+     "es": "primero",
+     "ex": "This is my first time here.",
+     "exEs": "Es mi primera vez aquí."
+    },
+    {
+     "id": "en-w89",
+     "en": "well",
+     "es": "bien",
+     "ex": "I don't feel well.",
+     "exEs": "No me siento bien."
+    },
+    {
+     "id": "en-w90",
+     "en": "way",
+     "es": "camino; manera",
+     "ex": "This is the way home.",
+     "exEs": "Este es el camino a casa."
+    },
+    {
+     "id": "en-w91",
+     "en": "even",
+     "es": "incluso, aun",
+     "ex": "Even the children know it.",
+     "exEs": "Hasta los niños lo saben."
+    },
+    {
+     "id": "en-w92",
+     "en": "new",
+     "es": "nuevo",
+     "ex": "I have a new job.",
+     "exEs": "Tengo un trabajo nuevo."
+    },
+    {
+     "id": "en-w93",
+     "en": "want",
+     "es": "querer",
+     "ex": "I want to learn English.",
+     "exEs": "Quiero aprender inglés."
+    },
+    {
+     "id": "en-w94",
+     "en": "because",
+     "es": "porque",
+     "ex": "I'm late because of the traffic.",
+     "exEs": "Llego tarde por el tráfico."
+    },
+    {
+     "id": "en-w95",
+     "en": "any",
+     "es": "algún, ningún",
+     "ex": "Do you have any questions?",
+     "exEs": "¿Tienes alguna pregunta?"
+    },
+    {
+     "id": "en-w96",
+     "en": "these",
+     "es": "estos, estas",
+     "ex": "These shoes are new.",
+     "exEs": "Estos zapatos son nuevos."
+    },
+    {
+     "id": "en-w97",
+     "en": "give",
+     "es": "dar",
+     "ex": "Give me a minute.",
+     "exEs": "Dame un minuto."
+    },
+    {
+     "id": "en-w98",
+     "en": "day",
+     "es": "día",
+     "ex": "Have a nice day!",
+     "exEs": "¡Que tengas un buen día!"
+    },
+    {
+     "id": "en-w99",
+     "en": "most",
+     "es": "la mayoría; el más",
+     "ex": "Most people agree.",
+     "exEs": "La mayoría de la gente está de acuerdo."
+    },
+    {
+     "id": "en-w100",
+     "en": "us",
+     "es": "nos; nosotros",
+     "ex": "Come with us.",
+     "exEs": "Ven con nosotros."
+    }
+   ]
+  },
+  {
+   "id": "en-phrases",
+   "lang": "en",
+   "flag": "🇺🇸",
+   "title": "50 frases esenciales",
+   "titleEs": "50 essential phrases",
+   "icon": "💬",
+   "note": "Frases de todos los días: saludos, compras, comidas y pedir ayuda.",
+   "build": true,
+   "items": [
+    {
+     "id": "en-p1",
+     "en": "Hello.",
+     "es": "Hola."
+    },
+    {
+     "id": "en-p2",
+     "en": "Good morning.",
+     "es": "Buenos días."
+    },
+    {
+     "id": "en-p3",
+     "en": "Good afternoon.",
+     "es": "Buenas tardes."
+    },
+    {
+     "id": "en-p4",
+     "en": "Good night.",
+     "es": "Buenas noches."
+    },
+    {
+     "id": "en-p5",
+     "en": "How are you?",
+     "es": "¿Cómo estás?"
+    },
+    {
+     "id": "en-p6",
+     "en": "Fine, thanks. And you?",
+     "es": "Bien, gracias. ¿Y tú?"
+    },
+    {
+     "id": "en-p7",
+     "en": "How's it going?",
+     "es": "¿Qué tal?"
+    },
+    {
+     "id": "en-p8",
+     "en": "My name is Ana.",
+     "es": "Me llamo Ana."
+    },
+    {
+     "id": "en-p9",
+     "en": "What's your name?",
+     "es": "¿Cómo te llamas?"
+    },
+    {
+     "id": "en-p10",
+     "en": "Nice to meet you.",
+     "es": "Mucho gusto."
+    },
+    {
+     "id": "en-p11",
+     "en": "Please.",
+     "es": "Por favor."
+    },
+    {
+     "id": "en-p12",
+     "en": "Thank you.",
+     "es": "Gracias."
+    },
+    {
+     "id": "en-p13",
+     "en": "Thank you very much.",
+     "es": "Muchas gracias."
+    },
+    {
+     "id": "en-p14",
+     "en": "You're welcome.",
+     "es": "De nada."
+    },
+    {
+     "id": "en-p15",
+     "en": "I'm sorry.",
+     "es": "Lo siento."
+    },
+    {
+     "id": "en-p16",
+     "en": "Excuse me.",
+     "es": "Perdón. / Con permiso."
+    },
+    {
+     "id": "en-p17",
+     "en": "Yes, of course.",
+     "es": "Sí, claro."
+    },
+    {
+     "id": "en-p18",
+     "en": "I don't know.",
+     "es": "No sé."
+    },
+    {
+     "id": "en-p19",
+     "en": "I don't understand.",
+     "es": "No entiendo."
+    },
+    {
+     "id": "en-p20",
+     "en": "Can you repeat that, please?",
+     "es": "¿Puede repetir, por favor?"
+    },
+    {
+     "id": "en-p21",
+     "en": "Slower, please.",
+     "es": "Más despacio, por favor."
+    },
+    {
+     "id": "en-p22",
+     "en": "Do you speak Spanish?",
+     "es": "¿Habla español?"
+    },
+    {
+     "id": "en-p23",
+     "en": "I speak a little English.",
+     "es": "Hablo un poco de inglés."
+    },
+    {
+     "id": "en-p24",
+     "en": "I'm learning English.",
+     "es": "Estoy aprendiendo inglés."
+    },
+    {
+     "id": "en-p25",
+     "en": "How do you say this in English?",
+     "es": "¿Cómo se dice esto en inglés?"
+    },
+    {
+     "id": "en-p26",
+     "en": "What does this mean?",
+     "es": "¿Qué significa esto?"
+    },
+    {
+     "id": "en-p27",
+     "en": "Where is the bathroom?",
+     "es": "¿Dónde está el baño?"
+    },
+    {
+     "id": "en-p28",
+     "en": "How much does it cost?",
+     "es": "¿Cuánto cuesta?"
+    },
+    {
+     "id": "en-p29",
+     "en": "The check, please.",
+     "es": "La cuenta, por favor."
+    },
+    {
+     "id": "en-p30",
+     "en": "I want a coffee.",
+     "es": "Quiero un café."
+    },
+    {
+     "id": "en-p31",
+     "en": "I'm hungry.",
+     "es": "Tengo hambre."
+    },
+    {
+     "id": "en-p32",
+     "en": "I'm thirsty.",
+     "es": "Tengo sed."
+    },
+    {
+     "id": "en-p33",
+     "en": "I need help.",
+     "es": "Necesito ayuda."
+    },
+    {
+     "id": "en-p34",
+     "en": "Can you help me?",
+     "es": "¿Me puede ayudar?"
+    },
+    {
+     "id": "en-p35",
+     "en": "What time is it?",
+     "es": "¿Qué hora es?"
+    },
+    {
+     "id": "en-p36",
+     "en": "Where are you from?",
+     "es": "¿De dónde eres?"
+    },
+    {
+     "id": "en-p37",
+     "en": "I'm from Mexico.",
+     "es": "Soy de México."
+    },
+    {
+     "id": "en-p38",
+     "en": "I like it.",
+     "es": "Me gusta."
+    },
+    {
+     "id": "en-p39",
+     "en": "I don't like it.",
+     "es": "No me gusta."
+    },
+    {
+     "id": "en-p40",
+     "en": "How beautiful!",
+     "es": "¡Qué bonito!"
+    },
+    {
+     "id": "en-p41",
+     "en": "Enjoy your meal!",
+     "es": "¡Buen provecho!"
+    },
+    {
+     "id": "en-p42",
+     "en": "Bless you!",
+     "es": "¡Salud! (al estornudar)"
+    },
+    {
+     "id": "en-p43",
+     "en": "See you later.",
+     "es": "Hasta luego."
+    },
+    {
+     "id": "en-p44",
+     "en": "See you tomorrow.",
+     "es": "Hasta mañana."
+    },
+    {
+     "id": "en-p45",
+     "en": "Goodbye.",
+     "es": "Adiós."
+    },
+    {
+     "id": "en-p46",
+     "en": "See you.",
+     "es": "Nos vemos."
+    },
+    {
+     "id": "en-p47",
+     "en": "Have a good day.",
+     "es": "Que tengas un buen día."
+    },
+    {
+     "id": "en-p48",
+     "en": "Merry Christmas!",
+     "es": "¡Feliz Navidad!"
+    },
+    {
+     "id": "en-p49",
+     "en": "God bless you.",
+     "es": "Que Dios te bendiga."
+    },
+    {
+     "id": "en-p50",
+     "en": "Where do you live?",
+     "es": "¿Dónde vives?"
+    }
+   ]
   }
  ]
 }

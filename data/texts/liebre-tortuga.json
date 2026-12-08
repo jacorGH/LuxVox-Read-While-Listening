@@ -1,120 +1,136 @@
 {
-  "id": "liebre-tortuga",
-  "kind": "story",
-  "level": "A1",
-  "title": "La liebre y la tortuga",
-  "titleEn": "The Tortoise and the Hare",
-  "source": "Retold in simple Spanish from Aesop's Fables (public domain).",
-  "paragraphs": [
-    [
-      {
-        "es": "La liebre es muy rápida. Corre todo el día.",
-        "en": "The hare is very fast. She runs all day."
-      },
-      {
-        "es": "La tortuga es muy lenta. Camina despacio.",
-        "en": "The tortoise is very slow. She walks slowly."
-      },
-      {
-        "es": "—¡Qué lenta eres! —dice la liebre, y se ríe.",
-        "en": "\"How slow you are!\" says the hare, and she laughs."
-      }
-    ],
-    [
-      {
-        "es": "—Vamos a hacer una carrera —dice la tortuga.",
-        "en": "\"Let's have a race,\" says the tortoise."
-      },
-      {
-        "es": "La liebre se ríe otra vez. —¿Una carrera? ¿Tú y yo? ¡Muy bien!",
-        "en": "The hare laughs again. \"A race? You and me? Very well!\""
-      },
-      {
-        "es": "Todos los animales vienen a ver la carrera.",
-        "en": "All the animals come to see the race."
-      },
-      {
-        "es": "El zorro dice: —¡Uno, dos, tres! ¡Ya!",
-        "en": "The fox says: \"One, two, three! Go!\""
-      }
-    ],
-    [
-      {
-        "es": "La liebre corre muy rápido. En un momento, ya no ve a la tortuga.",
-        "en": "The hare runs very fast. In a moment, she can't see the tortoise anymore."
-      },
-      {
-        "es": "—Tengo mucho tiempo —piensa—. Voy a dormir un poco.",
-        "en": "\"I have lots of time,\" she thinks. \"I'm going to sleep a little.\""
-      },
-      {
-        "es": "Se acuesta debajo de un árbol y duerme.",
-        "en": "She lies down under a tree and sleeps."
-      }
-    ],
-    [
-      {
-        "es": "La tortuga camina y camina. No para nunca.",
-        "en": "The tortoise walks and walks. She never stops."
-      },
-      {
-        "es": "Pasa al lado de la liebre, que duerme.",
-        "en": "She passes the hare, who is asleep."
-      },
-      {
-        "es": "Por fin, la liebre abre los ojos. ¡Ay, no!",
-        "en": "At last, the hare opens her eyes. Oh, no!"
-      },
-      {
-        "es": "Corre muy rápido, pero es tarde.",
-        "en": "She runs very fast, but it's too late."
-      },
-      {
-        "es": "La tortuga ya está en la meta. ¡Gana la carrera!",
-        "en": "The tortoise is already at the finish line. She wins the race!"
-      }
-    ],
-    [
-      {
-        "es": "Los animales gritan: —¡Bravo, tortuga!",
-        "en": "The animals shout: \"Bravo, tortoise!\""
-      },
-      {
-        "es": "Despacio y sin parar, se llega lejos.",
-        "en": "Slowly and without stopping, you go far."
-      }
-    ]
+ "id": "liebre-tortuga",
+ "kind": "story",
+ "level": "A1",
+ "title": "La liebre y la tortuga",
+ "titleEn": "The Tortoise and the Hare",
+ "source": "Retold in simple Spanish from Aesop's Fables (public domain).",
+ "paragraphs": [
+  [
+   {
+    "es": "La liebre es muy rápida. Corre todo el día.",
+    "en": "The hare is very fast. She runs all day."
+   },
+   {
+    "es": "La tortuga es muy lenta. Camina despacio.",
+    "en": "The tortoise is very slow. She walks slowly."
+   },
+   {
+    "es": "—¡Qué lenta eres! —dice la liebre, y se ríe.",
+    "en": "\"How slow you are!\" says the hare, and she laughs."
+   }
   ],
-  "quiz": [
-    {
-      "q": "¿Por qué duerme la liebre?",
-      "qEn": "Why does the hare sleep?",
-      "options": [
-        "Cree que tiene mucho tiempo.",
-        "Está enferma.",
-        "Es de noche."
-      ],
-      "answer": 0
-    },
-    {
-      "q": "¿Quién gana la carrera?",
-      "qEn": "Who wins the race?",
-      "options": [
-        "El zorro.",
-        "La tortuga.",
-        "La liebre."
-      ],
-      "answer": 1
-    },
-    {
-      "q": "¿Cuál es la lección?",
-      "qEn": "What is the lesson?",
-      "options": [
-        "El más rápido siempre gana.",
-        "Hay que dormir mucho.",
-        "Despacio y sin parar, se llega lejos."
-      ],
-      "answer": 2
-    }
+  [
+   {
+    "es": "—Vamos a hacer una carrera —dice la tortuga.",
+    "en": "\"Let's have a race,\" says the tortoise."
+   },
+   {
+    "es": "La liebre se ríe otra vez. —¿Una carrera? ¿Tú y yo? ¡Muy bien!",
+    "en": "The hare laughs again. \"A race? You and me? Very well!\""
+   },
+   {
+    "es": "Todos los animales vienen a ver la carrera.",
+    "en": "All the animals come to see the race."
+   },
+   {
+    "es": "El zorro dice: —¡Uno, dos, tres! ¡Ya!",
+    "en": "The fox says: \"One, two, three! Go!\""
+   }
+  ],
+  [
+   {
+    "es": "La liebre corre muy rápido. En un momento, ya no ve a la tortuga.",
+    "en": "The hare runs very fast. In a moment, she can't see the tortoise anymore."
+   },
+   {
+    "es": "—Tengo mucho tiempo —piensa—. Voy a dormir un poco.",
+    "en": "\"I have lots of time,\" she thinks. \"I'm going to sleep a little.\""
+   },
+   {
+    "es": "Se acuesta debajo de un árbol y duerme.",
+    "en": "She lies down under a tree and sleeps."
+   }
+  ],
+  [
+   {
+    "es": "La tortuga camina y camina. No para nunca.",
+    "en": "The tortoise walks and walks. She never stops."
+   },
+   {
+    "es": "Pasa al lado de la liebre, que duerme.",
+    "en": "She passes the hare, who is asleep."
+   },
+   {
+    "es": "Por fin, la liebre abre los ojos. ¡Ay, no!",
+    "en": "At last, the hare opens her eyes. Oh, no!"
+   },
+   {
+    "es": "Corre muy rápido, pero es tarde.",
+    "en": "She runs very fast, but it's too late."
+   },
+   {
+    "es": "La tortuga ya está en la meta. ¡Gana la carrera!",
+    "en": "The tortoise is already at the finish line. She wins the race!"
+   }
+  ],
+  [
+   {
+    "es": "Los animales gritan: —¡Bravo, tortuga!",
+    "en": "The animals shout: \"Bravo, tortoise!\""
+   },
+   {
+    "es": "Despacio y sin parar, se llega lejos.",
+    "en": "Slowly and without stopping, you go far."
+   }
   ]
+ ],
+ "quiz": [
+  {
+   "q": "¿Por qué duerme la liebre?",
+   "qEn": "Why does the hare sleep?",
+   "options": [
+    "Cree que tiene mucho tiempo.",
+    "Está enferma.",
+    "Es de noche."
+   ],
+   "answer": 0,
+   "optionsEn": [
+    "She thinks she has lots of time.",
+    "She is sick.",
+    "It is night."
+   ]
+  },
+  {
+   "q": "¿Quién gana la carrera?",
+   "qEn": "Who wins the race?",
+   "options": [
+    "El zorro.",
+    "La tortuga.",
+    "La liebre."
+   ],
+   "answer": 1,
+   "optionsEn": [
+    "The fox.",
+    "The tortoise.",
+    "The hare."
+   ]
+  },
+  {
+   "q": "¿Cuál es la lección?",
+   "qEn": "What is the lesson?",
+   "options": [
+    "El más rápido siempre gana.",
+    "Hay que dormir mucho.",
+    "Despacio y sin parar, se llega lejos."
+   ],
+   "answer": 2,
+   "optionsEn": [
+    "The fastest always wins.",
+    "You must sleep a lot.",
+    "Slow and steady wins the race."
+   ]
+  }
+ ],
+ "sourceEs": "Contado en inglés sencillo, a partir de las Fábulas de Esopo (dominio público)."
 }

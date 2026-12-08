@@ -449,3 +449,20 @@ body[data-lang="it"] { --accent: #17734a; --accent-ink: #fff; --play-bg: rgba(23
 .rv-card .big-play{margin:8px auto 4px}
 .wr-sent{font-weight:500;font-size:16px;white-space:normal}
 .sh-result .sp-words{font-size:17px;text-align:left;font-weight:600;line-height:1.4}
+
+/* ---------- v0.14: English for Spanish speakers ---------- */
+body[data-lang="en"] { --accent: #1d5fa6; --accent-ink: #fff; --play-bg: rgba(29, 95, 166, .12); --new-line: rgba(29, 95, 166, .45); }
+@media (prefers-color-scheme: dark) {
+  body[data-lang="en"] { --accent: #7db3f5; --accent-ink: #0c1d33; --play-bg: rgba(125, 179, 245, .14); --new-line: rgba(125, 179, 245, .5); }
+}
+.plan-row[data-lang="en"] .bar i { background: #1d5fa6; }
+.share-box { margin-top: 14px; }
+.share-box .btn-row { flex-wrap: wrap; }
+.welcome { align-items: center; }
+.welcome .sheet { border-radius: 22px; margin: 16px; max-width: 420px; }
+.welcome-head { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 4px; }
+.welcome-head .logo { width: 44px; height: 44px; }
+.welcome-head h3 { margin: 0; }
+.welcome-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px; margin-top: 10px; }
+.welcome-btn b { font-size: 18px; }
+.welcome-btn small { font-size: 13px; opacity: .85; font-weight: 500; }

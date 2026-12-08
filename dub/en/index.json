@@ -1,0 +1,128 @@
+{
+ "language": "en",
+ "project": "luxvox",
+ "note": "Made by tools/make-dub.mjs. Load this in TTS Studio (Whole project), record, export and unzip into the LuxVox folder: recordings go in audio/en/.",
+ "cast": "voices.json",
+ "batches": [
+  {
+   "file": "leon-raton.json",
+   "title": "The Lion and the Mouse · El león y el ratón",
+   "lines": 23
+  },
+  {
+   "file": "liebre-tortuga.json",
+   "title": "The Tortoise and the Hare · La liebre y la tortuga",
+   "lines": 17
+  },
+  {
+   "file": "pastorcito-mentiroso.json",
+   "title": "The Boy Who Cried Wolf · El pastorcito mentiroso",
+   "lines": 16
+  },
+  {
+   "file": "zapatero-duendes.json",
+   "title": "The Elves and the Shoemaker · El zapatero y los duendes",
+   "lines": 19
+  },
+  {
+   "file": "corazon-delator.json",
+   "title": "The Tell-Tale Heart · El corazón delator",
+   "lines": 32
+  },
+  {
+   "file": "liga-pelirrojos.json",
+   "title": "The Red-Headed League · La liga de los pelirrojos",
+   "lines": 29
+  },
+  {
+   "file": "escandalo-bohemia.json",
+   "title": "A Scandal in Bohemia · Un escándalo en Bohemia",
+   "lines": 28
+  },
+  {
+   "file": "carbunclo-azul.json",
+   "title": "The Blue Carbuncle · El carbunclo azul",
+   "lines": 27
+  },
+  {
+   "file": "banda-lunares.json",
+   "title": "The Speckled Band · La banda de lunares",
+   "lines": 31
+  },
+  {
+   "file": "marcos-1.json",
+   "title": "Mark 1 · Marcos 1",
+   "lines": 45
+  },
+  {
+   "file": "juan-1.json",
+   "title": "John 1 · Juan 1",
+   "lines": 51
+  },
+  {
+   "file": "practice-en.json",
+   "title": "Practice · Práctica: palabras y frases",
+   "lines": 246
+  },
+  {
+   "file": "leon-raton-woman.json",
+   "title": "The Lion and the Mouse · El león y el ratón · woman’s voice",
+   "lines": 23
+  },
+  {
+   "file": "liebre-tortuga-woman.json",
+   "title": "The Tortoise and the Hare · La liebre y la tortuga · woman’s voice",
+   "lines": 17
+  },
+  {
+   "file": "pastorcito-mentiroso-woman.json",
+   "title": "The Boy Who Cried Wolf · El pastorcito mentiroso · woman’s voice",
+   "lines": 16
+  },
+  {
+   "file": "zapatero-duendes-woman.json",
+   "title": "The Elves and the Shoemaker · El zapatero y los duendes · woman’s voice",
+   "lines": 19
+  },
+  {
+   "file": "corazon-delator-woman.json",
+   "title": "The Tell-Tale Heart · El corazón delator · woman’s voice",
+   "lines": 32
+  },
+  {
+   "file": "liga-pelirrojos-woman.json",
+   "title": "The Red-Headed League · La liga de los pelirrojos · woman’s voice",
+   "lines": 29
+  },
+  {
+   "file": "escandalo-bohemia-woman.json",
+   "title": "A Scandal in Bohemia · Un escándalo en Bohemia · woman’s voice",
+   "lines": 28
+  },
+  {
+   "file": "carbunclo-azul-woman.json",
+   "title": "The Blue Carbuncle · El carbunclo azul · woman’s voice",
+   "lines": 27
+  },
+  {
+   "file": "banda-lunares-woman.json",
+   "title": "The Speckled Band · La banda de lunares · woman’s voice",
+   "lines": 31
+  },
+  {
+   "file": "marcos-1-woman.json",
+   "title": "Mark 1 · Marcos 1 · woman’s voice",
+   "lines": 45
+  },
+  {
+   "file": "juan-1-woman.json",
+   "title": "John 1 · Juan 1 · woman’s voice",
+   "lines": 51
+  },
+  {
+   "file": "practice-en-man.json",
+   "title": "Practice · Práctica: palabras y frases · man’s voice",
+   "lines": 246
+  }
+ ]
+}

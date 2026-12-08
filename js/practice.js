@@ -1,7 +1,9 @@
 // Practice tab: top words, essential phrases and your own words, in four quick game modes.
 import { S, save, settings } from './store.js';
 import * as store from './store.js';
-import { lookup, loadDict } from './data.js';
+import { lookup, loadDict, wordKey, splitKey } from './data.js';
+import { t, tn } from './i18n.js';
+import { mainLang, secondLang, learnsEnglish, langName } from './langs.js';
 import { newCard } from './fsrs.js';
 import { pronounce } from './syllables.js';
 import * as speech from './speech.js';
@@ -13,12 +15,15 @@ const loadPractice = async () => {
   practiceData = await (await fetch('data/practice.json')).json();
   for (const d of practiceData.decks) {
     d.lang = d.lang || 'es';
-    for (const it of d.items) if (!it.es && it[d.lang]) it.es = it[d.lang];
+    // English decks keep the English in .en and the Spanish meaning in .es. Here, as everywhere in Practice,
+    // .es is "what you're learning" and .en "what it means", so they swap.
+    if (d.lang === 'en') for (const it of d.items) { const m = it.es; it.es = it.en; it.en = m; it.exEn = it.exEs; }
+    else for (const it of d.items) if (!it.es && it[d.lang]) it.es = it[d.lang];
   }
   return practiceData;
 };
-const LANG_NAMES = { es: '🇪🇸 Español', it: '🇮🇹 Italiano' };
-export const REC_LANG = { es: 'es-MX', it: 'it-IT' };
+const LANG_NAMES = { es: '🇪🇸 Español', it: '🇮🇹 Italiano', en: '🇺🇸 English' };
+export const REC_LANG = { es: 'es-MX', it: 'it-IT', en: 'en-US' };
 
 const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const mastery = id => S().practice[id] || { c: 0, r: 0, w: 0 };
@@ -32,21 +37,23 @@ function record(id, ok) {
   save();
 }
 
-// "Your words": everything you've marked Learn or known, with a meaning
-function yourWordsDeck() {
+// "Your words": everything in the main language you've marked Learn or known, with a meaning
+function yourWordsDeck(main = 'es') {
   const items = [];
   for (const [k, w] of Object.entries(S().words)) {
-    if (/^[a-z]{2}:/.test(k)) continue;                 // words from other languages' texts
+    const sk = splitKey(k);
+    if (sk.lang !== main) continue;                      // words from other languages' texts
     const e = w.ctx?.g ? { en: w.ctx.g[1], pos: w.ctx.g[2] } : lookup(k);
     const en = e?.en || S().custom[k];
-    if (!en || e?.pos === 'name') continue;
-    items.push({ id: 'mine:' + k, es: k, en, ex: w.ctx?.es, exEn: w.ctx?.en, key: k });
+    if (!en || e?.pos === 'name' || /'/.test(sk.k)) continue;
+    items.push({ id: 'mine:' + k, es: sk.k, en, ex: w.ctx?.es, exEn: w.ctx?.en, key: k });
   }
+  if (main === 'en') return { id: 'mine', lang: 'en', flag: '🇺🇸', title: 'Tus palabras', titleEs: 'Your words', icon: '⭐', note: 'Las palabras que tocaste al leer: las que elegiste aprender y las que ya sabes.', items };
   return { id: 'mine', lang: 'es', flag: '🇪🇸', title: 'Your words', titleEs: 'Tus palabras', icon: '⭐', note: 'Words you tapped while reading: the ones you chose to Learn and the ones you marked as known.', items };
 }
 
 const MODES = [
-  { id: 'cards', icon: '🃏', name: 'Flashcards', desc: 'See it, say it, flip it' },
+  { id: 'cards', icon: '🃏', name: 'Flashcards', desc: 'See it, say it, flip it' },   // (translated where shown)
   { id: 'quiz', icon: '✅', name: 'Quiz', desc: 'Pick the meaning' },
   { id: 'listen', icon: '🎧', name: 'Listen', desc: 'Hear it, pick the meaning' },
   { id: 'build', icon: '🧩', name: 'Build', desc: 'Put the words in order', only: d => d.build },
@@ -55,8 +62,13 @@ const MODES = [
 
 /* ---------- pronunciation helpers ---------- */
 export const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-const DIGITS = { 0: 'cero', 1: 'uno', 2: 'dos', 3: 'tres', 4: 'cuatro', 5: 'cinco', 6: 'seis', 7: 'siete', 8: 'ocho', 9: 'nueve', 10: 'diez' };
-const normSay = s => norm(String(s).replace(/\d+/g, d => DIGITS[d] || d));
+const DIGITS = {
+  es: { 0: 'cero', 1: 'uno', 2: 'dos', 3: 'tres', 4: 'cuatro', 5: 'cinco', 6: 'seis', 7: 'siete', 8: 'ocho', 9: 'nueve', 10: 'diez' },
+  it: { 0: 'zero', 1: 'uno', 2: 'due', 3: 'tre', 4: 'quattro', 5: 'cinque', 6: 'sei', 7: 'sette', 8: 'otto', 9: 'nove', 10: 'dieci' },
+  en: { 0: 'zero', 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten' }
+};
+// (English: "I'm" and "Im" count the same; the recognizer may write either)
+const normSay = (s, lang = 'es') => norm(String(s).replace(/\d+/g, d => DIGITS[lang]?.[d] || d));
 function lev(a, b) {
   const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
   for (let j = 1; j <= n; j++) d[0][j] = j;
@@ -65,8 +77,8 @@ function lev(a, b) {
   return d[m][n];
 }
 // Compare what the recognizer heard with the target. Returns { score 0..1, words: [{ w, ok }] }
-export function compare(target, heard) {
-  const tw = normSay(target).split(' ').filter(Boolean), hw = normSay(heard).split(' ').filter(Boolean);
+export function compare(target, heard, lang = 'es') {
+  const tw = normSay(target, lang).split(' ').filter(Boolean), hw = normSay(heard, lang).split(' ').filter(Boolean);
   const used = new Set();
   const words = target.split(/\s+/).map((orig, i) => {
     const t = tw[i] || '';
@@ -88,15 +100,15 @@ export function compare(target, heard) {
 
 export async function viewPractice(view, ui, deckId, modeId) {
   const data = await loadPractice();
-  await loadDict();
+  await loadDict(mainLang());
   // Main language first, then your own words, then (if you have one) the second language,
   // the compare deck and your mix-ups log.
-  const main = settings().main || 'es', second = settings().second || '';
+  const main = mainLang(), second = secondLang();
   const plain = d => !d.answerLang;
   const mainDecks = data.decks.filter(d => plain(d) && d.lang === main);
   const secondDecks = second ? data.decks.filter(d => plain(d) && d.lang === second).map(d => settings().ladder ? ladderize(d, data, main) : d) : [];
   const compare = second ? data.decks.filter(d => d.answerLang === second && d.lang === main) : [];
-  const decks = [...mainDecks, yourWordsDeck(), ...secondDecks, ...compare, ...(compare.length ? [mixupsDeck(compare[0])] : [])];
+  const decks = [...mainDecks, yourWordsDeck(main), ...secondDecks, ...compare, ...(compare.length ? [mixupsDeck(compare[0])] : [])];
   const deck = decks.find(d => d.id === deckId);
   const mode = MODES.find(m => m.id === modeId);
   if (deck && mode) {
@@ -130,15 +142,15 @@ function mixupsDeck(compare) {
 
 function practiceHome(view, ui, decks) {
   const { h } = ui;
-  ui.setLang?.(settings().main || 'es');
-  view.append(h('header', { class: 'page-head' }, h('h1', {}, 'Practice'), h('span', { class: 'goalchip', id: 'goalchip' }, ui.goalText())));
+  ui.setLang?.(mainLang());
+  view.append(h('header', { class: 'page-head' }, h('h1', {}, t('Practice')), h('span', { class: 'goalchip', id: 'goalchip' }, ui.goalText())));
   let lastGroup = null;
   for (const d of decks) {
     const group = d.answerLang ? 'both' : d.lang;
     if (group !== lastGroup) {
       lastGroup = group;
       view.append(h('h2', { class: 'sec-title' }, group === 'both' ? '🇪🇸 ↔ 🇮🇹 Compare' : LANG_NAMES[group] || group),
-        group === 'both' ? h('p', { class: 'sec-sub' }, 'Learning both? Comparing them side by side keeps them from getting mixed up.') : null);
+        ...(group === 'both' ? [h('p', { class: 'sec-sub' }, 'Learning both? Comparing them side by side keeps them from getting mixed up.')] : []));
     }
     const total = d.items.length, done = d.items.filter(it => isMastered(it.id)).length;
     const enough = total >= 4;
@@ -148,20 +160,20 @@ function practiceHome(view, ui, decks) {
         h('div', {}, h('div', { class: 'deck-title' }, d.titleEs), h('div', { class: 'deck-sub' }, d.title))),
       h('p', { class: 'hint' }, d.note),
       h('div', { class: 'book-prog' }, h('div', { class: 'bar' }, h('i', { style: `width:${total ? (done / total) * 100 : 0}%` })),
-        h('span', { class: 'pct' }, `${done}/${total} mastered`)),
+        h('span', { class: 'pct' }, t('{n}/{m} mastered', { n: done, m: total }))),
       enough
         ? h('div', { class: 'modes' }, MODES.filter(m => (!m.only || m.only(d)) && (!d.modes || d.modes.includes(m.id))).map(m =>
-            h('a', { class: 'mode', href: `#/practice/${d.id}/${m.id}` }, h('span', { class: 'mode-icon' }, m.icon), h('b', {}, m.name), h('small', {}, m.desc))))
-        : h('p', { class: 'muted', style: 'font-size:14px' }, d.emptyNote || 'Tap words while reading and choose Learn or I know it. Once you have 4 or more, you can practice them here.')));
+            h('a', { class: 'mode', href: `#/practice/${d.id}/${m.id}` }, h('span', { class: 'mode-icon' }, m.icon), h('b', {}, t(m.name)), h('small', {}, t(m.desc)))))
+        : h('p', { class: 'muted', style: 'font-size:14px' }, d.emptyNote || t('Tap words while reading and choose Learn or I know it. Once you have 4 or more, you can practice them here.'))));
   }
-  if (!settings().second) {
+  if (!settings().second && !learnsEnglish()) {
     view.append(h('section', { class: 'card deck' },
       h('div', { class: 'deck-head' }, h('span', { class: 'deck-icon' }, '🇮🇹'),
         h('div', {}, h('div', { class: 'deck-title' }, 'Add a second language'), h('div', { class: 'deck-sub' }, 'Italian practice, comparisons and a mix-ups log'))),
       h('p', { class: 'hint' }, 'Spanish and Italian are close cousins, so it helps to build a Spanish foundation first. Turn it on in Settings → Languages whenever you\'re ready.'),
       h('a', { class: 'btn ghost block', href: '#/settings' }, 'Open Settings')));
   }
-  view.append(h('p', { class: 'foot' }, 'A word or phrase counts as mastered after 3 right answers in a row.'));
+  view.append(h('p', { class: 'foot' }, t('A word or phrase counts as mastered after 3 right answers in a row.')));
 }
 
 function pickRound(deck, n = 10) {
@@ -194,8 +206,8 @@ function runRound(view, ui, deck, mode) {
   const wrap = h('div', { class: 'practice' });
   view.append(
     h('div', { class: 'topbar' },
-      h('a', { class: 'icon-btn', href: '#/practice', 'aria-label': 'Back' }, icon('back')),
-      h('div', { class: 'top-title' }, `${mode.icon} ${mode.name} · ${deck.titleEs}`),
+      h('a', { class: 'icon-btn', href: '#/practice', 'aria-label': t('Back') }, icon('back')),
+      h('div', { class: 'top-title' }, `${mode.icon} ${t(mode.name)} · ${deck.titleEs}`),
       h('span', { class: 'goalchip', id: 'goalchip' }, ui.goalText())),
     wrap);
   next();
@@ -219,15 +231,16 @@ function runRound(view, ui, deck, mode) {
   }
 
   function addToReview(item) {
-    if (deck.lang !== 'es' || deck.answerLang) return null; // the review deck is Spanish-only for now
-    const k = item.key || item.es.toLowerCase();
-    if (/\s/.test(k.trim()) || store.wordStatus(k) === 'learning') return null;
+    if (deck.lang !== mainLang() || deck.answerLang) return null; // the review deck holds your main language's words
+    const plain = item.es.toLowerCase().replace(/[.!?¡¿,]/g, '').trim();
+    const k = item.key || wordKey(plain, deck.lang);
+    if (/\s/.test(plain) || store.wordStatus(k) === 'learning') return null;
     return h('button', { class: 'linkish', onclick: ev => {
-      const g = lookup(k) ? undefined : [k, item.en, 'word'];
-      store.setLearning(k, newCard(), { es: item.ex, en: item.exEn, form: k, g });
-      ev.currentTarget.replaceWith(h('span', { class: 'muted', style: 'font-size:14px' }, '✓ In your review deck'));
+      const g = lookup(k) ? undefined : [plain, item.en, 'word'];
+      store.setLearning(k, newCard(), { es: item.ex, en: item.exEn, form: plain, g });
+      ev.currentTarget.replaceWith(h('span', { class: 'muted', style: 'font-size:14px' }, t('✓ In your review deck')));
       ui.updateBadge(); sfx('learn');
-    } }, '+ Add to review deck');
+    } }, t('+ Add to review deck'));
   }
 
   function next() {
@@ -245,25 +258,25 @@ function runRound(view, ui, deck, mode) {
     const back = h('div', { class: 'rv-ans', hidden: true },
       deck.answerLang
         ? h('div', { class: 'rv-word-row' },
-            h('button', { class: 'icon-btn spk', 'aria-label': 'Play answer', onclick: ev => { ev.stopPropagation(); sayAnswer(item.en); } }, icon('speaker')),
+            h('button', { class: 'icon-btn spk', 'aria-label': t('Play answer'), onclick: ev => { ev.stopPropagation(); sayAnswer(item.en); } }, icon('speaker')),
             h('div', { class: 'rv-word pr-word' }, item.en))
         : h('div', { class: 'rv-en' }, item.en),
       item.mean ? h('div', { class: 'rv-ctx-en', style: 'margin-top:4px' }, item.mean) : null,
       item.note ? h('div', { class: 'wc-note', style: 'text-align:center' }, item.note) : null,
-      item.ex ? h('p', { class: 'rv-ctx', style: 'font-size:17px' }, item.ex, ' ', h('button', { class: 'icon-btn tiny', 'aria-label': 'Play example', onclick: ev => { ev.stopPropagation(); say(item.ex); } }, icon('speaker'))) : null,
+      item.ex ? h('p', { class: 'rv-ctx', style: 'font-size:17px' }, item.ex, ' ', h('button', { class: 'icon-btn tiny', 'aria-label': t('Play example'), onclick: ev => { ev.stopPropagation(); say(item.ex); } }, icon('speaker'))) : null,
       item.exEn ? h('p', { class: 'rv-ctx-en' }, item.exEn) : null,
       addToReview(item));
-    const flip = h('button', { class: 'btn primary block', onclick: reveal }, 'Flip');
+    const flip = h('button', { class: 'btn primary block', onclick: reveal }, t('Flip'));
     const grade = h('div', { class: 'wc-actions', hidden: true },
-      h('button', { class: 'btn ghost', onclick: () => { score(item, false); advance(); } }, 'Not yet'),
-      h('button', { class: 'btn know', onclick: () => { score(item, true); advance(); } }, 'Got it ✓'));
+      h('button', { class: 'btn ghost', onclick: () => { score(item, false); advance(); } }, t('Not yet')),
+      h('button', { class: 'btn know', onclick: () => { score(item, true); advance(); } }, t('Got it ✓')));
     wrap.append(header(),
       h('div', { class: 'rv-card card', onclick: () => { if (back.hidden) reveal(); } },
         h('div', { class: 'rv-word-row' },
-          h('button', { class: 'icon-btn spk', 'aria-label': 'Play', onclick: ev => { ev.stopPropagation(); say(item.es, true); } }, icon('speaker')),
+          h('button', { class: 'icon-btn spk', 'aria-label': t('Play'), onclick: ev => { ev.stopPropagation(); say(item.es, true); } }, icon('speaker')),
           h('div', { class: 'rv-word pr-word' }, item.es)),
         deck.lang === 'es' && !/\s/.test(item.es.trim()) ? h('div', { class: 'rv-pron' }, pronounce(item.es)) : null,
-        h('p', { class: 'muted', style: 'font-size:14px;margin-top:14px' }, deck.answerLang ? 'What is it in Italian? Say it, then flip.' : 'Say it out loud, then flip.'),
+        h('p', { class: 'muted', style: 'font-size:14px;margin-top:14px' }, deck.answerLang ? 'What is it in Italian? Say it, then flip.' : t('Say it out loud, then flip.')),
         back),
       flip, grade);
     say(item.es, true);
@@ -281,19 +294,19 @@ function runRound(view, ui, deck, mode) {
       item.mean ? h('div', { class: 'rv-ctx-en' }, `${item.es} = ${item.en} = ${item.mean}`) : null,
       item.note ? h('div', { class: 'wc-note', style: 'text-align:center' }, item.note) : null,
       item.ex ? h('p', { class: 'rv-ctx-en', style: 'margin-top:6px' }, item.ex, ' — ', item.exEn) : null);
-    const nextBtn = h('button', { class: 'btn primary block', hidden: true, onclick: advance }, 'Next');
+    const nextBtn = h('button', { class: 'btn primary block', hidden: true, onclick: advance }, t('Next'));
     const buttons = opts.map(o => h('button', { class: 'opt', onclick: () => pick(o, buttons[opts.indexOf(o)]) }, o.en));
     wrap.append(header(),
       h('div', { class: 'rv-card card' },
         listen
           ? h('div', { class: 'pr-listen' },
-              h('button', { class: 'big-play', 'aria-label': 'Play again', onclick: () => say(item.es, true) }, icon('speaker')),
-              h('p', { class: 'muted', style: 'font-size:14px' }, 'Tap to hear it again'))
+              h('button', { class: 'big-play', 'aria-label': t('Play again'), onclick: () => say(item.es, true) }, icon('speaker')),
+              h('p', { class: 'muted', style: 'font-size:14px' }, t('Tap to hear it again')))
           : h('div', { class: 'rv-word-row' },
-              h('button', { class: 'icon-btn spk', 'aria-label': 'Play', onclick: () => say(item.es, true) }, icon('speaker')),
+              h('button', { class: 'icon-btn spk', 'aria-label': t('Play'), onclick: () => say(item.es, true) }, icon('speaker')),
               h('div', { class: 'rv-word pr-word' }, item.es)),
         listen ? reveal : null,
-        h('p', { class: 'muted', style: 'font-size:14px;margin:14px 0 0' }, deck.answerLang ? 'Which is the Italian word?' : deck.meaningLang ? '¿Qué significa en español?' : 'What does it mean?')),
+        h('p', { class: 'muted', style: 'font-size:14px;margin:14px 0 0' }, deck.answerLang ? 'Which is the Italian word?' : deck.meaningLang ? '¿Qué significa en español?' : t('What does it mean?'))),
       h('div', { class: 'opts' }, buttons),
       ...(listen ? [] : [reveal]),
       nextBtn);
@@ -326,18 +339,18 @@ function runRound(view, ui, deck, mode) {
     const placed = [];
     const answerRow = h('div', { class: 'build-answer' });
     const bank = h('div', { class: 'build-bank' });
-    const check = h('button', { class: 'btn primary block', disabled: true, onclick: grade }, 'Check');
+    const check = h('button', { class: 'btn primary block', disabled: true, onclick: grade }, t('Check'));
     const result = h('div', { class: 'pr-reveal', hidden: true });
     let done = false;
     wrap.append(header(),
       h('div', { class: 'rv-card card' },
-        h('p', { class: 'muted', style: 'font-size:14px;margin:0' }, 'Build this in Spanish:'),
+        h('p', { class: 'muted', style: 'font-size:14px;margin:0' }, t('Build this in {lang}:', { lang: langName(deck.lang) })),
         h('div', { class: 'rv-en', style: 'margin-top:6px' }, item.en),
         answerRow, result),
       bank, check);
     draw();
     function draw() {
-      answerRow.replaceChildren(...(placed.length ? placed.map((c, n) => h('button', { class: 'chip-w on', onclick: () => { if (done) return; placed.splice(n, 1); sfx('pop'); draw(); } }, c.w)) : [h('span', { class: 'muted' }, 'Tap the words below…')]));
+      answerRow.replaceChildren(...(placed.length ? placed.map((c, n) => h('button', { class: 'chip-w on', onclick: () => { if (done) return; placed.splice(n, 1); sfx('pop'); draw(); } }, c.w)) : [h('span', { class: 'muted' }, t('Tap the words below…'))]));
       bank.replaceChildren(...chips.map(c => h('button', { class: 'chip-w', disabled: placed.includes(c) || done, onclick: () => { placed.push(c); sfx('pop'); draw(); } }, c.w)));
       check.disabled = placed.length !== target.length || done;
     }
@@ -350,29 +363,29 @@ function runRound(view, ui, deck, mode) {
       result.replaceChildren(h('div', { class: 'rv-word pr-word', style: 'font-size:24px' }, item.es));
       say(item.es, true);
       draw();
-      check.replaceWith(h('button', { class: 'btn primary block', onclick: advance }, ok ? '¡Correcto! Next' : 'Next'));
+      check.replaceWith(h('button', { class: 'btn primary block', onclick: advance }, ok ? t('¡Correcto! Next') : t('Next')));
     }
   }
 
   /* ---- speak: speech recognition check, with record-and-compare fallback ---- */
   function speak(item) {
     let graded = false, tries = 0, rec = null, listening = false;
-    const status = h('p', { class: 'sp-status muted' }, 'Tap the mic and say it.');
+    const status = h('p', { class: 'sp-status muted' }, t('Tap the mic and say it.'));
     const heardEl = h('div', { class: 'sp-heard', hidden: true });
-    const mic = h('button', { class: 'mic', 'aria-label': 'Speak', onclick: toggleListen }, micIcon());
-    const nextBtn = h('button', { class: 'btn primary block', hidden: true, onclick: advance }, 'Next');
-    const skip = h('button', { class: 'linkish center', onclick: () => { if (!graded) score(item, false); advance(); } }, 'Skip');
+    const mic = h('button', { class: 'mic', 'aria-label': t('Speak'), onclick: toggleListen }, micIcon());
+    const nextBtn = h('button', { class: 'btn primary block', hidden: true, onclick: advance }, t('Next'));
+    const skip = h('button', { class: 'linkish center', onclick: () => { if (!graded) score(item, false); advance(); } }, t('Skip'));
     const recBox = h('div', { class: 'sp-rec', hidden: true });
     wrap.append(header(),
       h('div', { class: 'rv-card card' },
         h('div', { class: 'rv-word-row' },
-          h('button', { class: 'icon-btn spk', 'aria-label': 'Hear it', onclick: () => say(item.es, true) }, icon('speaker')),
+          h('button', { class: 'icon-btn spk', 'aria-label': t('Hear it'), onclick: () => say(item.es, true) }, icon('speaker')),
           h('div', { class: 'rv-word pr-word' }, item.es)),
         h('div', { class: 'rv-ctx-en', style: 'margin-top:6px' }, item.en),
         h('div', { class: 'sp-mic-wrap' }, mic),
         status, heardEl),
       recBox, nextBtn, skip);
-    if (!Recognition) fallback('Automatic checking isn\'t available in this browser, so record yourself and compare instead.');
+    if (!Recognition) fallback(t('Automatic checking isn\'t available in this browser, so record yourself and compare instead.'));
     say(item.es, true);
 
     function micIcon() { return h('span', { html: '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7"/></svg>' }); }
@@ -397,11 +410,11 @@ function runRound(view, ui, deck, mode) {
         listening = false; mic.classList.remove('on');
         try { rec.abort(); } catch (e) { /* already stopped */ }
         if (alts) judge(alts);
-        else { status.className = 'sp-status muted'; status.textContent = 'I didn\'t catch that. Tap the mic and try again.'; }
+        else { status.className = 'sp-status muted'; status.textContent = t('I didn\'t catch that. Tap the mic and try again.'); }
       };
       rec.onstart = () => {
         listening = true; mic.classList.add('on');
-        status.className = 'sp-status muted'; status.textContent = 'Listening… say it now.'; heardEl.hidden = true;
+        status.className = 'sp-status muted'; status.textContent = t('Listening… say it now.'); heardEl.hidden = true;
       };
       rec.onresult = e => {
         const all = Array.from(e.results);
@@ -409,7 +422,7 @@ function runRound(view, ui, deck, mode) {
         const last = all[all.length - 1];
         alts = [text, ...Array.from(last).slice(1).map(a => (all.length > 1 ? all.slice(0, -1).map(r => r[0].transcript).join(' ') + ' ' : '') + a.transcript)];
         status.textContent = '“' + text + '”';
-        if (last.isFinal || compare(item.es, text).score >= 0.95) { finishAttempt(); return; }
+        if (last.isFinal || compare(item.es, text, deck.lang).score >= 0.95) { finishAttempt(); return; }
         clearTimeout(silenceTimer);
         silenceTimer = setTimeout(finishAttempt, single ? 800 : 1400);
       };
@@ -418,28 +431,28 @@ function runRound(view, ui, deck, mode) {
         if (e.error === 'no-speech') { alts = null; finishAttempt(); return; }
         settled = true; clearTimeout(silenceTimer); clearTimeout(maxTimer);
         listening = false; mic.classList.remove('on');
-        if (e.error === 'not-allowed' || e.error === 'service-not-allowed') fallback('Speech checking isn\'t allowed here. On iPhone it needs Siri & Dictation turned on. You can still record yourself and compare.');
-        else if (e.error !== 'aborted') status.textContent = 'Something went wrong (' + e.error + '). Try again.';
+        if (e.error === 'not-allowed' || e.error === 'service-not-allowed') fallback(t('Speech checking isn\'t allowed here. On iPhone it needs Siri & Dictation turned on. You can still record yourself and compare.'));
+        else if (e.error !== 'aborted') status.textContent = t('Something went wrong ({e}). Try again.', { e: e.error });
       };
       rec.onend = () => finishAttempt();
-      try { rec.start(); } catch (err) { settled = true; clearTimeout(maxTimer); fallback('Speech checking couldn\'t start here. Record yourself and compare instead.'); }
+      try { rec.start(); } catch (err) { settled = true; clearTimeout(maxTimer); fallback(t('Speech checking couldn\'t start here. Record yourself and compare instead.')); }
     }
     let finishAttempt = () => {};
 
     function judge(alts) {
       tries++;
-      const results = alts.map(a => ({ a, ...compare(item.es, a) })).sort((x, y) => y.score - x.score);
+      const results = alts.map(a => ({ a, ...compare(item.es, a, deck.lang) })).sort((x, y) => y.score - x.score);
       const best = results[0];
       const pct = Math.round(best.score * 100);
       heardEl.hidden = false;
       heardEl.replaceChildren(
         h('div', { class: 'sp-words' }, best.words.map(w => h('span', { class: w.ok ? 'ok' : 'miss' }, w.w))),
-        h('div', { class: 'muted', style: 'font-size:13px;margin-top:6px' }, `Heard: “${best.a}”`));
+        h('div', { class: 'muted', style: 'font-size:13px;margin-top:6px' }, t('Heard: “{a}”', { a: best.a })));
       const ok = best.score >= 0.8;
-      if (best.score >= 0.95) { status.textContent = `¡Perfecto! 🎉 ${pct}%`; }
-      else if (ok) { status.textContent = `¡Muy bien! ${pct}%`; }
-      else if (best.score >= 0.5) { status.textContent = `¡Casi! ${pct}%. Listen again and retry.`; }
-      else { status.textContent = `Not quite (${pct}%). Listen, then try again.`; }
+      if (best.score >= 0.95) { status.textContent = t('¡Perfecto! 🎉 {p}%', { p: pct }); }
+      else if (ok) { status.textContent = t('¡Muy bien! {p}%', { p: pct }); }
+      else if (best.score >= 0.5) { status.textContent = t('¡Casi! {p}%. Listen again and retry.', { p: pct }); }
+      else { status.textContent = t('Not quite ({p}%). Listen, then try again.', { p: pct }); }
       status.className = 'sp-status ' + (ok ? 'good' : 'bad');
       if (ok) {
         if (!graded) { graded = true; score(item, tries === 1); }
@@ -456,12 +469,12 @@ function runRound(view, ui, deck, mode) {
       status.textContent = msg;
       recBox.hidden = false;
       let mr = null, chunks = [], url = null, stream = null;
-      const recBtn = h('button', { class: 'btn ghost', onclick: toggleRec }, '⏺ Record');
-      const mine = h('button', { class: 'btn ghost', disabled: true, onclick: () => { if (url) new Audio(url).play(); } }, '▶ You');
-      const model = h('button', { class: 'btn ghost', onclick: () => say(item.es, true) }, '▶ Native');
+      const recBtn = h('button', { class: 'btn ghost', onclick: toggleRec }, t('⏺ Record'));
+      const mine = h('button', { class: 'btn ghost', disabled: true, onclick: () => { if (url) new Audio(url).play(); } }, t('▶ You'));
+      const model = h('button', { class: 'btn ghost', onclick: () => say(item.es, true) }, t('▶ Native'));
       const grade = h('div', { class: 'wc-actions', hidden: true },
-        h('button', { class: 'btn ghost', onclick: () => { if (!graded) { graded = true; score(item, false); } advance(); } }, 'Not yet'),
-        h('button', { class: 'btn know', onclick: () => { if (!graded) { graded = true; score(item, true); } advance(); } }, 'Sounded right ✓'));
+        h('button', { class: 'btn ghost', onclick: () => { if (!graded) { graded = true; score(item, false); } advance(); } }, t('Not yet')),
+        h('button', { class: 'btn know', onclick: () => { if (!graded) { graded = true; score(item, true); } advance(); } }, t('Sounded right ✓')));
       recBox.replaceChildren(h('div', { class: 'btn-row sp-row' }, recBtn, mine, model), grade);
       async function toggleRec() {
         if (mr && mr.state === 'recording') { mr.stop(); return; }
@@ -472,12 +485,12 @@ function runRound(view, ui, deck, mode) {
           mr.onstop = () => {
             if (url) URL.revokeObjectURL(url);
             url = URL.createObjectURL(new Blob(chunks, { type: mr.mimeType || 'audio/mp4' }));
-            recBtn.textContent = '⏺ Again'; recBtn.classList.remove('rec-on');
+            recBtn.textContent = t('⏺ Again'); recBtn.classList.remove('rec-on');
             mine.disabled = false; grade.hidden = false; skip.hidden = true;
             new Audio(url).play();
           };
-          mr.start(); recBtn.textContent = '⏹ Stop'; recBtn.classList.add('rec-on');
-        } catch (err) { status.textContent = 'The microphone isn\'t available. Check that this site is allowed to use it.'; }
+          mr.start(); recBtn.textContent = t('⏹ Stop'); recBtn.classList.add('rec-on');
+        } catch (err) { status.textContent = t('The microphone isn\'t available. Check that this site is allowed to use it.'); }
       }
       cleanups.push(() => { stream?.getTracks().forEach(t => t.stop()); });
     }
@@ -492,14 +505,14 @@ function runRound(view, ui, deck, mode) {
     const mastered = deck.items.filter(it => isMastered(it.id)).length;
     wrap.append(h('div', { class: 'card empty' },
       h('div', { class: 'big-emoji' }, stars),
-      h('h3', {}, pct >= 90 ? '¡Excelente!' : pct >= 70 ? '¡Muy bien!' : '¡Sigue así!'),
+      h('h3', {}, t(pct >= 90 ? '¡Excelente!' : pct >= 70 ? '¡Muy bien!' : '¡Sigue así!')),
       h('div', { class: 'summary-stats' },
-        h('div', {}, h('b', {}, `${right}/${round.length}`), h('span', {}, 'correct')),
-        h('div', {}, h('b', {}, '🔥' + best), h('span', {}, 'best combo')),
-        h('div', {}, h('b', {}, mastered), h('span', {}, 'mastered'))),
+        h('div', {}, h('b', {}, `${right}/${round.length}`), h('span', {}, t('correct'))),
+        h('div', {}, h('b', {}, '🔥' + best), h('span', {}, t('best combo'))),
+        h('div', {}, h('b', {}, mastered), h('span', {}, t('mastered')))),
       h('div', { class: 'wc-actions' },
-        h('a', { class: 'btn ghost', href: '#/practice' }, 'Done'),
-        h('button', { class: 'btn primary', onclick: () => ui.route() }, 'Play again'))));
+        h('a', { class: 'btn ghost', href: '#/practice' }, t('Done')),
+        h('button', { class: 'btn primary', onclick: () => ui.route() }, t('Play again')))));
     confetti(pct >= 90 ? 160 : 80); sfx('win');
     checkBadges(toast);
   }

@@ -1,6 +1,6 @@
 # LuxVox: Read While Listening
 
-A mobile-first web app for learning languages by reading while listening, 10 minutes a day. Spanish first; Italian and Portuguese planned.
+A mobile-first web app for learning languages by reading while listening, 10 minutes a day. English speakers learn Spanish (with Italian as a second language); Spanish speakers learn English, with the whole app in Spanish.
 It's plain HTML, CSS and JavaScript with no build step, made to run on GitHub Pages and install as a home-screen app.
 
 > **LuxVox** is Latin for "light and voice": read the words while you hear them.
@@ -21,6 +21,8 @@ It's plain HTML, CSS and JavaScript with no build step, made to run on GitHub Pa
 - **Review** uses FSRS spaced repetition (Again / Hard / Good / Easy).
 - **Daily goal**: a minutes ring, a streak, and counts of known words.
 - **Finish** a text to mark any words you didn't tap as known.
+- **English for Spanish speakers** 🇺🇸: choose *Aprender inglés* on the first screen, or **Settings → I speak → Español**. The app switches to Spanish, and the library becomes the same stories, Sherlock cases and Bible chapters read in English (the KJV for Scripture), with Spanish meanings for every word, Spanish lines on long-press, English quizzes, and English Practice decks (top 100 words, 50 everyday phrases, your words).
+- **Share links**: Settings → Languages has two share buttons. `?learn=en` opens LuxVox set up for a Spanish speaker; `?learn=es` for an English speaker.
 - Works offline once loaded. Progress is stored on the device; you can export and import a backup in Settings.
 
 ## Deploy
@@ -32,6 +34,13 @@ It's plain HTML, CSS and JavaScript with no build step, made to run on GitHub Pa
 When you push an update, bump `VERSION` in `sw.js` (and in `js/app.js`).
 
 ## Adding content
+
+**English side.** An English text is the same file as its Spanish one, read the other way round: the library lists it as
+`leon-raton@en`, and the English lines become the ones you read. English meanings live in `tools/dict-en.txt`
+(`form|lemma|significado|part of speech|note`); run `node tools/build-dict-en.mjs` to rebuild `data/dict-en.json`. It
+also lists any English word in the texts that has no entry yet. Quiz questions get English answers from `optionsEn`,
+and `sourceEs` describes the English version in Spanish. The app's own words in Spanish are in `js/i18n-es.js`.
+
 
 All content lives in `data/`.
 
@@ -67,11 +76,12 @@ iPhone web apps can only use the standard system voices; Enhanced and Premium vo
 For natural narration, record the texts in TTS Studio:
 
 1. After adding or changing a text (or Practice items), run `node tools/make-dub.mjs`. It rewrites the batches in
-   `dub/es/` and `dub/it/` (one per text, plus the Practice words and phrases). `voices.json` in each folder holds the
+   `dub/es/`, `dub/it/` and `dub/en/` (one per text, plus the Practice words and phrases). `voices.json` in each folder holds the
    voices and directions and is edited by hand; it asks for Google's Chirp 3 HD engine, which is free for the first
-   1 million characters a month (the whole library is about 24,000).
-2. In TTS Studio, load `https://YOU.github.io/luxvox/dub/es/index.json` (Italian loads with it), record, export,
-   unzip into this folder and push. Recordings land in `audio/es/` and `audio/it/`.
+   1 million characters a month (Spanish, Italian and English together, both voices, are about 107,000).
+2. In TTS Studio, load `https://YOU.github.io/luxvox/dub/es/index.json` (Italian and English load with it), record, export,
+   unzip into this folder and push. Recordings land in `audio/es/`, `audio/it/` and `audio/en/`. The English batches
+   pair with the Spanish ones of the same name; untick a language under Languages to record only the other.
 
 Each recording is named after the exact text it says (`lv-` plus a fingerprint, from `js/voiceid.js`), so the app finds
 it by the text alone: reading, Listen, Practice, review and tapped words all use a recording when there is one, and the
@@ -93,6 +103,7 @@ js/fsrs.js              spaced-repetition scheduler (FSRS-4.5)
 js/speech.js            speech: TTS Studio recordings, else the phone's voice
 js/voiceid.js           recording names (shared with tools/make-dub.mjs)
 js/practice.js          Practice tab
+js/i18n.js, i18n-es.js  the app in Spanish, for Spanish speakers
 dub/                    batches for TTS Studio (made by tools/make-dub.mjs)
 audio/                  recordings exported from TTS Studio
 js/syllables.js         syllable + stress display

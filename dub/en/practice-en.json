@@ -1,0 +1,1478 @@
+[
+ {
+  "id": "lv-b40eb21c",
+  "voice": "W",
+  "text": "the",
+  "kind": "word"
+ },
+ {
+  "id": "lv-ddb80126",
+  "voice": "W",
+  "text": "The dog is big.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-382ba080",
+  "voice": "W",
+  "text": "be",
+  "kind": "word"
+ },
+ {
+  "id": "lv-3d04686c",
+  "voice": "W",
+  "text": "I want to be a doctor.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-42454824",
+  "voice": "W",
+  "text": "to",
+  "kind": "word"
+ },
+ {
+  "id": "lv-b3a86f88",
+  "voice": "W",
+  "text": "I go to work at eight.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-69343c68",
+  "voice": "W",
+  "text": "of",
+  "kind": "word"
+ },
+ {
+  "id": "lv-2f7297d1",
+  "voice": "W",
+  "text": "A cup of coffee, please.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-0f29c2a6",
+  "voice": "W",
+  "text": "and",
+  "kind": "word"
+ },
+ {
+  "id": "lv-a5e0ea5c",
+  "voice": "W",
+  "text": "Rice and beans.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-e40c292c",
+  "voice": "W",
+  "text": "a",
+  "kind": "word"
+ },
+ {
+  "id": "lv-3579d78b",
+  "voice": "W",
+  "text": "I have a car.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-41387a9e",
+  "voice": "W",
+  "text": "in",
+  "kind": "word"
+ },
+ {
+  "id": "lv-9e0aafb1",
+  "voice": "W",
+  "text": "She is in the kitchen.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-cb18332c",
+  "voice": "W",
+  "text": "that",
+  "kind": "word"
+ },
+ {
+  "id": "lv-beb8348b",
+  "voice": "W",
+  "text": "I know that you are tired.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-f5ce03fb",
+  "voice": "W",
+  "text": "have",
+  "kind": "word"
+ },
+ {
+  "id": "lv-0296e3bc",
+  "voice": "W",
+  "text": "We have two children.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-cc0c0364",
+  "voice": "W",
+  "text": "I",
+  "kind": "word"
+ },
+ {
+  "id": "lv-22692a83",
+  "voice": "W",
+  "text": "I am hungry.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-47388410",
+  "voice": "W",
+  "text": "it",
+  "kind": "word"
+ },
+ {
+  "id": "lv-0a07dbbb",
+  "voice": "W",
+  "text": "It is cold today.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-acf38390",
+  "voice": "W",
+  "text": "for",
+  "kind": "word"
+ },
+ {
+  "id": "lv-56794663",
+  "voice": "W",
+  "text": "This gift is for you.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-29b19c8a",
+  "voice": "W",
+  "text": "not",
+  "kind": "word"
+ },
+ {
+  "id": "lv-8d2d34be",
+  "voice": "W",
+  "text": "I am not ready.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-61342fd0",
+  "voice": "W",
+  "text": "on",
+  "kind": "word"
+ },
+ {
+  "id": "lv-e2c03087",
+  "voice": "W",
+  "text": "The book is on the table.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-0c4afe69",
+  "voice": "W",
+  "text": "with",
+  "kind": "word"
+ },
+ {
+  "id": "lv-201dd7e7",
+  "voice": "W",
+  "text": "Come with me.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-5c3ae3b6",
+  "voice": "W",
+  "text": "he",
+  "kind": "word"
+ },
+ {
+  "id": "lv-94a998a4",
+  "voice": "W",
+  "text": "He is my brother.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-5e25208d",
+  "voice": "W",
+  "text": "as",
+  "kind": "word"
+ },
+ {
+  "id": "lv-6224bb67",
+  "voice": "W",
+  "text": "She works as a nurse.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-50b8d09c",
+  "voice": "W",
+  "text": "you",
+  "kind": "word"
+ },
+ {
+  "id": "lv-416a0d4a",
+  "voice": "W",
+  "text": "Do you speak English?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-621cd814",
+  "voice": "W",
+  "text": "do",
+  "kind": "word"
+ },
+ {
+  "id": "lv-b9f7a551",
+  "voice": "W",
+  "text": "What do you do?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-57251588",
+  "voice": "W",
+  "text": "at",
+  "kind": "word"
+ },
+ {
+  "id": "lv-6d909f4a",
+  "voice": "W",
+  "text": "I'm at home.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-da2bd281",
+  "voice": "W",
+  "text": "this",
+  "kind": "word"
+ },
+ {
+  "id": "lv-dfa7a4a3",
+  "voice": "W",
+  "text": "This is my house.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-60d56f8c",
+  "voice": "W",
+  "text": "but",
+  "kind": "word"
+ },
+ {
+  "id": "lv-ac2ab2db",
+  "voice": "W",
+  "text": "I'm tired, but happy.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-fdd2b0cb",
+  "voice": "W",
+  "text": "his",
+  "kind": "word"
+ },
+ {
+  "id": "lv-92ce0e10",
+  "voice": "W",
+  "text": "His name is Carlos.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-542bcc94",
+  "voice": "W",
+  "text": "by",
+  "kind": "word"
+ },
+ {
+  "id": "lv-5a6f907a",
+  "voice": "W",
+  "text": "The house by the river.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-95cd8075",
+  "voice": "W",
+  "text": "from",
+  "kind": "word"
+ },
+ {
+  "id": "lv-d585d953",
+  "voice": "W",
+  "text": "I'm from Mexico.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-d822d4ff",
+  "voice": "W",
+  "text": "they",
+  "kind": "word"
+ },
+ {
+  "id": "lv-3d68bd2f",
+  "voice": "W",
+  "text": "They live in Texas.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-5c47afa9",
+  "voice": "W",
+  "text": "we",
+  "kind": "word"
+ },
+ {
+  "id": "lv-69365938",
+  "voice": "W",
+  "text": "We are friends.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-c91c7e60",
+  "voice": "W",
+  "text": "say",
+  "kind": "word"
+ },
+ {
+  "id": "lv-92b96d8f",
+  "voice": "W",
+  "text": "What did you say?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-f4b48d8c",
+  "voice": "W",
+  "text": "her",
+  "kind": "word"
+ },
+ {
+  "id": "lv-c6fc70fc",
+  "voice": "W",
+  "text": "I called her yesterday.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-e92df9e1",
+  "voice": "W",
+  "text": "she",
+  "kind": "word"
+ },
+ {
+  "id": "lv-350dc134",
+  "voice": "W",
+  "text": "She is a teacher.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-5d342984",
+  "voice": "W",
+  "text": "or",
+  "kind": "word"
+ },
+ {
+  "id": "lv-11a701d5",
+  "voice": "W",
+  "text": "Coffee or tea?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-4124f2e6",
+  "voice": "W",
+  "text": "an",
+  "kind": "word"
+ },
+ {
+  "id": "lv-2e2b19f6",
+  "voice": "W",
+  "text": "I eat an apple every day.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-10106d8d",
+  "voice": "W",
+  "text": "will",
+  "kind": "word"
+ },
+ {
+  "id": "lv-060cb524",
+  "voice": "W",
+  "text": "I will call you tomorrow.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-4c2dfe93",
+  "voice": "W",
+  "text": "my",
+  "kind": "word"
+ },
+ {
+  "id": "lv-76a05489",
+  "voice": "W",
+  "text": "My family is big.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-ba2719ef",
+  "voice": "W",
+  "text": "one",
+  "kind": "word"
+ },
+ {
+  "id": "lv-ef1cc98c",
+  "voice": "W",
+  "text": "I have one sister.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-13254bc4",
+  "voice": "W",
+  "text": "all",
+  "kind": "word"
+ },
+ {
+  "id": "lv-4a11d3d8",
+  "voice": "W",
+  "text": "All the children are here.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-7ac4d962",
+  "voice": "W",
+  "text": "would",
+  "kind": "word"
+ },
+ {
+  "id": "lv-55a4f98f",
+  "voice": "W",
+  "text": "I would like some water.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-b8ebd55d",
+  "voice": "W",
+  "text": "there",
+  "kind": "word"
+ },
+ {
+  "id": "lv-a568043b",
+  "voice": "W",
+  "text": "There is a problem.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-cbfd3c67",
+  "voice": "W",
+  "text": "their",
+  "kind": "word"
+ },
+ {
+  "id": "lv-655387e7",
+  "voice": "W",
+  "text": "Their house is new.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-856e942f",
+  "voice": "W",
+  "text": "what",
+  "kind": "word"
+ },
+ {
+  "id": "lv-bb1fc4f8",
+  "voice": "W",
+  "text": "What is your name?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-42521417",
+  "voice": "W",
+  "text": "so",
+  "kind": "word"
+ },
+ {
+  "id": "lv-1c0638a6",
+  "voice": "W",
+  "text": "I was tired, so I slept.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-43430b20",
+  "voice": "W",
+  "text": "up",
+  "kind": "word"
+ },
+ {
+  "id": "lv-4ac29420",
+  "voice": "W",
+  "text": "Stand up, please.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-ab1a365f",
+  "voice": "W",
+  "text": "out",
+  "kind": "word"
+ },
+ {
+  "id": "lv-f597272f",
+  "voice": "W",
+  "text": "Let's go out tonight.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-39386e06",
+  "voice": "W",
+  "text": "if",
+  "kind": "word"
+ },
+ {
+  "id": "lv-92137ffe",
+  "voice": "W",
+  "text": "If it rains, we stay home.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-b323923e",
+  "voice": "W",
+  "text": "about",
+  "kind": "word"
+ },
+ {
+  "id": "lv-11104824",
+  "voice": "W",
+  "text": "Tell me about your day.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-2af42a8f",
+  "voice": "W",
+  "text": "who",
+  "kind": "word"
+ },
+ {
+  "id": "lv-db22a733",
+  "voice": "W",
+  "text": "Who is that man?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-540ca757",
+  "voice": "W",
+  "text": "get",
+  "kind": "word"
+ },
+ {
+  "id": "lv-f4525992",
+  "voice": "W",
+  "text": "I get home at six.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-08d2ece2",
+  "voice": "W",
+  "text": "which",
+  "kind": "word"
+ },
+ {
+  "id": "lv-29b4046f",
+  "voice": "W",
+  "text": "Which one do you want?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-4220774b",
+  "voice": "W",
+  "text": "go",
+  "kind": "word"
+ },
+ {
+  "id": "lv-76deac31",
+  "voice": "W",
+  "text": "I go to church on Sunday.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-682e2aa7",
+  "voice": "W",
+  "text": "me",
+  "kind": "word"
+ },
+ {
+  "id": "lv-78a7d9c2",
+  "voice": "W",
+  "text": "Can you help me?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-7f778519",
+  "voice": "W",
+  "text": "when",
+  "kind": "word"
+ },
+ {
+  "id": "lv-332fec60",
+  "voice": "W",
+  "text": "When is your birthday?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-e18c56af",
+  "voice": "W",
+  "text": "make",
+  "kind": "word"
+ },
+ {
+  "id": "lv-c3b6e44a",
+  "voice": "W",
+  "text": "I make breakfast every morning.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-f0743965",
+  "voice": "W",
+  "text": "can",
+  "kind": "word"
+ },
+ {
+  "id": "lv-860205e0",
+  "voice": "W",
+  "text": "I can swim.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-0be7cf36",
+  "voice": "W",
+  "text": "like",
+  "kind": "word"
+ },
+ {
+  "id": "lv-51f3f164",
+  "voice": "W",
+  "text": "I like this song.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-5d3c9be4",
+  "voice": "W",
+  "text": "time",
+  "kind": "word"
+ },
+ {
+  "id": "lv-997dc445",
+  "voice": "W",
+  "text": "I don't have time.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-62366ffa",
+  "voice": "W",
+  "text": "no",
+  "kind": "word"
+ },
+ {
+  "id": "lv-fe9bf425",
+  "voice": "W",
+  "text": "No, thank you.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-8f259e5f",
+  "voice": "W",
+  "text": "just",
+  "kind": "word"
+ },
+ {
+  "id": "lv-2b0cf66c",
+  "voice": "W",
+  "text": "Just a moment, please.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-0bd2c6d5",
+  "voice": "W",
+  "text": "him",
+  "kind": "word"
+ },
+ {
+  "id": "lv-ab0d3944",
+  "voice": "W",
+  "text": "I saw him at the store.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-464bc5aa",
+  "voice": "W",
+  "text": "know",
+  "kind": "word"
+ },
+ {
+  "id": "lv-4b3f475d",
+  "voice": "W",
+  "text": "I don't know.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-0a339056",
+  "voice": "W",
+  "text": "take",
+  "kind": "word"
+ },
+ {
+  "id": "lv-bba2e7b7",
+  "voice": "W",
+  "text": "Take the bus.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-963335ee",
+  "voice": "W",
+  "text": "people",
+  "kind": "word"
+ },
+ {
+  "id": "lv-93a98945",
+  "voice": "W",
+  "text": "Many people live here.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-2f91a723",
+  "voice": "W",
+  "text": "into",
+  "kind": "word"
+ },
+ {
+  "id": "lv-34f3c76c",
+  "voice": "W",
+  "text": "Come into the house.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-ae7f4d1c",
+  "voice": "W",
+  "text": "year",
+  "kind": "word"
+ },
+ {
+  "id": "lv-a63bc2f0",
+  "voice": "W",
+  "text": "I have lived here for one year.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-00f0e6aa",
+  "voice": "W",
+  "text": "your",
+  "kind": "word"
+ },
+ {
+  "id": "lv-3a7f06b2",
+  "voice": "W",
+  "text": "What is your phone number?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-fa6031d8",
+  "voice": "W",
+  "text": "good",
+  "kind": "word"
+ },
+ {
+  "id": "lv-4a5b08c3",
+  "voice": "W",
+  "text": "Good morning!",
+  "kind": "example"
+ },
+ {
+  "id": "lv-f3611c71",
+  "voice": "W",
+  "text": "some",
+  "kind": "word"
+ },
+ {
+  "id": "lv-93d65cdf",
+  "voice": "W",
+  "text": "I need some help.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-2db6483e",
+  "voice": "W",
+  "text": "could",
+  "kind": "word"
+ },
+ {
+  "id": "lv-0d46b00a",
+  "voice": "W",
+  "text": "Could you repeat that?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-e422e7e3",
+  "voice": "W",
+  "text": "them",
+  "kind": "word"
+ },
+ {
+  "id": "lv-1ddaf950",
+  "voice": "W",
+  "text": "I love them.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-b526ec40",
+  "voice": "W",
+  "text": "see",
+  "kind": "word"
+ },
+ {
+  "id": "lv-06d5374c",
+  "voice": "W",
+  "text": "See you later!",
+  "kind": "example"
+ },
+ {
+  "id": "lv-c87d8df5",
+  "voice": "W",
+  "text": "other",
+  "kind": "word"
+ },
+ {
+  "id": "lv-72941427",
+  "voice": "W",
+  "text": "The other car is red.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-e5185c1a",
+  "voice": "W",
+  "text": "than",
+  "kind": "word"
+ },
+ {
+  "id": "lv-fff9ffe4",
+  "voice": "W",
+  "text": "She is taller than me.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-e522e976",
+  "voice": "W",
+  "text": "then",
+  "kind": "word"
+ },
+ {
+  "id": "lv-e200e8bc",
+  "voice": "W",
+  "text": "First eat, then play.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-28b19af7",
+  "voice": "W",
+  "text": "now",
+  "kind": "word"
+ },
+ {
+  "id": "lv-02d2dce3",
+  "voice": "W",
+  "text": "I am busy now.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-e6ef5696",
+  "voice": "W",
+  "text": "look",
+  "kind": "word"
+ },
+ {
+  "id": "lv-03554328",
+  "voice": "W",
+  "text": "Look at the sky!",
+  "kind": "example"
+ },
+ {
+  "id": "lv-9d9e89f7",
+  "voice": "W",
+  "text": "only",
+  "kind": "word"
+ },
+ {
+  "id": "lv-013f9a47",
+  "voice": "W",
+  "text": "I only have five dollars.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-fd42bc61",
+  "voice": "W",
+  "text": "come",
+  "kind": "word"
+ },
+ {
+  "id": "lv-e1d42a33",
+  "voice": "W",
+  "text": "Come here, please.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-80f867d9",
+  "voice": "W",
+  "text": "its",
+  "kind": "word"
+ },
+ {
+  "id": "lv-486e029d",
+  "voice": "W",
+  "text": "The dog wants its food.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-31f6520f",
+  "voice": "W",
+  "text": "over",
+  "kind": "word"
+ },
+ {
+  "id": "lv-37f86252",
+  "voice": "W",
+  "text": "The game is over.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-7cc7ca5b",
+  "voice": "W",
+  "text": "think",
+  "kind": "word"
+ },
+ {
+  "id": "lv-ce71d770",
+  "voice": "W",
+  "text": "I think so.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-cec76752",
+  "voice": "W",
+  "text": "also",
+  "kind": "word"
+ },
+ {
+  "id": "lv-b15262e1",
+  "voice": "W",
+  "text": "I also speak Spanish.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-5bb421a2",
+  "voice": "W",
+  "text": "back",
+  "kind": "word"
+ },
+ {
+  "id": "lv-4ffde5ab",
+  "voice": "W",
+  "text": "I'll be right back.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-1b6e7dc9",
+  "voice": "W",
+  "text": "after",
+  "kind": "word"
+ },
+ {
+  "id": "lv-ea3649fa",
+  "voice": "W",
+  "text": "After work, I go home.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-5791c4f4",
+  "voice": "W",
+  "text": "use",
+  "kind": "word"
+ },
+ {
+  "id": "lv-038c7b19",
+  "voice": "W",
+  "text": "Can I use your phone?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-be248829",
+  "voice": "W",
+  "text": "two",
+  "kind": "word"
+ },
+ {
+  "id": "lv-7a372073",
+  "voice": "W",
+  "text": "I have two dogs.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-01c3ac8d",
+  "voice": "W",
+  "text": "how",
+  "kind": "word"
+ },
+ {
+  "id": "lv-73b95561",
+  "voice": "W",
+  "text": "How are you?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-a91a3339",
+  "voice": "W",
+  "text": "our",
+  "kind": "word"
+ },
+ {
+  "id": "lv-cf33869d",
+  "voice": "W",
+  "text": "This is our son.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-5b98d260",
+  "voice": "W",
+  "text": "work",
+  "kind": "word"
+ },
+ {
+  "id": "lv-b4dd4dd2",
+  "voice": "W",
+  "text": "I work every day.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-4881d841",
+  "voice": "W",
+  "text": "first",
+  "kind": "word"
+ },
+ {
+  "id": "lv-687c7ade",
+  "voice": "W",
+  "text": "This is my first time here.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-f4b57e09",
+  "voice": "W",
+  "text": "well",
+  "kind": "word"
+ },
+ {
+  "id": "lv-44cf5580",
+  "voice": "W",
+  "text": "I don't feel well.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-1ce2cb64",
+  "voice": "W",
+  "text": "way",
+  "kind": "word"
+ },
+ {
+  "id": "lv-518276ac",
+  "voice": "W",
+  "text": "This is the way home.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-eadc8c31",
+  "voice": "W",
+  "text": "even",
+  "kind": "word"
+ },
+ {
+  "id": "lv-422b4b25",
+  "voice": "W",
+  "text": "Even the children know it.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-28999611",
+  "voice": "W",
+  "text": "new",
+  "kind": "word"
+ },
+ {
+  "id": "lv-b905272e",
+  "voice": "W",
+  "text": "I have a new job.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-8b2c112f",
+  "voice": "W",
+  "text": "want",
+  "kind": "word"
+ },
+ {
+  "id": "lv-07877145",
+  "voice": "W",
+  "text": "I want to learn English.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-e330335b",
+  "voice": "W",
+  "text": "because",
+  "kind": "word"
+ },
+ {
+  "id": "lv-4ff37407",
+  "voice": "W",
+  "text": "I'm late because of the traffic.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-2c29f04d",
+  "voice": "W",
+  "text": "any",
+  "kind": "word"
+ },
+ {
+  "id": "lv-c126ae79",
+  "voice": "W",
+  "text": "Do you have any questions?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-d4ee4008",
+  "voice": "W",
+  "text": "these",
+  "kind": "word"
+ },
+ {
+  "id": "lv-d0e9e022",
+  "voice": "W",
+  "text": "These shoes are new.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-994c2d1c",
+  "voice": "W",
+  "text": "give",
+  "kind": "word"
+ },
+ {
+  "id": "lv-bf32b60b",
+  "voice": "W",
+  "text": "Give me a minute.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-e44f21fd",
+  "voice": "W",
+  "text": "day",
+  "kind": "word"
+ },
+ {
+  "id": "lv-3e4584ca",
+  "voice": "W",
+  "text": "Have a nice day!",
+  "kind": "example"
+ },
+ {
+  "id": "lv-fb532132",
+  "voice": "W",
+  "text": "most",
+  "kind": "word"
+ },
+ {
+  "id": "lv-66176fdd",
+  "voice": "W",
+  "text": "Most people agree.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-46430fd9",
+  "voice": "W",
+  "text": "us",
+  "kind": "word"
+ },
+ {
+  "id": "lv-873a8aa9",
+  "voice": "W",
+  "text": "Come with us.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-a521c1ff",
+  "voice": "W",
+  "text": "Hello.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-575b1d3a",
+  "voice": "W",
+  "text": "Good morning.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-ec325166",
+  "voice": "W",
+  "text": "Good afternoon.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-b4bc6200",
+  "voice": "W",
+  "text": "Good night.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-5b3e8e5d",
+  "voice": "W",
+  "text": "Fine, thanks. And you?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-f6960d57",
+  "voice": "W",
+  "text": "How's it going?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-0f0eacf2",
+  "voice": "W",
+  "text": "My name is Ana.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-bb8f95b4",
+  "voice": "W",
+  "text": "What's your name?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-a3d72107",
+  "voice": "W",
+  "text": "Nice to meet you.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-c1825957",
+  "voice": "W",
+  "text": "Please.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-fa18b162",
+  "voice": "W",
+  "text": "Thank you.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-b882bf75",
+  "voice": "W",
+  "text": "Thank you very much.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-11e9ed12",
+  "voice": "W",
+  "text": "You're welcome.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-b3d2e4fd",
+  "voice": "W",
+  "text": "I'm sorry.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-7635f880",
+  "voice": "W",
+  "text": "Excuse me.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-64692f94",
+  "voice": "W",
+  "text": "Yes, of course.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-2226081a",
+  "voice": "W",
+  "text": "I don't understand.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-0279d299",
+  "voice": "W",
+  "text": "Can you repeat that, please?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-d730b851",
+  "voice": "W",
+  "text": "Slower, please.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-fd0b5da2",
+  "voice": "W",
+  "text": "Do you speak Spanish?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-f2ca6a6b",
+  "voice": "W",
+  "text": "I speak a little English.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-37723134",
+  "voice": "W",
+  "text": "I'm learning English.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-b71c52e2",
+  "voice": "W",
+  "text": "How do you say this in English?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-ca5f71e6",
+  "voice": "W",
+  "text": "What does this mean?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-8952b0d0",
+  "voice": "W",
+  "text": "Where is the bathroom?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-3bdad172",
+  "voice": "W",
+  "text": "How much does it cost?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-85fd4700",
+  "voice": "W",
+  "text": "The check, please.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-55c6292f",
+  "voice": "W",
+  "text": "I want a coffee.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-b889eaa9",
+  "voice": "W",
+  "text": "I'm hungry.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-ef438f73",
+  "voice": "W",
+  "text": "I'm thirsty.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-1792dc97",
+  "voice": "W",
+  "text": "I need help.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-1f73ce42",
+  "voice": "W",
+  "text": "What time is it?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-280c6c10",
+  "voice": "W",
+  "text": "Where are you from?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-ceb8f092",
+  "voice": "W",
+  "text": "I like it.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-d6ade8fc",
+  "voice": "W",
+  "text": "I don't like it.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-d6af24a1",
+  "voice": "W",
+  "text": "How beautiful!",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-14054479",
+  "voice": "W",
+  "text": "Enjoy your meal!",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-e0b4bd46",
+  "voice": "W",
+  "text": "Bless you!",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-0dd54251",
+  "voice": "W",
+  "text": "See you later.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-557fef14",
+  "voice": "W",
+  "text": "See you tomorrow.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-fc911b7a",
+  "voice": "W",
+  "text": "Goodbye.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-75735f9f",
+  "voice": "W",
+  "text": "See you.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-3b32adef",
+  "voice": "W",
+  "text": "Have a good day.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-c977344d",
+  "voice": "W",
+  "text": "Merry Christmas!",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-aabc4615",
+  "voice": "W",
+  "text": "God bless you.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-67194a41",
+  "voice": "W",
+  "text": "Where do you live?",
+  "kind": "phrase"
+ }
+]

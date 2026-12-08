@@ -1,201 +1,217 @@
 {
-  "id": "banda-lunares",
-  "kind": "story",
-  "level": "B1",
-  "title": "La banda de lunares",
-  "titleEn": "The Speckled Band",
-  "source": "Retold in simple Spanish from Arthur Conan Doyle's \"The Adventure of the Speckled Band\" (1892, public domain).",
-  "recordings": {
-    "note": "The complete original story, read by LibriVox volunteers. It is longer and harder than this retelling, which makes it good listening practice once you know the plot.",
-    "items": [
-      {
-        "lang": "es",
-        "label": "Español · La banda de lunares",
-        "by": "Victor Villarraza",
-        "url": "https://archive.org/download/aventurasdesherlockholmes_2110_librivox/aventurasdesherlockholmes_08_doyle_64kb.mp3",
-        "page": "https://archive.org/details/aventurasdesherlockholmes_2110_librivox"
-      },
-      {
-        "lang": "en",
-        "label": "English · The Speckled Band",
-        "by": "Mark F. Smith",
-        "url": "https://archive.org/download/adventures_sherlockholmes_1007_librivox/adventuresherlockholmes_08_doyle_64kb.mp3",
-        "page": "https://archive.org/details/adventures_sherlockholmes_1007_librivox"
-      }
-    ]
-  },
-  "paragraphs": [
-    [
-      {
-        "es": "Una mañana muy temprano, una joven vestida de negro vino a vernos.",
-        "en": "One morning, very early, a young woman dressed in black came to see us."
-      },
-      {
-        "es": "Temblaba de miedo.",
-        "en": "She was trembling with fear."
-      },
-      {
-        "es": "—Me llamo Helen Stoner —dijo—. Vivo con mi padrastro, el doctor Roylott, en una casa vieja en el campo.",
-        "en": "\"My name is Helen Stoner,\" she said. \"I live with my stepfather, Dr. Roylott, in an old house in the country.\""
-      }
-    ],
-    [
-      {
-        "es": "Hace dos años, mi hermana Julia iba a casarse.",
-        "en": "\"Two years ago, my sister Julia was going to get married.\""
-      },
-      {
-        "es": "Una noche, la oí gritar.",
-        "en": "\"One night, I heard her scream.\""
-      },
-      {
-        "es": "Corrí a su habitación y ella me dijo sus últimas palabras: «¡Helen! ¡La banda! ¡La banda de lunares!».",
-        "en": "\"I ran to her room and she spoke her last words to me: 'Helen! The band! The speckled band!'\""
-      },
-      {
-        "es": "Después murió. Nadie sabe por qué.",
-        "en": "\"Then she died. No one knows why.\""
-      }
-    ],
-    [
-      {
-        "es": "Ahora yo también voy a casarme.",
-        "en": "\"Now I am going to get married too.\""
-      },
-      {
-        "es": "Mi padrastro me hizo dormir en la habitación de Julia.",
-        "en": "\"My stepfather made me sleep in Julia's room.\""
-      },
-      {
-        "es": "Anoche oí un silbido suave en la oscuridad, como el que oyó mi hermana.",
-        "en": "\"Last night I heard a soft whistle in the darkness, like the one my sister heard.\""
-      }
-    ],
-    [
-      {
-        "es": "Esa tarde, Holmes y yo fuimos a la casa.",
-        "en": "That afternoon, Holmes and I went to the house."
-      },
-      {
-        "es": "En la habitación de Julia, Holmes encontró cosas extrañas.",
-        "en": "In Julia's room, Holmes found strange things."
-      },
-      {
-        "es": "La cama estaba fija al suelo.",
-        "en": "The bed was fixed to the floor."
-      },
-      {
-        "es": "Había una cuerda para llamar, pero no estaba conectada a ninguna campana.",
-        "en": "There was a bell-rope, but it was not connected to any bell."
-      },
-      {
-        "es": "Y encima de la cama había un pequeño agujero hacia la habitación del doctor.",
-        "en": "And above the bed there was a small hole into the doctor's room."
-      }
-    ],
-    [
-      {
-        "es": "En la habitación del doctor había una caja fuerte de metal y un platito de leche.",
-        "en": "In the doctor's room there was a metal safe and a little saucer of milk."
-      },
-      {
-        "es": "—¿Para qué es la leche? —pregunté—. No tiene gato.",
-        "en": "\"What is the milk for?\" I asked. \"He has no cat.\""
-      },
-      {
-        "es": "Holmes no dijo nada, pero estaba muy serio.",
-        "en": "Holmes said nothing, but he was very serious."
-      }
-    ],
-    [
-      {
-        "es": "Esa noche, Holmes y yo esperamos en la oscuridad, en la habitación de Julia.",
-        "en": "That night, Holmes and I waited in the dark, in Julia's room."
-      },
-      {
-        "es": "Pasaron horas.",
-        "en": "Hours went by."
-      },
-      {
-        "es": "De repente, oímos un silbido suave.",
-        "en": "Suddenly, we heard a soft whistle."
-      },
-      {
-        "es": "Holmes encendió una luz y golpeó la cuerda con su bastón.",
-        "en": "Holmes lit a lamp and struck the rope with his cane."
-      },
-      {
-        "es": "Entonces oímos un grito terrible desde la otra habitación.",
-        "en": "Then we heard a terrible scream from the other room."
-      }
-    ],
-    [
-      {
-        "es": "Corrimos a la habitación del doctor.",
-        "en": "We ran to the doctor's room."
-      },
-      {
-        "es": "Allí estaba Roylott, muerto en su silla.",
-        "en": "There was Roylott, dead in his chair."
-      },
-      {
-        "es": "Alrededor de su cabeza había una extraña banda amarilla con manchas oscuras.",
-        "en": "Around his head there was a strange yellow band with dark spots."
-      },
-      {
-        "es": "¡Era una serpiente venenosa!",
-        "en": "It was a poisonous snake!"
-      }
-    ],
-    [
-      {
-        "es": "—La banda de lunares —dijo Holmes—. El doctor mandaba la serpiente por el agujero y la cuerda.",
-        "en": "\"The speckled band,\" said Holmes. \"The doctor sent the snake through the hole and down the rope.\""
-      },
-      {
-        "es": "Con un silbido, la llamaba otra vez.",
-        "en": "\"With a whistle, he called it back.\""
-      },
-      {
-        "es": "Quería el dinero de sus hijastras, por eso no quería bodas.",
-        "en": "\"He wanted his stepdaughters' money; that is why he did not want any weddings.\""
-      },
-      {
-        "es": "Esta noche, la serpiente se volvió contra su dueño.",
-        "en": "\"Tonight, the snake turned against its master.\""
-      }
-    ]
-  ],
-  "quiz": [
-    {
-      "q": "¿Qué oyó Helen por la noche?",
-      "qEn": "What did Helen hear at night?",
-      "options": [
-        "Una campana.",
-        "Un silbido.",
-        "Un perro."
-      ],
-      "answer": 1
-    },
-    {
-      "q": "¿Para qué era la leche?",
-      "qEn": "What was the milk for?",
-      "options": [
-        "Para la serpiente.",
-        "Para un gato.",
-        "Para el doctor."
-      ],
-      "answer": 0
-    },
-    {
-      "q": "¿Qué era la «banda de lunares»?",
-      "qEn": "What was the \"speckled band\"?",
-      "options": [
-        "Una cuerda.",
-        "Una cinta para el pelo.",
-        "Una serpiente venenosa."
-      ],
-      "answer": 2
-    }
+ "id": "banda-lunares",
+ "kind": "story",
+ "level": "B1",
+ "title": "La banda de lunares",
+ "titleEn": "The Speckled Band",
+ "source": "Retold in simple Spanish from Arthur Conan Doyle's \"The Adventure of the Speckled Band\" (1892, public domain).",
+ "recordings": {
+  "note": "The complete original story, read by LibriVox volunteers. It is longer and harder than this retelling, which makes it good listening practice once you know the plot.",
+  "items": [
+   {
+    "lang": "es",
+    "label": "Español · La banda de lunares",
+    "by": "Victor Villarraza",
+    "url": "https://archive.org/download/aventurasdesherlockholmes_2110_librivox/aventurasdesherlockholmes_08_doyle_64kb.mp3",
+    "page": "https://archive.org/details/aventurasdesherlockholmes_2110_librivox"
+   },
+   {
+    "lang": "en",
+    "label": "English · The Speckled Band",
+    "by": "Mark F. Smith",
+    "url": "https://archive.org/download/adventures_sherlockholmes_1007_librivox/adventuresherlockholmes_08_doyle_64kb.mp3",
+    "page": "https://archive.org/details/adventures_sherlockholmes_1007_librivox"
+   }
   ]
+ },
+ "paragraphs": [
+  [
+   {
+    "es": "Una mañana muy temprano, una joven vestida de negro vino a vernos.",
+    "en": "One morning, very early, a young woman dressed in black came to see us."
+   },
+   {
+    "es": "Temblaba de miedo.",
+    "en": "She was trembling with fear."
+   },
+   {
+    "es": "—Me llamo Helen Stoner —dijo—. Vivo con mi padrastro, el doctor Roylott, en una casa vieja en el campo.",
+    "en": "\"My name is Helen Stoner,\" she said. \"I live with my stepfather, Dr. Roylott, in an old house in the country.\""
+   }
+  ],
+  [
+   {
+    "es": "Hace dos años, mi hermana Julia iba a casarse.",
+    "en": "\"Two years ago, my sister Julia was going to get married.\""
+   },
+   {
+    "es": "Una noche, la oí gritar.",
+    "en": "\"One night, I heard her scream.\""
+   },
+   {
+    "es": "Corrí a su habitación y ella me dijo sus últimas palabras: «¡Helen! ¡La banda! ¡La banda de lunares!».",
+    "en": "\"I ran to her room and she spoke her last words to me: 'Helen! The band! The speckled band!'\""
+   },
+   {
+    "es": "Después murió. Nadie sabe por qué.",
+    "en": "\"Then she died. No one knows why.\""
+   }
+  ],
+  [
+   {
+    "es": "Ahora yo también voy a casarme.",
+    "en": "\"Now I am going to get married too.\""
+   },
+   {
+    "es": "Mi padrastro me hizo dormir en la habitación de Julia.",
+    "en": "\"My stepfather made me sleep in Julia's room.\""
+   },
+   {
+    "es": "Anoche oí un silbido suave en la oscuridad, como el que oyó mi hermana.",
+    "en": "\"Last night I heard a soft whistle in the darkness, like the one my sister heard.\""
+   }
+  ],
+  [
+   {
+    "es": "Esa tarde, Holmes y yo fuimos a la casa.",
+    "en": "That afternoon, Holmes and I went to the house."
+   },
+   {
+    "es": "En la habitación de Julia, Holmes encontró cosas extrañas.",
+    "en": "In Julia's room, Holmes found strange things."
+   },
+   {
+    "es": "La cama estaba fija al suelo.",
+    "en": "The bed was fixed to the floor."
+   },
+   {
+    "es": "Había una cuerda para llamar, pero no estaba conectada a ninguna campana.",
+    "en": "There was a bell-rope, but it was not connected to any bell."
+   },
+   {
+    "es": "Y encima de la cama había un pequeño agujero hacia la habitación del doctor.",
+    "en": "And above the bed there was a small hole into the doctor's room."
+   }
+  ],
+  [
+   {
+    "es": "En la habitación del doctor había una caja fuerte de metal y un platito de leche.",
+    "en": "In the doctor's room there was a metal safe and a little saucer of milk."
+   },
+   {
+    "es": "—¿Para qué es la leche? —pregunté—. No tiene gato.",
+    "en": "\"What is the milk for?\" I asked. \"He has no cat.\""
+   },
+   {
+    "es": "Holmes no dijo nada, pero estaba muy serio.",
+    "en": "Holmes said nothing, but he was very serious."
+   }
+  ],
+  [
+   {
+    "es": "Esa noche, Holmes y yo esperamos en la oscuridad, en la habitación de Julia.",
+    "en": "That night, Holmes and I waited in the dark, in Julia's room."
+   },
+   {
+    "es": "Pasaron horas.",
+    "en": "Hours went by."
+   },
+   {
+    "es": "De repente, oímos un silbido suave.",
+    "en": "Suddenly, we heard a soft whistle."
+   },
+   {
+    "es": "Holmes encendió una luz y golpeó la cuerda con su bastón.",
+    "en": "Holmes lit a lamp and struck the rope with his cane."
+   },
+   {
+    "es": "Entonces oímos un grito terrible desde la otra habitación.",
+    "en": "Then we heard a terrible scream from the other room."
+   }
+  ],
+  [
+   {
+    "es": "Corrimos a la habitación del doctor.",
+    "en": "We ran to the doctor's room."
+   },
+   {
+    "es": "Allí estaba Roylott, muerto en su silla.",
+    "en": "There was Roylott, dead in his chair."
+   },
+   {
+    "es": "Alrededor de su cabeza había una extraña banda amarilla con manchas oscuras.",
+    "en": "Around his head there was a strange yellow band with dark spots."
+   },
+   {
+    "es": "¡Era una serpiente venenosa!",
+    "en": "It was a poisonous snake!"
+   }
+  ],
+  [
+   {
+    "es": "—La banda de lunares —dijo Holmes—. El doctor mandaba la serpiente por el agujero y la cuerda.",
+    "en": "\"The speckled band,\" said Holmes. \"The doctor sent the snake through the hole and down the rope.\""
+   },
+   {
+    "es": "Con un silbido, la llamaba otra vez.",
+    "en": "\"With a whistle, he called it back.\""
+   },
+   {
+    "es": "Quería el dinero de sus hijastras, por eso no quería bodas.",
+    "en": "\"He wanted his stepdaughters' money; that is why he did not want any weddings.\""
+   },
+   {
+    "es": "Esta noche, la serpiente se volvió contra su dueño.",
+    "en": "\"Tonight, the snake turned against its master.\""
+   }
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué oyó Helen por la noche?",
+   "qEn": "What did Helen hear at night?",
+   "options": [
+    "Una campana.",
+    "Un silbido.",
+    "Un perro."
+   ],
+   "answer": 1,
+   "optionsEn": [
+    "A bell.",
+    "A whistle.",
+    "A dog."
+   ]
+  },
+  {
+   "q": "¿Para qué era la leche?",
+   "qEn": "What was the milk for?",
+   "options": [
+    "Para la serpiente.",
+    "Para un gato.",
+    "Para el doctor."
+   ],
+   "answer": 0,
+   "optionsEn": [
+    "For the snake.",
+    "For a cat.",
+    "For the doctor."
+   ]
+  },
+  {
+   "q": "¿Qué era la «banda de lunares»?",
+   "qEn": "What was the \"speckled band\"?",
+   "options": [
+    "Una cuerda.",
+    "Una cinta para el pelo.",
+    "Una serpiente venenosa."
+   ],
+   "answer": 2,
+   "optionsEn": [
+    "A rope.",
+    "A hair ribbon.",
+    "A poisonous snake."
+   ]
+  }
+ ],
+ "sourceEs": "Contado en inglés sencillo, de Arthur Conan Doyle: \"The Adventure of the Speckled Band\" (1892, dominio público)."
 }
