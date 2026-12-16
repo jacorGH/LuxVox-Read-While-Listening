@@ -30,6 +30,11 @@
    "lines": 32
   },
   {
+   "file": "cuento-navidad.json",
+   "title": "A Christmas Carol · Cuento de Navidad",
+   "lines": 41
+  },
+  {
    "file": "liga-pelirrojos.json",
    "title": "The Red-Headed League · La liga de los pelirrojos",
    "lines": 29
@@ -88,6 +93,11 @@
    "file": "corazon-delator-woman.json",
    "title": "The Tell-Tale Heart · El corazón delator · woman’s voice",
    "lines": 32
+  },
+  {
+   "file": "cuento-navidad-woman.json",
+   "title": "A Christmas Carol · Cuento de Navidad · woman’s voice",
+   "lines": 41
   },
   {
    "file": "liga-pelirrojos-woman.json",

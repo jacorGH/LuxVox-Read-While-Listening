@@ -32,11 +32,19 @@ export function loadVoices(lang = mainVoiceLang) {
 export const spanishVoices = () => ofLang('es');
 export const hasVoice = lang => { if (!all.length) refresh(); return ofLang(lang).length > 0; };
 
+// The Spanish accent chosen in Settings: the phone's own voice from that region, if it has one
+const ACCENT_LOCALES = {
+  car: ['es-PR', 'es-DO', 'es-CU', 'es-VE', 'es-US'],
+  sur: ['es-CO', 'es-AR', 'es-CL', 'es-PE', 'es-419']
+};
+let accent = '';
+export function setAccent(a) { accent = ACCENT_LOCALES[a] ? a : ''; }
+export const accentVoiceFound = a => { if (!all.length) refresh(); const codes = ACCENT_LOCALES[a] || []; return ofLang('es').some(v => codes.slice(0, -1).includes(v.lang.replace('_', '-'))); };
 function pickVoice(name, lang = 'es') {
   if (!all.length) refresh();
   const list = ofLang(lang);
   if (name) { const v = list.find(v => v.name === name); if (v) return v; }
-  for (const code of PREFER[lang] || []) {
+  for (const code of [...(lang === 'es' && accent ? ACCENT_LOCALES[accent] : []), ...(PREFER[lang] || [])]) {
     const exact = list.filter(v => v.lang.replace('_', '-') === code);
     const enhanced = exact.find(v => /enhanced|premium|mejorad|migliorat/i.test(v.name));
     if (enhanced || exact[0]) return enhanced || exact[0];
@@ -54,20 +62,25 @@ export const recUrl = (lang, text) => urlOf(lang, recId(text));
 export function useRecordings(on) { rec.on = !!on; if (!on) stopRecording(); }
 export const recordingsOn = () => rec.on;
 export function preferVoice(g) { rec.pref = g === 'm' ? 'm' : 'w'; }
-const idsFor = text => { const id = recId(text); return [id + '-' + rec.pref, id]; };
+// Which recordings to look for, best first: the chosen accent in the chosen voice, the accent in the other voice,
+// then the standard recordings the same way. (Accents are Spanish only.)
+const idsFor = (text, lang = 'es') => {
+  const id = recId(text), a = lang === 'es' ? accent : '';
+  return [...(a ? [`${id}-${a}-${rec.pref}`, `${id}-${a}`] : []), id + '-' + rec.pref, id];
+};
 // The recording to play for this text, if the site has one. (Single words also match in lower case.)
 function recordedId(lang, text) {
   if (!rec.on || !text) return '';
   const t = String(text).trim(), low = t.toLowerCase();
   const tries = [t]; if (!/\s/.test(t) && low !== t) tries.push(low);
-  for (const x of tries) for (const id of idsFor(x)) if (rec.known.get(lang + '|' + id)) return id;
+  for (const x of tries) for (const id of idsFor(x, lang)) if (rec.known.get(lang + '|' + id)) return id;
   return '';
 }
 export const hasRecording = (lang, text) => !!recordedId(lang, text);
 // The address of the recording that would play for this text ('' if none), for the audiobook and offline saving
 export const recordingUrl = (lang, text) => { const id = recordedId(lang, text); return id ? urlOf(lang, id) : ''; };
 // Both possible addresses for a text, preferred voice first (for saving a text for offline use)
-export const recordingUrls = (lang, text) => idsFor(String(text).trim()).map(id => urlOf(lang, id));
+export const recordingUrls = (lang, text) => idsFor(String(text).trim(), lang).map(id => urlOf(lang, id));
 export const voicePref = () => rec.pref;
 export const anyRecorded = lang => !!rec.any[lang];
 // For Settings: does the site have recordings at all? Checks a few lines that are always recorded first.
@@ -76,8 +89,8 @@ export async function recordingStatus(samples) {
   for (const [lang, texts] of Object.entries(samples)) {
     const ids = texts.map(t => recId(t));
     const ask = async id => { try { const r = await fetch(urlOf(lang, id), { method: 'HEAD', cache: 'no-cache' }); return r.ok && !/text\/html/i.test(r.headers.get('content-type') || ''); } catch { return false; } };
-    const [plain, w, m] = await Promise.all([ids, ids.map(i => i + '-w'), ids.map(i => i + '-m')].map(async l => (await Promise.all(l.map(ask))).some(Boolean)));
-    out[lang] = { plain, w, m };
+    const [plain, w, m, car, sur] = await Promise.all([ids, ids.map(i => i + '-w'), ids.map(i => i + '-m'), ids.map(i => i + '-car'), ids.map(i => i + '-sur')].map(async l => (await Promise.all(l.map(ask))).some(Boolean)));
+    out[lang] = { plain, w, m, car, sur };
   }
   return out;
 }
@@ -104,8 +117,8 @@ async function probeIds(lang, ids) {
 export async function probe(lang, texts) {
   if (!rec.on || !/^https?:$/.test(location.protocol)) return false;
   const list = [...new Set((texts || []).map(t => String(t || '').trim()).filter(Boolean))];
-  const plain = list.map(t => recId(t));
-  await Promise.all([probeIds(lang, plain.map(id => id + '-' + rec.pref)), probeIds(lang, plain)]);
+  const sets = list.map(t => idsFor(t, lang));
+  await Promise.all(sets[0] ? sets[0].map((_, k) => probeIds(lang, sets.map(s => s[k]))) : []);
   return list.some(t => hasRecording(lang, t));
 }
 

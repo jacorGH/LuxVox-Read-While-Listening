@@ -22,6 +22,10 @@ It's plain HTML, CSS and JavaScript with no build step, made to run on GitHub Pa
 - **Daily goal**: a minutes ring, a streak, and counts of known words.
 - **Finish** a text to mark any words you didn't tap as known.
 - **English for Spanish speakers** 🇺🇸: choose *Aprender inglés* on the first screen, or **Settings → I speak → Español**. The app switches to Spanish, and the library becomes the same stories, Sherlock cases and Bible chapters read in English (the KJV for Scripture), with Spanish meanings for every word, Spanish lines on long-press, English quizzes, and English Practice decks (top 100 words, 50 everyday phrases, your words).
+- **Spanish accent** (Settings → Voice): Standard, Caribbean or South American. Recordings made in that accent play
+  first (TTS Studio's `car-…` and `sur-…` batches, recorded with Gemini voices since Chirp has no such accents), then
+  the standard recordings; the phone's own voice switches to one from that region when the phone has one. The accent
+  descriptions live in `ACCENTS` in `tools/make-dub.mjs`.
 - **Share links**: Settings → Languages has two share buttons. `?learn=en` opens LuxVox set up for a Spanish speaker; `?learn=es` for an English speaker.
 - Works offline once loaded. Progress is stored on the device; you can export and import a backup in Settings.
 

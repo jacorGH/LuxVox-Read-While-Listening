@@ -901,3 +901,68 @@ you've|have|tú has|contr|= you have
 young|=|joven|adj
 your|=|tu, su (de usted)|pron
 zebedee|=|Zebedeo|name
+# A Christmas Carol
+bah|=|¡bah!|interj
+belle|=|Bella (Belle)|name
+better|good|mejor|adj
+biggest|big|el más grande|adj
+bless|=|bendecir|verb|God bless us = que Dios nos bendiga
+bob|=|Bob (de Robert, Roberto)|name
+boss|=|jefe|noun
+bright|=|brillante|adj
+candle|=|vela|noun
+celebrated|celebrate|celebró|verb
+chain|=|cadena|noun
+chains|chain|cadenas|noun
+chance|=|oportunidad|noun|¡ojo! chance = oportunidad, no "chance" de suerte
+change|=|cambiar|verb
+changes|change|cambia|verb
+cheerful|=|alegre|adj
+childhood|=|niñez, infancia|noun
+clerk|=|empleado (de oficina)|noun
+cloak|=|capa|noun
+cratchit|=|Cratchit|name
+cratchits|cratchit|los Cratchit (la familia)|name
+crown|=|corona|noun
+crutch|=|muleta|noun
+die|=|morir|verb|did not die = no murió
+ebenezer|=|Ebenezer|name
+fezziwig|=|Fezziwig|name
+food|=|comida|noun
+fred|=|Fred (de Frederick, Federico)|name
+gentlemen|gentleman|señores, caballeros|noun
+giant|=|gigante|noun
+grave|=|tumba|noun
+greed|=|avaricia, codicia|noun
+heavier|heavy|más pesado|adj
+holly|=|acebo|noun|planta verde con bayas rojas, típica de Navidad
+humbug|=|tontería, farsa|noun|"Bah! Humbug!" = ¡Bah! ¡Tonterías!, la frase famosa de Scrooge
+icy|=|helado|adj
+jacob|=|Jacob (Jacobo)|name
+lonely|=|solitario, solo|adj
+love|=|amar, querer; amor|verb
+marley|=|Marley|name
+merry|=|feliz, alegre|adj|Merry Christmas = Feliz Navidad
+nephew|=|sobrino|noun
+noise|=|ruido|noun
+o'clock|=|en punto (la hora)|adv|at one o'clock = a la una
+partner|=|socio, compañero|noun
+party|=|fiesta|noun
+past|=|pasado|adj|the Ghost of Christmas Past = el Fantasma de las Navidades Pasadas
+present|=|presente; regalo|adj|Christmas Present = la Navidad Presente
+raised|raise|subió, aumentó|verb|raised his pay = le subió el sueldo
+reading|read|leyendo|verb
+sad|=|triste|adj
+school|=|escuela|noun
+scrooge|=|Scrooge|name|en inglés, "a scrooge" es una persona tacaña
+second|=|segundo|num
+still|=|todavía, aún|adv
+stingy|=|tacaño, avaro|adj
+thought|think|pensaba; pensó|verb
+tim|=|Tim (de Timothy, Timoteo)|name|Tiny Tim = el pequeño Tim
+told|tell|dijo (a alguien)|verb
+tomorrow|=|mañana|adv
+turkey|=|pavo|noun
+uncle|=|tío|noun
+yet|=|todavía; aún|adv|Christmas Yet to Come = la Navidad que está por venir
+youngest|young|el más joven, el más pequeño|adj

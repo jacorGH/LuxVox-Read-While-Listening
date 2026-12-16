@@ -2,7 +2,8 @@
 // Run from the LuxVox folder after adding or changing a text:  node tools/make-dub.mjs
 // Each line's id comes from its exact text (js/voiceid.js), so LuxVox finds the recording by the text alone,
 // and a line that appears more than once (in two texts, or as an example and a story sentence) is recorded once.
-// voices.json in each dub/<lang>/ folder is written by hand and left alone here.
+// voices.json in each dub/<lang>/ folder is written by hand and left alone here, except for the accent voices
+// (roles like N-car), which are made from the Spanish ones and ACCENTS below.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -64,6 +65,40 @@ for (const lang of Object.keys(pr)) batch(lang, `practice-${lang}.json`, PRACTIC
 // the second voice
 for (const [lang, file, title, list] of reading) batch(lang, file, title, list, '-w');
 for (const lang of Object.keys(pr)) batch(lang, `practice-${lang}-man.json`, (PRACTICE_TITLE[lang] || 'Practice') + ' · man’s voice', pr[lang].map(l => ({ ...l, voice: 'WM' })), '-m');
+
+// Spanish accents. Google's Chirp voices only speak Spain and US Spanish, so these sets are recorded with Gemini
+// voices (TTS Studio's "Google Gemini voices" engine, the same Google key), which take a spoken direction.
+// Each accent records all three sets again with its own suffix: -car, -car-w, -car-m (and -sur…). LuxVox plays the
+// accent chosen in Settings and falls back to the standard recordings for anything not recorded in it.
+const ACCENTS = {
+  car: { name: 'Caribe · Caribbean', style: 'Speak with a natural Caribbean Spanish accent, as in Puerto Rico or the Dominican Republic: the warm, lively Caribbean rhythm and the softened s at the ends of syllables, yet clear enough for a learner to follow every word.' },
+  sur: { name: 'Sudamérica · South American', style: 'Speak with a natural South American Spanish accent from Colombia (Bogotá): clear, polite and gently melodic, with every s and every syllable pronounced.' }
+};
+{
+  const es = { reading: [], practice: [] };
+  for (const [lang, file, title, list] of reading) if (lang === 'es') es.reading.push([file.replace(/-woman\.json$/, ''), title.replace(' · woman’s voice', ''), list]);
+  for (const [a, acc] of Object.entries(ACCENTS)) {
+    const tag = r => `${r}-${a.toUpperCase()}`, label = acc.name.split(' · ')[0];
+    for (const [base, title, list] of es.reading) batch('es', `${a}-${base}.json`, `${label} · ${title}`, list.map(l => ({ ...l, voice: tag(l.voice === 'SW' ? 'S' : 'N') })), `-${a}`);
+    if (pr.es) batch('es', `${a}-practice-es.json`, `${label} · ${PRACTICE_TITLE.es}`, pr.es.map(l => ({ ...l, voice: tag('W') })), `-${a}`);
+    for (const [base, title, list] of es.reading) batch('es', `${a}-${base}-woman.json`, `${label} · ${title} · woman’s voice`, list.map(l => ({ ...l, voice: tag(l.voice) })), `-${a}-w`);
+    if (pr.es) batch('es', `${a}-practice-es-man.json`, `${label} · ${PRACTICE_TITLE.es} · man’s voice`, pr.es.map(l => ({ ...l, voice: tag('WM') })), `-${a}-m`);
+  }
+  // the accent roles in voices.json: the Spanish roles with the accent added and the Gemini engine named
+  const vp = join(root, 'dub/es/voices.json'), v = JSON.parse(readFileSync(vp, 'utf8'));
+  for (const k of Object.keys(v.cast)) if (/-/.test(k)) delete v.cast[k];
+  for (const [a, acc] of Object.entries(ACCENTS)) for (const [k, c] of Object.entries({ ...v.cast })) {
+    if (/-/.test(k)) continue;
+    v.cast[`${k}-${a.toUpperCase()}`] = {
+      provider: 'google-gemini', voice: c.voice, speed: c.speed,
+      voices: { 'google-gemini': c.voices.google, gemini: c.voices.gemini },
+      style: `${acc.style} ${c.style}`,
+      instructions: c.instructions.replace(/Delivery: [^\n]*/, `Delivery: ${acc.style} Say the text once, exactly as written.`)
+    };
+  }
+  v.accents = Object.fromEntries(Object.entries(ACCENTS).map(([a, acc]) => [a, acc.name]));
+  writeFileSync(vp, JSON.stringify(v, null, 1) + '\n');
+}
 
 // Write dub/<lang>/index.json and the batch files
 let total = 0;

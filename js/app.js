@@ -14,7 +14,7 @@ import { LANGS, plan, foundation, tip, mainLang, secondLang, langName, learnsEng
 import { t, tn, uiLang } from './i18n.js';
 import { loadDict, loadLibrary, loadText, sentencesOf, tokenize, formsOf, lookup, wordKey, splitKey } from './data.js';
 
-const VERSION = '0.14.1';
+const VERSION = '0.15.1';
 
 /* ---------- tiny DOM helpers ---------- */
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -1095,7 +1095,7 @@ async function viewSettings() {
     const voices = [es.plain && 'first set', es.w && 'woman’s reading', es.m && 'man’s practice'].filter(Boolean).join(', ');
     recStatus.textContent = !any
       ? '🎙️ No recordings found on the site yet, so the phone’s voice is used. In TTS Studio tap Export, then push the ZIP so the files land in audio/es/ and audio/it/.'
-      : `🎙️ Recordings found: Spanish (${voices})${it.plain || it.m ? ', Italian' : ''}${en.plain || en.w || en.m ? ', English' : ''}.`;
+      : `🎙️ Recordings found: Spanish (${voices})${es.car ? ', Caribbean accent' : ''}${es.sur ? ', South American accent' : ''}${it.plain || it.m ? ', Italian' : ''}${en.plain || en.w || en.m ? ', English' : ''}.`;
   });
   const voices = await speech.loadVoices(ML);
   const voiceSel = h('select', { class: 'select', onchange: () => { st.voice = voiceSel.value; save(); } },
@@ -1156,6 +1156,7 @@ async function viewSettings() {
         t('Sentences, words and phrases recorded in TTS Studio play that recording; anything not recorded uses the voice above.')),
       row(t('Recorded voice is a…'), segmented(['w', 'm'], st.voiceGender || 'w', [t('Woman'), t('Man')], v => { st.voiceGender = v; save(); speech.preferVoice(v); }),
         t('Anything not yet recorded in that voice plays in the other one.')),
+      EN ? null : accentRow(st),
       recStatus,
       row(t('Say words when tapped'), toggle(st.speakOnTap, v => { st.speakOnTap = v; save(); })),
       row(t('Say words in review'), toggle(st.autoplay, v => { st.autoplay = v; save(); })),
@@ -1182,6 +1183,22 @@ async function viewSettings() {
       h('p', {}, `LuxVox: Read While Listening · v${VERSION} · © ${new Date().getFullYear()} Jacob Cooper`),
       h('p', { class: 'hint' }, t('Stories are new simplified retellings of public-domain works (Aesop; Edgar Allan Poe; Arthur Conan Doyle). Bible text: Reina-Valera 1909 and King James Version, both public domain (text from the scrollmapper bible_databases project). Free recordings: LibriVox volunteers (public domain). Review scheduling uses the open-source FSRS algorithm.')),
       h('p', { class: 'hint' }, t('LuxVox is Latin for “light” and “voice”: read the words on the page while you hear them spoken. In Spanish, luz y voz; in Italian, luce e voce; in Portuguese, luz e voz.'))));
+}
+
+// Spanish accent: recordings made in that accent (TTS Studio's accent batches) play first, then the standard ones.
+// The phone's own voice also switches to one from that region when the phone has one.
+function accentRow(st) {
+  const note = h('p', { class: 'hint', style: 'margin:4px 0 0' });
+  const say = a => {
+    note.textContent = !a ? 'Neutral Latin American Spanish, the way the app has always sounded.'
+      : (a === 'car' ? 'Caribbean, as in Puerto Rico or the Dominican Republic. ' : 'South American, as in Colombia. ') +
+        'Lines recorded in this accent play in it; anything not recorded yet plays in the standard voice. ' +
+        (speech.accentVoiceFound(a) ? 'Your phone also has a voice from that region, used for anything not recorded.' : 'Your phone has no voice from that region, so its standard Spanish voice is used for anything not recorded.');
+  };
+  say(st.accent || '');
+  return h('div', {},
+    row('Spanish accent', segmented(['', 'car', 'sur'], st.accent || '', ['Standard', 'Caribbean', 'S. American'], v => { st.accent = v; save(); speech.setAccent(v); say(v); })),
+    note);
 }
 
 // A link that opens LuxVox set up for Spanish speakers learning English (?learn=en), or for English speakers (?learn=es)
@@ -1266,6 +1283,7 @@ speech.setMainLang(mainLang());
 speech.loadVoices(mainLang());
 speech.useRecordings(settings().recorded !== false);
 speech.preferVoice(settings().voiceGender || 'w');
+speech.setAccent(settings().accent || '');
 loadDict(mainLang()).catch(() => {});
 checkBadges(toast); // award anything already earned before the first screen draws
 route();

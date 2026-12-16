@@ -1,0 +1,309 @@
+{
+ "id": "cuento-navidad",
+ "kind": "story",
+ "level": "A2",
+ "title": "Cuento de Navidad",
+ "titleEn": "A Christmas Carol",
+ "source": "Retold in simple Spanish from Charles Dickens's \"A Christmas Carol\" (1843, public domain).",
+ "recordings": {
+  "note": "The complete original book, read by LibriVox volunteers in five parts (Dickens called them \"staves\", like the verses of a carol). It is much longer and harder than this retelling, which makes it good listening practice at Christmas once you know the story.",
+  "items": [
+   {
+    "lang": "es",
+    "label": "Español · Primera estrofa: El fantasma de Marley",
+    "by": "Epachuko (traducción de Luis Barthe)",
+    "url": "https://archive.org/download/cantico_de_navidad_2112_librivox/canticonavidad_01_dickens_64kb.mp3",
+    "page": "https://archive.org/details/cantico_de_navidad_2112_librivox"
+   },
+   {
+    "lang": "es",
+    "label": "Español · Segunda estrofa: El primero de los tres espíritus",
+    "by": "Epachuko (traducción de Luis Barthe)",
+    "url": "https://archive.org/download/cantico_de_navidad_2112_librivox/canticonavidad_02_dickens_64kb.mp3",
+    "page": "https://archive.org/details/cantico_de_navidad_2112_librivox"
+   },
+   {
+    "lang": "es",
+    "label": "Español · Tercera estrofa: El segundo de los tres espíritus",
+    "by": "Epachuko (traducción de Luis Barthe)",
+    "url": "https://archive.org/download/cantico_de_navidad_2112_librivox/canticonavidad_03_dickens_64kb.mp3",
+    "page": "https://archive.org/details/cantico_de_navidad_2112_librivox"
+   },
+   {
+    "lang": "es",
+    "label": "Español · Cuarta estrofa: El último de los espíritus",
+    "by": "Epachuko (traducción de Luis Barthe)",
+    "url": "https://archive.org/download/cantico_de_navidad_2112_librivox/canticonavidad_04_dickens_64kb.mp3",
+    "page": "https://archive.org/details/cantico_de_navidad_2112_librivox"
+   },
+   {
+    "lang": "es",
+    "label": "Español · Quinta estrofa: Conclusión",
+    "by": "Epachuko (traducción de Luis Barthe)",
+    "url": "https://archive.org/download/cantico_de_navidad_2112_librivox/canticonavidad_05_dickens_64kb.mp3",
+    "page": "https://archive.org/details/cantico_de_navidad_2112_librivox"
+   },
+   {
+    "lang": "en",
+    "label": "English · Stave 1 of 5",
+    "by": "Glen Hallstrom",
+    "url": "https://archive.org/download/christmascarol_librivox/christmas_carol_stave01_dickens_gmh_64kb.mp3",
+    "page": "https://archive.org/details/christmascarol_librivox"
+   },
+   {
+    "lang": "en",
+    "label": "English · Stave 2 of 5",
+    "by": "Glen Hallstrom",
+    "url": "https://archive.org/download/christmascarol_librivox/christmas_carol_stave02_dickens_gmh_64kb.mp3",
+    "page": "https://archive.org/details/christmascarol_librivox"
+   },
+   {
+    "lang": "en",
+    "label": "English · Stave 3 of 5",
+    "by": "Glen Hallstrom",
+    "url": "https://archive.org/download/christmascarol_librivox/christmas_carol_stave03_dickens_gmh_64kb.mp3",
+    "page": "https://archive.org/details/christmascarol_librivox"
+   },
+   {
+    "lang": "en",
+    "label": "English · Stave 4 of 5",
+    "by": "Glen Hallstrom",
+    "url": "https://archive.org/download/christmascarol_librivox/christmas_carol_stave04_dickens_gmh_64kb.mp3",
+    "page": "https://archive.org/details/christmascarol_librivox"
+   },
+   {
+    "lang": "en",
+    "label": "English · Stave 5 of 5",
+    "by": "Glen Hallstrom",
+    "url": "https://archive.org/download/christmascarol_librivox/christmas_carol_stave05_dickens_gmh_64kb.mp3",
+    "page": "https://archive.org/details/christmascarol_librivox"
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "q": "¿Qué dice Scrooge de la Navidad?",
+   "qEn": "What does Scrooge say about Christmas?",
+   "options": [
+    "¡Feliz Navidad!",
+    "¡Bah! ¡Tonterías!",
+    "¡Qué bonita!"
+   ],
+   "answer": 1,
+   "optionsEn": [
+    "\"Merry Christmas!\"",
+    "\"Bah! Humbug!\"",
+    "\"How lovely!\""
+   ]
+  },
+  {
+   "q": "¿Quién visita a Scrooge primero?",
+   "qEn": "Who visits Scrooge first?",
+   "options": [
+    "El fantasma de Marley.",
+    "Tiny Tim.",
+    "Su sobrino Fred."
+   ],
+   "answer": 0,
+   "optionsEn": [
+    "Marley's ghost.",
+    "Tiny Tim.",
+    "His nephew Fred."
+   ]
+  },
+  {
+   "q": "¿Qué manda Scrooge a la casa de Bob Cratchit?",
+   "qEn": "What does Scrooge send to Bob Cratchit's house?",
+   "options": [
+    "Una carta.",
+    "Una muleta.",
+    "Un pavo."
+   ],
+   "answer": 2,
+   "optionsEn": [
+    "A letter.",
+    "A crutch.",
+    "A turkey."
+   ]
+  }
+ ],
+ "sourceEs": "Contado en inglés sencillo, de Charles Dickens: \"A Christmas Carol\" (1843, dominio público).",
+ "paragraphs": [
+  [
+   {
+    "es": "Ebenezer Scrooge era un hombre viejo, rico y muy avaro.",
+    "en": "Ebenezer Scrooge was an old man, rich and very stingy."
+   },
+   {
+    "es": "Vivía en Londres y solo pensaba en su dinero.",
+    "en": "He lived in London and thought only about his money."
+   },
+   {
+    "es": "Su socio, Jacob Marley, había muerto siete años antes.",
+    "en": "His partner, Jacob Marley, had died seven years before."
+   },
+   {
+    "es": "Era la noche antes de Navidad y hacía mucho frío.",
+    "en": "It was the night before Christmas, and it was very cold."
+   },
+   {
+    "es": "Bob Cratchit, el empleado de Scrooge, trabajaba en una oficina helada con un fuego muy pequeño.",
+    "en": "Bob Cratchit, Scrooge's clerk, worked in an icy office with a very small fire."
+   },
+   {
+    "es": "—¡Feliz Navidad, tío! —dijo Fred, el sobrino de Scrooge—. Ven a cenar con nosotros mañana.",
+    "en": "\"Merry Christmas, Uncle!\" said Fred, Scrooge's nephew. \"Come and have dinner with us tomorrow.\""
+   },
+   {
+    "es": "—¡Bah! ¡Tonterías! —contestó Scrooge—. La Navidad no sirve para nada.",
+    "en": "\"Bah! Humbug!\" answered Scrooge. \"Christmas is good for nothing.\""
+   },
+   {
+    "es": "Dos señores le pidieron dinero para los pobres, pero Scrooge no les dio nada.",
+    "en": "Two gentlemen asked him for money for the poor, but Scrooge gave them nothing."
+   }
+  ],
+  [
+   {
+    "es": "Esa noche, en su casa oscura, Scrooge vio la cara de Marley en la puerta.",
+    "en": "That night, at his dark house, Scrooge saw Marley's face on the door."
+   },
+   {
+    "es": "Luego oyó un ruido de cadenas, y el fantasma de Marley entró en su cuarto.",
+    "en": "Then he heard a noise of chains, and Marley's ghost came into his room."
+   },
+   {
+    "es": "—Hice estas cadenas en vida —dijo el fantasma—. Las hice con mi avaricia.",
+    "en": "\"I made these chains in life,\" said the ghost. \"I made them with my greed.\""
+   },
+   {
+    "es": "—Tu cadena es aún más larga y pesada. Pero todavía tienes una oportunidad.",
+    "en": "\"Your chain is even longer and heavier. But you still have a chance.\""
+   },
+   {
+    "es": "—Esta noche vendrán tres espíritus. Escúchalos.",
+    "en": "\"Tonight three spirits will come. Listen to them.\""
+   }
+  ],
+  [
+   {
+    "es": "A la una llegó el primer espíritu, el Fantasma de las Navidades Pasadas.",
+    "en": "At one o'clock the first spirit arrived, the Ghost of Christmas Past."
+   },
+   {
+    "es": "Tenía una luz brillante en la cabeza, como una vela.",
+    "en": "It had a bright light on its head, like a candle."
+   },
+   {
+    "es": "Llevó a Scrooge a su niñez, a una escuela vacía donde un niño leía solo.",
+    "en": "It took Scrooge back to his childhood, to an empty school where a boy was reading alone."
+   },
+   {
+    "es": "Ese niño era él. Scrooge lloró.",
+    "en": "That boy was him. Scrooge cried."
+   },
+   {
+    "es": "Después vio la alegre fiesta de su viejo jefe, el señor Fezziwig, y a Bella, la joven que amaba.",
+    "en": "Then he saw the happy party of his old boss, Mr. Fezziwig, and Belle, the young woman he loved."
+   },
+   {
+    "es": "—Ahora amas más el dinero que a mí —le dijo Bella, y se fue.",
+    "en": "\"Now you love money more than me,\" Belle told him, and she left."
+   }
+  ],
+  [
+   {
+    "es": "A las dos llegó el segundo espíritu, un gigante alegre con una corona de acebo.",
+    "en": "At two o'clock the second spirit arrived, a cheerful giant with a crown of holly."
+   },
+   {
+    "es": "Era el Fantasma de la Navidad Presente.",
+    "en": "It was the Ghost of Christmas Present."
+   },
+   {
+    "es": "Llevó a Scrooge a la casa pequeña y pobre de Bob Cratchit.",
+    "en": "It took Scrooge to Bob Cratchit's small, poor house."
+   },
+   {
+    "es": "La familia tenía muy poca comida, pero estaba feliz de estar junta.",
+    "en": "The family had very little food, but they were happy to be together."
+   },
+   {
+    "es": "El hijo más pequeño, Tiny Tim, estaba enfermo y caminaba con una muleta.",
+    "en": "The youngest son, Tiny Tim, was sick and walked with a crutch."
+   },
+   {
+    "es": "—¡Que Dios nos bendiga a todos! —dijo Tiny Tim.",
+    "en": "\"God bless us, every one!\" said Tiny Tim."
+   },
+   {
+    "es": "—Espíritu, ¿vivirá Tiny Tim? —preguntó Scrooge.",
+    "en": "\"Spirit, will Tiny Tim live?\" asked Scrooge."
+   },
+   {
+    "es": "—Si nada cambia, veo una silla vacía junto al fuego —contestó el espíritu.",
+    "en": "\"If nothing changes, I see an empty chair by the fire,\" answered the spirit."
+   }
+  ],
+  [
+   {
+    "es": "El último espíritu llevaba una capa negra y no decía nada.",
+    "en": "The last spirit wore a black cloak and said nothing."
+   },
+   {
+    "es": "Era el Fantasma de las Navidades Futuras.",
+    "en": "It was the Ghost of Christmas Yet to Come."
+   },
+   {
+    "es": "Scrooge oyó a unos hombres hablar de un hombre rico que había muerto. Nadie estaba triste.",
+    "en": "Scrooge heard some men talking about a rich man who had died. Nobody was sad."
+   },
+   {
+    "es": "En la casa de los Cratchit, todos lloraban: Tiny Tim había muerto.",
+    "en": "At the Cratchits' house, everyone was crying: Tiny Tim had died."
+   },
+   {
+    "es": "Al final, el espíritu le mostró una tumba vieja y sola. En la piedra decía: EBENEZER SCROOGE.",
+    "en": "At last, the spirit showed him an old, lonely grave. The stone said: EBENEZER SCROOGE."
+   },
+   {
+    "es": "—¡No, espíritu! ¡Voy a cambiar! —gritó Scrooge, de rodillas.",
+    "en": "\"No, Spirit! I will change!\" cried Scrooge, on his knees."
+   }
+  ],
+  [
+   {
+    "es": "Scrooge se despertó en su cama. ¡Era la mañana de Navidad!",
+    "en": "Scrooge woke up in his bed. It was Christmas morning!"
+   },
+   {
+    "es": "Se rió, bailó y abrió la ventana.",
+    "en": "He laughed, danced and opened the window."
+   },
+   {
+    "es": "Compró el pavo más grande de la tienda y lo mandó a la casa de Bob Cratchit.",
+    "en": "He bought the biggest turkey in the shop and sent it to Bob Cratchit's house."
+   },
+   {
+    "es": "Dio mucho dinero para los pobres y fue a cenar con su sobrino Fred.",
+    "en": "He gave a lot of money to the poor and went to have dinner with his nephew Fred."
+   },
+   {
+    "es": "Al día siguiente, le subió el sueldo a Bob.",
+    "en": "The next day, he raised Bob's pay."
+   },
+   {
+    "es": "Tiny Tim no murió, y Scrooge fue para él como un segundo padre.",
+    "en": "Tiny Tim did not die, and Scrooge was like a second father to him."
+   },
+   {
+    "es": "Desde ese día, nadie celebró la Navidad mejor que Scrooge.",
+    "en": "From that day on, nobody celebrated Christmas better than Scrooge."
+   },
+   {
+    "es": "Y como dijo Tiny Tim: ¡Que Dios nos bendiga a todos!",
+    "en": "And as Tiny Tim said: God bless us, every one!"
+   }
+  ]
+ ]
+}

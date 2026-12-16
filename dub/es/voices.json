@@ -61,6 +61,138 @@
    },
    "style": "Clear and natural, like a good dictionary recording for a learner.",
    "instructions": "Voice Affect: A friendly Spanish teacher recording flashcards.\nTone: Clear, warm and natural.\nPacing: Unhurried, every syllable distinct, but never robotic or exaggerated.\nEmotion: Light and encouraging.\nDelivery: Neutral Latin American Spanish. Say the text once, exactly as written, with the natural intonation of its punctuation."
+  },
+  "N-CAR": {
+   "provider": "google-gemini",
+   "voice": "cedar",
+   "speed": 0.95,
+   "voices": {
+    "google-gemini": "Charon",
+    "gemini": "Charon"
+   },
+   "style": "Speak with a natural Caribbean Spanish accent, as in Puerto Rico or the Dominican Republic: the warm, lively Caribbean rhythm and the softened s at the ends of syllables, yet clear enough for a learner to follow every word. A warm, clear storyteller reading aloud to someone learning Spanish; unhurried and natural, never sing-song.",
+   "instructions": "Voice Affect: A warm, clear storyteller reading aloud to someone learning Spanish.\nTone: Friendly and engaged, as if sharing a favorite story.\nPacing: Unhurried and even, a little slower than everyday conversation, with clean breaks between phrases; never drag.\nEmotion: Let the story's feeling come through naturally: suspense, humor, fear or joy, never overacted.\nDelivery: Speak with a natural Caribbean Spanish accent, as in Puerto Rico or the Dominican Republic: the warm, lively Caribbean rhythm and the softened s at the ends of syllables, yet clear enough for a learner to follow every word. Say the text once, exactly as written."
+  },
+  "S-CAR": {
+   "provider": "google-gemini",
+   "voice": "verse",
+   "speed": 0.92,
+   "voices": {
+    "google-gemini": "Schedar",
+    "gemini": "Schedar"
+   },
+   "style": "Speak with a natural Caribbean Spanish accent, as in Puerto Rico or the Dominican Republic: the warm, lively Caribbean rhythm and the softened s at the ends of syllables, yet clear enough for a learner to follow every word. A reverent, clear reader of Scripture; measured and unhurried, resting at commas.",
+   "instructions": "Voice Affect: A reader of Scripture before a gathering; resonant and assured.\nTone: Reverent but alive, never sing-song or droning.\nPacing: Measured and unhurried; rest at commas and between sentences, so a learner can follow every word.\nEmotion: Let the words carry their own weight: tender where they are tender, urgent where they are urgent.\nDelivery: Speak with a natural Caribbean Spanish accent, as in Puerto Rico or the Dominican Republic: the warm, lively Caribbean rhythm and the softened s at the ends of syllables, yet clear enough for a learner to follow every word. Say the text once, exactly as written."
+  },
+  "W-CAR": {
+   "provider": "google-gemini",
+   "voice": "marin",
+   "speed": 0.9,
+   "voices": {
+    "google-gemini": "Kore",
+    "gemini": "Sulafat"
+   },
+   "style": "Speak with a natural Caribbean Spanish accent, as in Puerto Rico or the Dominican Republic: the warm, lively Caribbean rhythm and the softened s at the ends of syllables, yet clear enough for a learner to follow every word. Clear and natural, like a good dictionary recording for a learner.",
+   "instructions": "Voice Affect: A friendly Spanish teacher recording flashcards.\nTone: Clear, warm and natural.\nPacing: Unhurried, every syllable distinct, but never robotic or exaggerated.\nEmotion: Light and encouraging.\nDelivery: Speak with a natural Caribbean Spanish accent, as in Puerto Rico or the Dominican Republic: the warm, lively Caribbean rhythm and the softened s at the ends of syllables, yet clear enough for a learner to follow every word. Say the text once, exactly as written."
+  },
+  "NW-CAR": {
+   "provider": "google-gemini",
+   "voice": "marin",
+   "speed": 0.95,
+   "voices": {
+    "google-gemini": "Sulafat",
+    "gemini": "Sulafat"
+   },
+   "style": "Speak with a natural Caribbean Spanish accent, as in Puerto Rico or the Dominican Republic: the warm, lively Caribbean rhythm and the softened s at the ends of syllables, yet clear enough for a learner to follow every word. A warm, clear storyteller reading aloud to someone learning Spanish; unhurried and natural, never sing-song.",
+   "instructions": "Voice Affect: A warm, clear storyteller reading aloud to someone learning Spanish.\nTone: Friendly and engaged, as if sharing a favorite story.\nPacing: Unhurried and even, a little slower than everyday conversation, with clean breaks between phrases; never drag.\nEmotion: Let the story's feeling come through naturally: suspense, humor, fear or joy, never overacted.\nDelivery: Speak with a natural Caribbean Spanish accent, as in Puerto Rico or the Dominican Republic: the warm, lively Caribbean rhythm and the softened s at the ends of syllables, yet clear enough for a learner to follow every word. Say the text once, exactly as written."
+  },
+  "SW-CAR": {
+   "provider": "google-gemini",
+   "voice": "coral",
+   "speed": 0.92,
+   "voices": {
+    "google-gemini": "Vindemiatrix",
+    "gemini": "Vindemiatrix"
+   },
+   "style": "Speak with a natural Caribbean Spanish accent, as in Puerto Rico or the Dominican Republic: the warm, lively Caribbean rhythm and the softened s at the ends of syllables, yet clear enough for a learner to follow every word. A reverent, clear reader of Scripture; measured and unhurried, resting at commas.",
+   "instructions": "Voice Affect: A reader of Scripture before a gathering; resonant and assured.\nTone: Reverent but alive, never sing-song or droning.\nPacing: Measured and unhurried; rest at commas and between sentences, so a learner can follow every word.\nEmotion: Let the words carry their own weight: tender where they are tender, urgent where they are urgent.\nDelivery: Speak with a natural Caribbean Spanish accent, as in Puerto Rico or the Dominican Republic: the warm, lively Caribbean rhythm and the softened s at the ends of syllables, yet clear enough for a learner to follow every word. Say the text once, exactly as written."
+  },
+  "WM-CAR": {
+   "provider": "google-gemini",
+   "voice": "ash",
+   "speed": 0.9,
+   "voices": {
+    "google-gemini": "Achird",
+    "gemini": "Achird"
+   },
+   "style": "Speak with a natural Caribbean Spanish accent, as in Puerto Rico or the Dominican Republic: the warm, lively Caribbean rhythm and the softened s at the ends of syllables, yet clear enough for a learner to follow every word. Clear and natural, like a good dictionary recording for a learner.",
+   "instructions": "Voice Affect: A friendly Spanish teacher recording flashcards.\nTone: Clear, warm and natural.\nPacing: Unhurried, every syllable distinct, but never robotic or exaggerated.\nEmotion: Light and encouraging.\nDelivery: Speak with a natural Caribbean Spanish accent, as in Puerto Rico or the Dominican Republic: the warm, lively Caribbean rhythm and the softened s at the ends of syllables, yet clear enough for a learner to follow every word. Say the text once, exactly as written."
+  },
+  "N-SUR": {
+   "provider": "google-gemini",
+   "voice": "cedar",
+   "speed": 0.95,
+   "voices": {
+    "google-gemini": "Charon",
+    "gemini": "Charon"
+   },
+   "style": "Speak with a natural South American Spanish accent from Colombia (Bogotá): clear, polite and gently melodic, with every s and every syllable pronounced. A warm, clear storyteller reading aloud to someone learning Spanish; unhurried and natural, never sing-song.",
+   "instructions": "Voice Affect: A warm, clear storyteller reading aloud to someone learning Spanish.\nTone: Friendly and engaged, as if sharing a favorite story.\nPacing: Unhurried and even, a little slower than everyday conversation, with clean breaks between phrases; never drag.\nEmotion: Let the story's feeling come through naturally: suspense, humor, fear or joy, never overacted.\nDelivery: Speak with a natural South American Spanish accent from Colombia (Bogotá): clear, polite and gently melodic, with every s and every syllable pronounced. Say the text once, exactly as written."
+  },
+  "S-SUR": {
+   "provider": "google-gemini",
+   "voice": "verse",
+   "speed": 0.92,
+   "voices": {
+    "google-gemini": "Schedar",
+    "gemini": "Schedar"
+   },
+   "style": "Speak with a natural South American Spanish accent from Colombia (Bogotá): clear, polite and gently melodic, with every s and every syllable pronounced. A reverent, clear reader of Scripture; measured and unhurried, resting at commas.",
+   "instructions": "Voice Affect: A reader of Scripture before a gathering; resonant and assured.\nTone: Reverent but alive, never sing-song or droning.\nPacing: Measured and unhurried; rest at commas and between sentences, so a learner can follow every word.\nEmotion: Let the words carry their own weight: tender where they are tender, urgent where they are urgent.\nDelivery: Speak with a natural South American Spanish accent from Colombia (Bogotá): clear, polite and gently melodic, with every s and every syllable pronounced. Say the text once, exactly as written."
+  },
+  "W-SUR": {
+   "provider": "google-gemini",
+   "voice": "marin",
+   "speed": 0.9,
+   "voices": {
+    "google-gemini": "Kore",
+    "gemini": "Sulafat"
+   },
+   "style": "Speak with a natural South American Spanish accent from Colombia (Bogotá): clear, polite and gently melodic, with every s and every syllable pronounced. Clear and natural, like a good dictionary recording for a learner.",
+   "instructions": "Voice Affect: A friendly Spanish teacher recording flashcards.\nTone: Clear, warm and natural.\nPacing: Unhurried, every syllable distinct, but never robotic or exaggerated.\nEmotion: Light and encouraging.\nDelivery: Speak with a natural South American Spanish accent from Colombia (Bogotá): clear, polite and gently melodic, with every s and every syllable pronounced. Say the text once, exactly as written."
+  },
+  "NW-SUR": {
+   "provider": "google-gemini",
+   "voice": "marin",
+   "speed": 0.95,
+   "voices": {
+    "google-gemini": "Sulafat",
+    "gemini": "Sulafat"
+   },
+   "style": "Speak with a natural South American Spanish accent from Colombia (Bogotá): clear, polite and gently melodic, with every s and every syllable pronounced. A warm, clear storyteller reading aloud to someone learning Spanish; unhurried and natural, never sing-song.",
+   "instructions": "Voice Affect: A warm, clear storyteller reading aloud to someone learning Spanish.\nTone: Friendly and engaged, as if sharing a favorite story.\nPacing: Unhurried and even, a little slower than everyday conversation, with clean breaks between phrases; never drag.\nEmotion: Let the story's feeling come through naturally: suspense, humor, fear or joy, never overacted.\nDelivery: Speak with a natural South American Spanish accent from Colombia (Bogotá): clear, polite and gently melodic, with every s and every syllable pronounced. Say the text once, exactly as written."
+  },
+  "SW-SUR": {
+   "provider": "google-gemini",
+   "voice": "coral",
+   "speed": 0.92,
+   "voices": {
+    "google-gemini": "Vindemiatrix",
+    "gemini": "Vindemiatrix"
+   },
+   "style": "Speak with a natural South American Spanish accent from Colombia (Bogotá): clear, polite and gently melodic, with every s and every syllable pronounced. A reverent, clear reader of Scripture; measured and unhurried, resting at commas.",
+   "instructions": "Voice Affect: A reader of Scripture before a gathering; resonant and assured.\nTone: Reverent but alive, never sing-song or droning.\nPacing: Measured and unhurried; rest at commas and between sentences, so a learner can follow every word.\nEmotion: Let the words carry their own weight: tender where they are tender, urgent where they are urgent.\nDelivery: Speak with a natural South American Spanish accent from Colombia (Bogotá): clear, polite and gently melodic, with every s and every syllable pronounced. Say the text once, exactly as written."
+  },
+  "WM-SUR": {
+   "provider": "google-gemini",
+   "voice": "ash",
+   "speed": 0.9,
+   "voices": {
+    "google-gemini": "Achird",
+    "gemini": "Achird"
+   },
+   "style": "Speak with a natural South American Spanish accent from Colombia (Bogotá): clear, polite and gently melodic, with every s and every syllable pronounced. Clear and natural, like a good dictionary recording for a learner.",
+   "instructions": "Voice Affect: A friendly Spanish teacher recording flashcards.\nTone: Clear, warm and natural.\nPacing: Unhurried, every syllable distinct, but never robotic or exaggerated.\nEmotion: Light and encouraging.\nDelivery: Speak with a natural South American Spanish accent from Colombia (Bogotá): clear, polite and gently melodic, with every s and every syllable pronounced. Say the text once, exactly as written."
   }
  },
  "kinds": {
@@ -74,5 +206,9 @@
   "word": "Said once, clearly, like a dictionary recording.",
   "phrase": "Natural everyday speech.",
   "example": "Clear and natural."
+ },
+ "accents": {
+  "car": "Caribe · Caribbean",
+  "sur": "Sudamérica · South American"
  }
 }

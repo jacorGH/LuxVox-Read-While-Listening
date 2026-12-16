@@ -43,6 +43,15 @@
      "level": "A2",
      "kind": "story",
      "by": "Edgar Allan Poe"
+    },
+    {
+     "id": "cuento-navidad",
+     "title": "Cuento de Navidad",
+     "titleEn": "A Christmas Carol",
+     "level": "A2",
+     "kind": "story",
+     "by": "Charles Dickens",
+     "audio": true
     }
    ],
    "lang": "es"
@@ -193,6 +202,15 @@
      "level": "A2",
      "kind": "story",
      "by": "Edgar Allan Poe"
+    },
+    {
+     "id": "cuento-navidad@en",
+     "title": "A Christmas Carol",
+     "titleEn": "Cuento de Navidad",
+     "level": "A2",
+     "kind": "story",
+     "by": "Charles Dickens",
+     "audio": true
     }
    ]
   },

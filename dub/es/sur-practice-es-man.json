@@ -1,0 +1,1550 @@
+[
+ {
+  "id": "lv-5c1ccea2-sur-m",
+  "voice": "WM-SUR",
+  "text": "de",
+  "kind": "word"
+ },
+ {
+  "id": "lv-6356be8d-sur-m",
+  "voice": "WM-SUR",
+  "text": "El libro de María.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-4831c9de-sur-m",
+  "voice": "WM-SUR",
+  "text": "la",
+  "kind": "word"
+ },
+ {
+  "id": "lv-558de5bb-sur-m",
+  "voice": "WM-SUR",
+  "text": "La casa es grande.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-ede148aa-sur-m",
+  "voice": "WM-SUR",
+  "text": "que",
+  "kind": "word"
+ },
+ {
+  "id": "lv-1094d04f-sur-m",
+  "voice": "WM-SUR",
+  "text": "Creo que sí.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-3f1a6264-sur-m",
+  "voice": "WM-SUR",
+  "text": "el",
+  "kind": "word"
+ },
+ {
+  "id": "lv-79d47186-sur-m",
+  "voice": "WM-SUR",
+  "text": "El perro come.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-411a658a-sur-m",
+  "voice": "WM-SUR",
+  "text": "en",
+  "kind": "word"
+ },
+ {
+  "id": "lv-a5408f94-sur-m",
+  "voice": "WM-SUR",
+  "text": "Estoy en casa.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-fc0c4ef4-sur-m",
+  "voice": "WM-SUR",
+  "text": "y",
+  "kind": "word"
+ },
+ {
+  "id": "lv-8038c13b-sur-m",
+  "voice": "WM-SUR",
+  "text": "Pan y agua.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-e40c292c-sur-m",
+  "voice": "WM-SUR",
+  "text": "a",
+  "kind": "word"
+ },
+ {
+  "id": "lv-94512742-sur-m",
+  "voice": "WM-SUR",
+  "text": "Voy a la playa.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-535170cd-sur-m",
+  "voice": "WM-SUR",
+  "text": "los",
+  "kind": "word"
+ },
+ {
+  "id": "lv-c239b3db-sur-m",
+  "voice": "WM-SUR",
+  "text": "Los niños juegan.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-3c520aa5-sur-m",
+  "voice": "WM-SUR",
+  "text": "se",
+  "kind": "word"
+ },
+ {
+  "id": "lv-d76d6248-sur-m",
+  "voice": "WM-SUR",
+  "text": "Se llama Ana.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-62366ffa-sur-m",
+  "voice": "WM-SUR",
+  "text": "no",
+  "kind": "word"
+ },
+ {
+  "id": "lv-51b4e76e-sur-m",
+  "voice": "WM-SUR",
+  "text": "No entiendo.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-61433a5a-sur-m",
+  "voice": "WM-SUR",
+  "text": "un",
+  "kind": "word"
+ },
+ {
+  "id": "lv-fcbbccee-sur-m",
+  "voice": "WM-SUR",
+  "text": "Un café, por favor.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-533362f6-sur-m",
+  "voice": "WM-SUR",
+  "text": "por",
+  "kind": "word"
+ },
+ {
+  "id": "lv-39cbd348-sur-m",
+  "voice": "WM-SUR",
+  "text": "Gracias por todo.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-f08dd14b-sur-m",
+  "voice": "WM-SUR",
+  "text": "con",
+  "kind": "word"
+ },
+ {
+  "id": "lv-9175981b-sur-m",
+  "voice": "WM-SUR",
+  "text": "Café con leche.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-57d4aae1-sur-m",
+  "voice": "WM-SUR",
+  "text": "una",
+  "kind": "word"
+ },
+ {
+  "id": "lv-b6622eb7-sur-m",
+  "voice": "WM-SUR",
+  "text": "Una mesa para dos.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-6978182b-sur-m",
+  "voice": "WM-SUR",
+  "text": "para",
+  "kind": "word"
+ },
+ {
+  "id": "lv-dbd7b882-sur-m",
+  "voice": "WM-SUR",
+  "text": "Es para ti.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-4c5223d5-sur-m",
+  "voice": "WM-SUR",
+  "text": "su",
+  "kind": "word"
+ },
+ {
+  "id": "lv-cd5d65b8-sur-m",
+  "voice": "WM-SUR",
+  "text": "Su casa es bonita.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-461a6d69-sur-m",
+  "voice": "WM-SUR",
+  "text": "es",
+  "kind": "word"
+ },
+ {
+  "id": "lv-452d8fb8-sur-m",
+  "voice": "WM-SUR",
+  "text": "Es mi amigo.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-4231c06c-sur-m",
+  "voice": "WM-SUR",
+  "text": "lo",
+  "kind": "word"
+ },
+ {
+  "id": "lv-47b47e6e-sur-m",
+  "voice": "WM-SUR",
+  "text": "Lo sé.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-f342aca3-sur-m",
+  "voice": "WM-SUR",
+  "text": "como",
+  "kind": "word"
+ },
+ {
+  "id": "lv-f40e9eb7-sur-m",
+  "voice": "WM-SUR",
+  "text": "Es como su padre.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-dde01f78-sur-m",
+  "voice": "WM-SUR",
+  "text": "más",
+  "kind": "word"
+ },
+ {
+  "id": "lv-ddd71bf5-sur-m",
+  "voice": "WM-SUR",
+  "text": "Quiero más agua.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-b2f03691-sur-m",
+  "voice": "WM-SUR",
+  "text": "pero",
+  "kind": "word"
+ },
+ {
+  "id": "lv-a5c78fa4-sur-m",
+  "voice": "WM-SUR",
+  "text": "Es pequeño, pero fuerte.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-682e2aa7-sur-m",
+  "voice": "WM-SUR",
+  "text": "me",
+  "kind": "word"
+ },
+ {
+  "id": "lv-1c965eb7-sur-m",
+  "voice": "WM-SUR",
+  "text": "Me gusta el café.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-405210f1-sur-m",
+  "voice": "WM-SUR",
+  "text": "si",
+  "kind": "word"
+ },
+ {
+  "id": "lv-7ebcd1a3-sur-m",
+  "voice": "WM-SUR",
+  "text": "Si quieres, vamos.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-c4514dbd-sur-m",
+  "voice": "WM-SUR",
+  "text": "sí",
+  "kind": "word"
+ },
+ {
+  "id": "lv-c2114be0-sur-m",
+  "voice": "WM-SUR",
+  "text": "Sí, claro.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-625fbe01-sur-m",
+  "voice": "WM-SUR",
+  "text": "yo",
+  "kind": "word"
+ },
+ {
+  "id": "lv-64b0441d-sur-m",
+  "voice": "WM-SUR",
+  "text": "Yo también.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-cf44931b-sur-m",
+  "voice": "WM-SUR",
+  "text": "tú",
+  "kind": "word"
+ },
+ {
+  "id": "lv-9f83271a-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿Y tú?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-3dfb42f8-sur-m",
+  "voice": "WM-SUR",
+  "text": "él",
+  "kind": "word"
+ },
+ {
+  "id": "lv-77d0ba02-sur-m",
+  "voice": "WM-SUR",
+  "text": "Él es alto.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-c99a9dfb-sur-m",
+  "voice": "WM-SUR",
+  "text": "ella",
+  "kind": "word"
+ },
+ {
+  "id": "lv-3623043c-sur-m",
+  "voice": "WM-SUR",
+  "text": "Ella habla español.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-9db50220-sur-m",
+  "voice": "WM-SUR",
+  "text": "nosotros",
+  "kind": "word"
+ },
+ {
+  "id": "lv-31a5e0f3-sur-m",
+  "voice": "WM-SUR",
+  "text": "Nosotros vamos mañana.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-de617352-sur-m",
+  "voice": "WM-SUR",
+  "text": "ellos",
+  "kind": "word"
+ },
+ {
+  "id": "lv-678e859e-sur-m",
+  "voice": "WM-SUR",
+  "text": "Ellos viven aquí.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-5c2e17c3-sur-m",
+  "voice": "WM-SUR",
+  "text": "mi",
+  "kind": "word"
+ },
+ {
+  "id": "lv-ad86d055-sur-m",
+  "voice": "WM-SUR",
+  "text": "Mi familia es grande.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-3c453eb2-sur-m",
+  "voice": "WM-SUR",
+  "text": "te",
+  "kind": "word"
+ },
+ {
+  "id": "lv-cdc74ba1-sur-m",
+  "voice": "WM-SUR",
+  "text": "Te quiero.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-9c10bd66-sur-m",
+  "voice": "WM-SUR",
+  "text": "este",
+  "kind": "word"
+ },
+ {
+  "id": "lv-3a2fff01-sur-m",
+  "voice": "WM-SUR",
+  "text": "Este libro es bueno.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-6199a072-sur-m",
+  "voice": "WM-SUR",
+  "text": "eso",
+  "kind": "word"
+ },
+ {
+  "id": "lv-0d58e415-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿Qué es eso?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-3259077d-sur-m",
+  "voice": "WM-SUR",
+  "text": "todo",
+  "kind": "word"
+ },
+ {
+  "id": "lv-f1a0a134-sur-m",
+  "voice": "WM-SUR",
+  "text": "Todo está bien.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-de84d90a-sur-m",
+  "voice": "WM-SUR",
+  "text": "muy",
+  "kind": "word"
+ },
+ {
+  "id": "lv-a0ffa97a-sur-m",
+  "voice": "WM-SUR",
+  "text": "Muy bien, gracias.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-58b5661f-sur-m",
+  "voice": "WM-SUR",
+  "text": "también",
+  "kind": "word"
+ },
+ {
+  "id": "lv-6f4df968-sur-m",
+  "voice": "WM-SUR",
+  "text": "Ella también viene.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-5c5fb48f-sur-m",
+  "voice": "WM-SUR",
+  "text": "ya",
+  "kind": "word"
+ },
+ {
+  "id": "lv-6dc7899b-sur-m",
+  "voice": "WM-SUR",
+  "text": "Ya terminé.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-ec3bf30b-sur-m",
+  "voice": "WM-SUR",
+  "text": "cuando",
+  "kind": "word"
+ },
+ {
+  "id": "lv-b0c0d530-sur-m",
+  "voice": "WM-SUR",
+  "text": "Cuando llueve, leo.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-4d4541ef-sur-m",
+  "voice": "WM-SUR",
+  "text": "porque",
+  "kind": "word"
+ },
+ {
+  "id": "lv-44c16e07-sur-m",
+  "voice": "WM-SUR",
+  "text": "Como porque tengo hambre.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-61e06c46-sur-m",
+  "voice": "WM-SUR",
+  "text": "qué",
+  "kind": "word"
+ },
+ {
+  "id": "lv-0457e6da-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿Qué quieres?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-794402fd-sur-m",
+  "voice": "WM-SUR",
+  "text": "dónde",
+  "kind": "word"
+ },
+ {
+  "id": "lv-387405ea-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿Dónde vives?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-7b992bcf-sur-m",
+  "voice": "WM-SUR",
+  "text": "cómo",
+  "kind": "word"
+ },
+ {
+  "id": "lv-7f60a441-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿Cómo estás?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-c6381f61-sur-m",
+  "voice": "WM-SUR",
+  "text": "aquí",
+  "kind": "word"
+ },
+ {
+  "id": "lv-0af77768-sur-m",
+  "voice": "WM-SUR",
+  "text": "Ven aquí.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-259b99f0-sur-m",
+  "voice": "WM-SUR",
+  "text": "ahora",
+  "kind": "word"
+ },
+ {
+  "id": "lv-ec9d89a2-sur-m",
+  "voice": "WM-SUR",
+  "text": "Ahora no puedo.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-279ad7cc-sur-m",
+  "voice": "WM-SUR",
+  "text": "siempre",
+  "kind": "word"
+ },
+ {
+  "id": "lv-34d80163-sur-m",
+  "voice": "WM-SUR",
+  "text": "Siempre llega tarde.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-328ad8fa-sur-m",
+  "voice": "WM-SUR",
+  "text": "nunca",
+  "kind": "word"
+ },
+ {
+  "id": "lv-8d67f13d-sur-m",
+  "voice": "WM-SUR",
+  "text": "Nunca olvido.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-bf3d8c47-sur-m",
+  "voice": "WM-SUR",
+  "text": "bien",
+  "kind": "word"
+ },
+ {
+  "id": "lv-5fb58b4f-sur-m",
+  "voice": "WM-SUR",
+  "text": "Estoy bien.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-f7bf1fa1-sur-m",
+  "voice": "WM-SUR",
+  "text": "hay",
+  "kind": "word"
+ },
+ {
+  "id": "lv-74a96d80-sur-m",
+  "voice": "WM-SUR",
+  "text": "Hay un problema.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-cc271075-sur-m",
+  "voice": "WM-SUR",
+  "text": "ser",
+  "kind": "word"
+ },
+ {
+  "id": "lv-87267c83-sur-m",
+  "voice": "WM-SUR",
+  "text": "Quiero ser médico.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-ba642740-sur-m",
+  "voice": "WM-SUR",
+  "text": "estar",
+  "kind": "word"
+ },
+ {
+  "id": "lv-09f32e43-sur-m",
+  "voice": "WM-SUR",
+  "text": "Vamos a estar aquí.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-d08eca83-sur-m",
+  "voice": "WM-SUR",
+  "text": "tener",
+  "kind": "word"
+ },
+ {
+  "id": "lv-5d9ad4c7-sur-m",
+  "voice": "WM-SUR",
+  "text": "Tengo dos hermanos.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-54a0b8b0-sur-m",
+  "voice": "WM-SUR",
+  "text": "hacer",
+  "kind": "word"
+ },
+ {
+  "id": "lv-dc077452-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿Qué vas a hacer?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-4d388d82-sur-m",
+  "voice": "WM-SUR",
+  "text": "ir",
+  "kind": "word"
+ },
+ {
+  "id": "lv-0cd8cb99-sur-m",
+  "voice": "WM-SUR",
+  "text": "Quiero ir a México.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-f195f69b-sur-m",
+  "voice": "WM-SUR",
+  "text": "poder",
+  "kind": "word"
+ },
+ {
+  "id": "lv-b08a0b2e-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿Puedo entrar?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-d82974f4-sur-m",
+  "voice": "WM-SUR",
+  "text": "decir",
+  "kind": "word"
+ },
+ {
+  "id": "lv-6dca896c-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿Qué quiere decir?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-82306882-sur-m",
+  "voice": "WM-SUR",
+  "text": "ver",
+  "kind": "word"
+ },
+ {
+  "id": "lv-679404c7-sur-m",
+  "voice": "WM-SUR",
+  "text": "Vamos a ver.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-d94f10ac-sur-m",
+  "voice": "WM-SUR",
+  "text": "dar",
+  "kind": "word"
+ },
+ {
+  "id": "lv-aa2525de-sur-m",
+  "voice": "WM-SUR",
+  "text": "Dame la mano.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-1317f01a-sur-m",
+  "voice": "WM-SUR",
+  "text": "saber",
+  "kind": "word"
+ },
+ {
+  "id": "lv-140538cc-sur-m",
+  "voice": "WM-SUR",
+  "text": "No sé.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-45fa257f-sur-m",
+  "voice": "WM-SUR",
+  "text": "querer",
+  "kind": "word"
+ },
+ {
+  "id": "lv-f354c6ae-sur-m",
+  "voice": "WM-SUR",
+  "text": "Quiero comer.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-2560df1a-sur-m",
+  "voice": "WM-SUR",
+  "text": "llegar",
+  "kind": "word"
+ },
+ {
+  "id": "lv-6327bd65-sur-m",
+  "voice": "WM-SUR",
+  "text": "Voy a llegar tarde.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-d3ef4914-sur-m",
+  "voice": "WM-SUR",
+  "text": "pasar",
+  "kind": "word"
+ },
+ {
+  "id": "lv-d2a52b37-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿Qué pasa?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-6d3dff37-sur-m",
+  "voice": "WM-SUR",
+  "text": "deber",
+  "kind": "word"
+ },
+ {
+  "id": "lv-22e1cbfa-sur-m",
+  "voice": "WM-SUR",
+  "text": "Debes descansar.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-3be96e7d-sur-m",
+  "voice": "WM-SUR",
+  "text": "poner",
+  "kind": "word"
+ },
+ {
+  "id": "lv-adebddb5-sur-m",
+  "voice": "WM-SUR",
+  "text": "Pon el libro aquí.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-083b268b-sur-m",
+  "voice": "WM-SUR",
+  "text": "parecer",
+  "kind": "word"
+ },
+ {
+  "id": "lv-d2a3413a-sur-m",
+  "voice": "WM-SUR",
+  "text": "Parece fácil.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-fbafa7f9-sur-m",
+  "voice": "WM-SUR",
+  "text": "quedar",
+  "kind": "word"
+ },
+ {
+  "id": "lv-e32660b0-sur-m",
+  "voice": "WM-SUR",
+  "text": "Me quedo en casa.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-eecd44f4-sur-m",
+  "voice": "WM-SUR",
+  "text": "creer",
+  "kind": "word"
+ },
+ {
+  "id": "lv-f6bbdc2c-sur-m",
+  "voice": "WM-SUR",
+  "text": "Creo en ti.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-30104397-sur-m",
+  "voice": "WM-SUR",
+  "text": "hablar",
+  "kind": "word"
+ },
+ {
+  "id": "lv-7e8c5c1b-sur-m",
+  "voice": "WM-SUR",
+  "text": "Hablo un poco de español.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-82c5f1b1-sur-m",
+  "voice": "WM-SUR",
+  "text": "llevar",
+  "kind": "word"
+ },
+ {
+  "id": "lv-0fe834db-sur-m",
+  "voice": "WM-SUR",
+  "text": "Lleva un sombrero.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-cc69afeb-sur-m",
+  "voice": "WM-SUR",
+  "text": "dejar",
+  "kind": "word"
+ },
+ {
+  "id": "lv-b86f523a-sur-m",
+  "voice": "WM-SUR",
+  "text": "Déjame pensar.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-21a0d1f6-sur-m",
+  "voice": "WM-SUR",
+  "text": "seguir",
+  "kind": "word"
+ },
+ {
+  "id": "lv-76764d26-sur-m",
+  "voice": "WM-SUR",
+  "text": "Sigue leyendo.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-79e4329f-sur-m",
+  "voice": "WM-SUR",
+  "text": "encontrar",
+  "kind": "word"
+ },
+ {
+  "id": "lv-b1aca2f1-sur-m",
+  "voice": "WM-SUR",
+  "text": "No encuentro mis llaves.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-ca70aaec-sur-m",
+  "voice": "WM-SUR",
+  "text": "llamar",
+  "kind": "word"
+ },
+ {
+  "id": "lv-4ebd6d30-sur-m",
+  "voice": "WM-SUR",
+  "text": "Te llamo mañana.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-aab8afe5-sur-m",
+  "voice": "WM-SUR",
+  "text": "venir",
+  "kind": "word"
+ },
+ {
+  "id": "lv-16f94371-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿Vienes conmigo?",
+  "kind": "example"
+ },
+ {
+  "id": "lv-c148568e-sur-m",
+  "voice": "WM-SUR",
+  "text": "pensar",
+  "kind": "word"
+ },
+ {
+  "id": "lv-151371fd-sur-m",
+  "voice": "WM-SUR",
+  "text": "Pienso en ti.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-6d916200-sur-m",
+  "voice": "WM-SUR",
+  "text": "salir",
+  "kind": "word"
+ },
+ {
+  "id": "lv-131fd4e9-sur-m",
+  "voice": "WM-SUR",
+  "text": "Salgo a las ocho.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-7cedf2d9-sur-m",
+  "voice": "WM-SUR",
+  "text": "vivir",
+  "kind": "word"
+ },
+ {
+  "id": "lv-35da1780-sur-m",
+  "voice": "WM-SUR",
+  "text": "Vivo en una ciudad pequeña.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-c30e11e9-sur-m",
+  "voice": "WM-SUR",
+  "text": "comer",
+  "kind": "word"
+ },
+ {
+  "id": "lv-7c73e44a-sur-m",
+  "voice": "WM-SUR",
+  "text": "Vamos a comer.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-2a51cdfd-sur-m",
+  "voice": "WM-SUR",
+  "text": "leer",
+  "kind": "word"
+ },
+ {
+  "id": "lv-45b0b6bf-sur-m",
+  "voice": "WM-SUR",
+  "text": "Me gusta leer.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-eb814ec9-sur-m",
+  "voice": "WM-SUR",
+  "text": "escuchar",
+  "kind": "word"
+ },
+ {
+  "id": "lv-d4d162e9-sur-m",
+  "voice": "WM-SUR",
+  "text": "Escucha bien.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-9f253efd-sur-m",
+  "voice": "WM-SUR",
+  "text": "casa",
+  "kind": "word"
+ },
+ {
+  "id": "lv-1afd969c-sur-m",
+  "voice": "WM-SUR",
+  "text": "Mi casa es tu casa.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-f5aa84c1-sur-m",
+  "voice": "WM-SUR",
+  "text": "día",
+  "kind": "word"
+ },
+ {
+  "id": "lv-626bbf23-sur-m",
+  "voice": "WM-SUR",
+  "text": "¡Buen día!",
+  "kind": "example"
+ },
+ {
+  "id": "lv-cda2ba89-sur-m",
+  "voice": "WM-SUR",
+  "text": "tiempo",
+  "kind": "word"
+ },
+ {
+  "id": "lv-45a91e99-sur-m",
+  "voice": "WM-SUR",
+  "text": "No tengo tiempo.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-17a9e818-sur-m",
+  "voice": "WM-SUR",
+  "text": "año",
+  "kind": "word"
+ },
+ {
+  "id": "lv-0e6dd28f-sur-m",
+  "voice": "WM-SUR",
+  "text": "¡Feliz año nuevo!",
+  "kind": "example"
+ },
+ {
+  "id": "lv-8a30751a-sur-m",
+  "voice": "WM-SUR",
+  "text": "vez",
+  "kind": "word"
+ },
+ {
+  "id": "lv-2ae5eb64-sur-m",
+  "voice": "WM-SUR",
+  "text": "Otra vez.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-65b257be-sur-m",
+  "voice": "WM-SUR",
+  "text": "hombre",
+  "kind": "word"
+ },
+ {
+  "id": "lv-a82b7821-sur-m",
+  "voice": "WM-SUR",
+  "text": "Es un buen hombre.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-21c6b27c-sur-m",
+  "voice": "WM-SUR",
+  "text": "mujer",
+  "kind": "word"
+ },
+ {
+  "id": "lv-7750a2c1-sur-m",
+  "voice": "WM-SUR",
+  "text": "Es una mujer fuerte.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-cda2a057-sur-m",
+  "voice": "WM-SUR",
+  "text": "vida",
+  "kind": "word"
+ },
+ {
+  "id": "lv-f294a809-sur-m",
+  "voice": "WM-SUR",
+  "text": "¡Así es la vida!",
+  "kind": "example"
+ },
+ {
+  "id": "lv-62a43ae6-sur-m",
+  "voice": "WM-SUR",
+  "text": "mundo",
+  "kind": "word"
+ },
+ {
+  "id": "lv-692896f1-sur-m",
+  "voice": "WM-SUR",
+  "text": "Todo el mundo lo sabe.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-879ea477-sur-m",
+  "voice": "WM-SUR",
+  "text": "agua",
+  "kind": "word"
+ },
+ {
+  "id": "lv-52290b94-sur-m",
+  "voice": "WM-SUR",
+  "text": "Un vaso de agua.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-403f14ec-sur-m",
+  "voice": "WM-SUR",
+  "text": "amigo",
+  "kind": "word"
+ },
+ {
+  "id": "lv-14125714-sur-m",
+  "voice": "WM-SUR",
+  "text": "Eres mi mejor amigo.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-fd5c5447-sur-m",
+  "voice": "WM-SUR",
+  "text": "cosa",
+  "kind": "word"
+ },
+ {
+  "id": "lv-1e57cba8-sur-m",
+  "voice": "WM-SUR",
+  "text": "Una cosa más.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-17aad894-sur-m",
+  "voice": "WM-SUR",
+  "text": "bueno",
+  "kind": "word"
+ },
+ {
+  "id": "lv-028dbb85-sur-m",
+  "voice": "WM-SUR",
+  "text": "¡Qué bueno!",
+  "kind": "example"
+ },
+ {
+  "id": "lv-514a5488-sur-m",
+  "voice": "WM-SUR",
+  "text": "grande",
+  "kind": "word"
+ },
+ {
+  "id": "lv-ce948e23-sur-m",
+  "voice": "WM-SUR",
+  "text": "Es un problema grande.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-d58bf8f7-sur-m",
+  "voice": "WM-SUR",
+  "text": "pequeño",
+  "kind": "word"
+ },
+ {
+  "id": "lv-8cd09ebf-sur-m",
+  "voice": "WM-SUR",
+  "text": "Un pueblo pequeño.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-ff093db8-sur-m",
+  "voice": "WM-SUR",
+  "text": "nuevo",
+  "kind": "word"
+ },
+ {
+  "id": "lv-48b8646d-sur-m",
+  "voice": "WM-SUR",
+  "text": "Tengo un trabajo nuevo.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-61659ce9-sur-m",
+  "voice": "WM-SUR",
+  "text": "mucho",
+  "kind": "word"
+ },
+ {
+  "id": "lv-99ed3f55-sur-m",
+  "voice": "WM-SUR",
+  "text": "Mucho gusto.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-92bf6602-sur-m",
+  "voice": "WM-SUR",
+  "text": "poco",
+  "kind": "word"
+ },
+ {
+  "id": "lv-e791c1b8-sur-m",
+  "voice": "WM-SUR",
+  "text": "Un poco más.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-fdec78b1-sur-m",
+  "voice": "WM-SUR",
+  "text": "otro",
+  "kind": "word"
+ },
+ {
+  "id": "lv-fc925c4b-sur-m",
+  "voice": "WM-SUR",
+  "text": "Otro café, por favor.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-343eee78-sur-m",
+  "voice": "WM-SUR",
+  "text": "mismo",
+  "kind": "word"
+ },
+ {
+  "id": "lv-f7f57821-sur-m",
+  "voice": "WM-SUR",
+  "text": "Es lo mismo.",
+  "kind": "example"
+ },
+ {
+  "id": "lv-ccee17db-sur-m",
+  "voice": "WM-SUR",
+  "text": "Hola.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-a3f2b77e-sur-m",
+  "voice": "WM-SUR",
+  "text": "Buenos días.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-6381e62e-sur-m",
+  "voice": "WM-SUR",
+  "text": "Buenas tardes.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-6e1fa679-sur-m",
+  "voice": "WM-SUR",
+  "text": "Buenas noches.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-574fccbc-sur-m",
+  "voice": "WM-SUR",
+  "text": "Bien, gracias. ¿Y tú?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-96f56a7f-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿Qué tal?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-70417610-sur-m",
+  "voice": "WM-SUR",
+  "text": "Me llamo Ana.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-c41d8f40-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿Cómo te llamas?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-c5c96814-sur-m",
+  "voice": "WM-SUR",
+  "text": "Por favor.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-413a4ddf-sur-m",
+  "voice": "WM-SUR",
+  "text": "Gracias.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-08cff19a-sur-m",
+  "voice": "WM-SUR",
+  "text": "Muchas gracias.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-2cd15e3e-sur-m",
+  "voice": "WM-SUR",
+  "text": "De nada.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-226ec2c4-sur-m",
+  "voice": "WM-SUR",
+  "text": "Lo siento.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-36d667b1-sur-m",
+  "voice": "WM-SUR",
+  "text": "Perdón.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-b279a716-sur-m",
+  "voice": "WM-SUR",
+  "text": "Con permiso.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-519eae48-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿Puede repetir, por favor?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-6a1a9879-sur-m",
+  "voice": "WM-SUR",
+  "text": "Más despacio, por favor.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-9e27b2db-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿Habla inglés?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-be01bae9-sur-m",
+  "voice": "WM-SUR",
+  "text": "Estoy aprendiendo español.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-d7145913-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿Cómo se dice esto en español?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-399b16d8-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿Qué significa esto?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-22c8d4d2-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿Dónde está el baño?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-445e4418-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿Cuánto cuesta?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-8b9d92cb-sur-m",
+  "voice": "WM-SUR",
+  "text": "La cuenta, por favor.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-0cddaed0-sur-m",
+  "voice": "WM-SUR",
+  "text": "Quiero un café.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-65bd3803-sur-m",
+  "voice": "WM-SUR",
+  "text": "Tengo hambre.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-20476fb0-sur-m",
+  "voice": "WM-SUR",
+  "text": "Tengo sed.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-627f24f3-sur-m",
+  "voice": "WM-SUR",
+  "text": "Necesito ayuda.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-9981e1c4-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿Me puede ayudar?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-75a97d2c-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿Qué hora es?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-46b2d93b-sur-m",
+  "voice": "WM-SUR",
+  "text": "¿De dónde eres?",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-2f46e2b6-sur-m",
+  "voice": "WM-SUR",
+  "text": "Soy de los Estados Unidos.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-83e0ed49-sur-m",
+  "voice": "WM-SUR",
+  "text": "Me gusta.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-5dcf11b0-sur-m",
+  "voice": "WM-SUR",
+  "text": "No me gusta.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-11ee1d8b-sur-m",
+  "voice": "WM-SUR",
+  "text": "¡Qué bonito!",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-040623d3-sur-m",
+  "voice": "WM-SUR",
+  "text": "¡Buen provecho!",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-211715b8-sur-m",
+  "voice": "WM-SUR",
+  "text": "¡Salud!",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-d2072b8e-sur-m",
+  "voice": "WM-SUR",
+  "text": "Hasta luego.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-b54b3a99-sur-m",
+  "voice": "WM-SUR",
+  "text": "Hasta mañana.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-8ea50555-sur-m",
+  "voice": "WM-SUR",
+  "text": "Adiós.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-eb5b0a9d-sur-m",
+  "voice": "WM-SUR",
+  "text": "Nos vemos.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-d7e445bb-sur-m",
+  "voice": "WM-SUR",
+  "text": "Que tengas un buen día.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-7e8dacbc-sur-m",
+  "voice": "WM-SUR",
+  "text": "¡Feliz Navidad!",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-aca748de-sur-m",
+  "voice": "WM-SUR",
+  "text": "Que Dios te bendiga.",
+  "kind": "phrase"
+ },
+ {
+  "id": "lv-6937868b-sur-m",
+  "voice": "WM-SUR",
+  "text": "gracias",
+  "kind": "word"
+ },
+ {
+  "id": "lv-1a0d5ec4-sur-m",
+  "voice": "WM-SUR",
+  "text": "noche",
+  "kind": "word"
+ },
+ {
+  "id": "lv-43a5df0f-sur-m",
+  "voice": "WM-SUR",
+  "text": "libro",
+  "kind": "word"
+ },
+ {
+  "id": "lv-4f55eeec-sur-m",
+  "voice": "WM-SUR",
+  "text": "pan",
+  "kind": "word"
+ },
+ {
+  "id": "lv-1c60f484-sur-m",
+  "voice": "WM-SUR",
+  "text": "gato",
+  "kind": "word"
+ },
+ {
+  "id": "lv-a8cf8cd4-sur-m",
+  "voice": "WM-SUR",
+  "text": "leche",
+  "kind": "word"
+ },
+ {
+  "id": "lv-f3c39683-sur-m",
+  "voice": "WM-SUR",
+  "text": "hoy",
+  "kind": "word"
+ },
+ {
+  "id": "lv-a6b1b608-sur-m",
+  "voice": "WM-SUR",
+  "text": "mañana",
+  "kind": "word"
+ },
+ {
+  "id": "lv-8e40a2f7-sur-m",
+  "voice": "WM-SUR",
+  "text": "perro",
+  "kind": "word"
+ },
+ {
+  "id": "lv-023236e9-sur-m",
+  "voice": "WM-SUR",
+  "text": "burro",
+  "kind": "word"
+ },
+ {
+  "id": "lv-45d02442-sur-m",
+  "voice": "WM-SUR",
+  "text": "largo",
+  "kind": "word"
+ },
+ {
+  "id": "lv-34cc1345-sur-m",
+  "voice": "WM-SUR",
+  "text": "embarazada",
+  "kind": "word"
+ },
+ {
+  "id": "lv-3c449be1-sur-m",
+  "voice": "WM-SUR",
+  "text": "ropa",
+  "kind": "word"
+ },
+ {
+  "id": "lv-9072c832-sur-m",
+  "voice": "WM-SUR",
+  "text": "subir",
+  "kind": "word"
+ }
+]

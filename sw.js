@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION whenever you push changes so phones pick them up.
-const VERSION = 'luxvox-v0.14.1';
+const VERSION = 'luxvox-v0.15.1';
 const AUDIO = 'luxvox-audio';   // recordings saved for offline use; kept across updates
 const CORE = [
   './',
@@ -40,6 +40,7 @@ const CORE = [
   'data/texts/liebre-tortuga.json',
   'data/texts/pastorcito-mentiroso.json',
   'data/texts/zapatero-duendes.json',
+  'data/texts/cuento-navidad.json',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/favicon-64.png',
